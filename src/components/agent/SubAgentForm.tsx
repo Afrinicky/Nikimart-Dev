@@ -60,8 +60,8 @@ export function SubAgentForm({
         <span
           className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl ${
             state.payUrl
-              ? "bg-niki-orange/10 text-niki-orange"
-              : "bg-niki-success/10 text-niki-success"
+              ? "bg-niki-orange/10 text-niki-orange-text"
+              : "bg-niki-success/10 text-niki-success-text"
           }`}
         >
           {state.payUrl ? <CreditCard className="h-6 w-6" /> : <Check className="h-6 w-6" />}
@@ -72,7 +72,7 @@ export function SubAgentForm({
         <p className="mx-auto mt-1 max-w-sm text-sm text-niki-ink/65">{state.message}</p>
 
         <p className="mx-auto mt-3 flex max-w-sm items-start gap-2 rounded-xl bg-niki-surface px-4 py-3 text-left text-xs text-niki-ink/60">
-          <Send className="mt-0.5 h-3.5 w-3.5 shrink-0 text-niki-ink/40" />
+          <Send className="mt-0.5 h-3.5 w-3.5 shrink-0 text-niki-muted" />
           <span>
             {state.credentialsSent
               ? `${state.name} has been texted and emailed their username and password. They'll be asked to change it when they sign in.`
@@ -83,7 +83,7 @@ export function SubAgentForm({
         {state.payUrl ? (
           <a
             href={state.payUrl}
-            className="niki-press niki-focus mx-auto mt-4 flex w-fit items-center gap-2 rounded-xl bg-niki-orange px-5 py-3 text-sm font-bold text-white"
+            className="niki-press niki-focus mx-auto mt-4 flex w-fit items-center gap-2 rounded-xl bg-niki-orange px-5 py-3 text-sm font-bold text-niki-ink"
           >
             <CreditCard className="h-4 w-4" />
             Pay {formatMoney(state.payable)} now
@@ -91,7 +91,7 @@ export function SubAgentForm({
         ) : (
           <ActionLink
             href="/agent/team"
-            className="mt-4 block text-sm font-semibold text-niki-trust hover:underline"
+            className="mt-4 block text-sm font-semibold text-niki-trust-text hover:underline"
           >
             Back to my team
           </ActionLink>
@@ -151,7 +151,7 @@ export function SubAgentForm({
             <p className="font-figures text-lg font-bold text-niki-ink">
               {discounted ? (
                 <>
-                  <span className="mr-2 text-sm font-medium text-niki-ink/40 line-through">
+                  <span className="mr-2 text-sm font-medium text-niki-muted line-through">
                     {formatMoney(fullFee)}
                   </span>
                   {payable > 0 ? formatMoney(payable) : "Free"}
@@ -163,7 +163,7 @@ export function SubAgentForm({
           </div>
 
           {discounted ? (
-            <p className="mt-1 text-xs font-medium text-niki-success">
+            <p className="mt-1 text-xs font-medium text-niki-success-text">
               {waiverPercent >= 100 ? "Waived in full" : `${waiverPercent}% off`} — your code
             </p>
           ) : null}
@@ -171,7 +171,7 @@ export function SubAgentForm({
           {payable <= 0 ? (
             <>
               <input type="hidden" name="payWith" value="commission" />
-              <p className="mt-2 text-xs font-medium text-niki-success">Nothing to pay.</p>
+              <p className="mt-2 text-xs font-medium text-niki-success-text">Nothing to pay.</p>
             </>
           ) : choosable ? (
             <div className="mt-3">
@@ -208,13 +208,13 @@ export function SubAgentForm({
 
       <SubmitButton
         pendingLabel={canPayNow && payable > 0 ? "Taking you to payment…" : "Registering…"}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         <UserPlus className="h-4 w-4" />
         Register agent
       </SubmitButton>
 
-      <p className="text-center text-[11px] leading-relaxed text-niki-ink/45">
+      <p className="text-center text-[11px] leading-relaxed text-niki-muted">
         They get their sign-in details once the registration is settled, and choose their own
         password the first time they sign in.
       </p>

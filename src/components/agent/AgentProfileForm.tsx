@@ -21,7 +21,7 @@ function Notice({ error, saved }: { error: string | null; saved: string | null }
   }
   if (saved) {
     return (
-      <p className="animate-fade-up flex items-center gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success">
+      <p className="animate-fade-up flex items-center gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text">
         <Check className="h-4 w-4" />
         {saved}
       </p>
@@ -108,7 +108,7 @@ export function AgentProfileForm({
             autoComplete="email"
             className={inputClass}
           />
-          <span className="mt-1 block text-xs text-niki-ink/50">You sign in with this.</span>
+          <span className="mt-1 block text-xs text-niki-muted">You sign in with this.</span>
         </label>
 
         {changingEmail ? (

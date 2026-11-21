@@ -37,13 +37,13 @@ export function AgentChatroomShell({
               className={cn(
                 "flex shrink-0 items-center gap-2 border-b-2 px-3.5 py-3 text-sm font-semibold transition-colors",
                 on
-                  ? "border-niki-orange text-niki-orange"
-                  : "border-transparent text-niki-ink/55 hover:text-niki-ink",
+                  ? "border-niki-orange text-niki-orange-text"
+                  : "border-transparent text-niki-muted hover:text-niki-ink",
               )}
             >
               {t.label}
               {t.href.endsWith("/requests") && requests > 0 ? (
-                <span className="rounded-md bg-niki-orange px-1.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="rounded-md bg-niki-orange px-1.5 py-0.5 text-[10px] font-bold text-niki-ink">
                   {requests}
                 </span>
               ) : null}

@@ -21,11 +21,11 @@ export function NewPasswordForm({ email }: { email: string }) {
   if (state.ok) {
     return (
       <div className="animate-scale-in rounded-2xl bg-niki-success/10 p-6 text-center ring-1 ring-niki-success/30">
-        <Check className="mx-auto h-8 w-8 text-niki-success" />
+        <Check className="mx-auto h-8 w-8 text-niki-success-text" />
         <p className="mt-2 font-display font-bold text-niki-ink">{state.message}</p>
         <ActionLink
           href="/agent"
-          className="niki-press mt-5 inline-flex rounded-xl bg-niki-orange px-6 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
+          className="niki-press mt-5 inline-flex rounded-xl bg-niki-orange px-6 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
         >
           Go to my store
         </ActionLink>
@@ -36,7 +36,7 @@ export function NewPasswordForm({ email }: { email: string }) {
   return (
     <form action={formAction} className="space-y-4" noValidate>
       <div className="flex items-start gap-3 rounded-2xl bg-niki-surface p-4">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-niki-orange ring-1 ring-niki-edge">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-niki-orange-text ring-1 ring-niki-edge">
           <ShieldCheck className="h-4 w-4" />
         </span>
         <div className="min-w-0 text-sm">
@@ -75,7 +75,7 @@ export function NewPasswordForm({ email }: { email: string }) {
       <SubmitButton
         pendingLabel="Saving…"
         icon={<KeyRound className="h-4 w-4" />}
-        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         Set my password
       </SubmitButton>

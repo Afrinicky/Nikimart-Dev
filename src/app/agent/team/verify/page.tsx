@@ -46,7 +46,7 @@ export default async function TeamPaymentVerifyPage({
       <div className="rounded-2xl bg-white p-6 text-center ring-1 ring-niki-edge">
         <span
           className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl ${
-            paid ? "bg-niki-success/10 text-niki-success" : "bg-amber-100 text-amber-700"
+            paid ? "bg-niki-success/10 text-niki-success-text" : "bg-amber-100 text-amber-700"
           }`}
         >
           {paid ? <Check className="h-6 w-6" /> : <Clock className="h-6 w-6" />}
@@ -61,7 +61,7 @@ export default async function TeamPaymentVerifyPage({
             : "We haven't seen this confirmed yet. If it went through it will land shortly, and their sign-in details go out then — nothing needs paying again."}
         </p>
 
-        <p className="mt-4 font-mono text-xs text-niki-ink/40">{reference}</p>
+        <p className="mt-4 font-mono text-xs text-niki-muted">{reference}</p>
 
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <ActionLink

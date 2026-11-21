@@ -56,7 +56,7 @@ export function FormFeedback({
       className={`flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium outline-none ${
         error
           ? "bg-niki-danger/10 text-niki-danger ring-1 ring-niki-danger/20"
-          : "bg-niki-success/10 text-niki-success ring-1 ring-niki-success/20"
+          : "bg-niki-success/10 text-niki-success-text ring-1 ring-niki-success/20"
       } ${className}`}
     >
       {error ? (

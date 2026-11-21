@@ -118,7 +118,7 @@ export function FlyerStudio({ data }: { data: FlyerData }) {
 
       <div className="space-y-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-niki-ink/45">Colour</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-niki-muted">Colour</p>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {FLYER_THEMES.map((t) => (
               <button
@@ -129,7 +129,7 @@ export function FlyerStudio({ data }: { data: FlyerData }) {
                 className={cn(
                   "niki-press niki-focus rounded-xl px-2 py-2.5 text-xs font-semibold ring-1 transition-colors",
                   t.key === theme.key
-                    ? "bg-niki-orange/10 text-niki-orange ring-niki-orange"
+                    ? "bg-niki-orange/10 text-niki-orange-text ring-niki-orange"
                     : "bg-white text-niki-ink/60 ring-niki-edge hover:bg-niki-black/5",
                 )}
               >
@@ -149,7 +149,7 @@ export function FlyerStudio({ data }: { data: FlyerData }) {
             type="button"
             onClick={share}
             disabled={busy !== null}
-            className="niki-press niki-focus flex w-full items-center justify-center gap-2 rounded-xl bg-niki-success px-4 py-3 text-sm font-bold text-white disabled:opacity-60"
+            className="niki-press niki-focus flex w-full items-center justify-center gap-2 rounded-xl bg-niki-success-text px-4 py-3 text-sm font-bold text-white disabled:opacity-60"
           >
             {busy === "share" ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -179,7 +179,7 @@ export function FlyerStudio({ data }: { data: FlyerData }) {
           </p>
         ) : null}
 
-        <p className="flex items-start gap-2 text-xs leading-relaxed text-niki-ink/50">
+        <p className="flex items-start gap-2 text-xs leading-relaxed text-niki-muted">
           <Share2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           Built from the prices your store is selling at right now. Change a price and the flyer
           changes with it — your store link is printed on every copy.

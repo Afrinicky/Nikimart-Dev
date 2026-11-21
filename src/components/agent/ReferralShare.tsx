@@ -26,7 +26,7 @@ export function ReferralShare({ code, link }: { code: string; link: string }) {
           label="Copy code"
           value={code}
           hideValue
-          className="bg-niki-orange text-white hover:bg-niki-orange-light"
+          className="bg-niki-orange text-niki-ink hover:bg-niki-orange-light"
         />
         <CopyChip
           label="Copy invite link"

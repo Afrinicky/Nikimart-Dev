@@ -58,7 +58,7 @@ export default async function AgentSettingsPage() {
       <Card title="Account" icon={BadgeCheck}>
         <dl className="grid gap-4 sm:grid-cols-3">
           <div>
-            <dt className="text-xs font-medium text-niki-ink/50">Agent code</dt>
+            <dt className="text-xs font-medium text-niki-muted">Agent code</dt>
             <dd className="mt-1.5">
               <CopyChip
                 value={agent.code}
@@ -67,7 +67,7 @@ export default async function AgentSettingsPage() {
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-niki-ink/50">Status</dt>
+            <dt className="text-xs font-medium text-niki-muted">Status</dt>
             <dd className="mt-1.5 flex items-center gap-2 rounded-xl border border-niki-edge-strong bg-niki-surface px-4 py-2 text-sm">
               <span
                 className={cn(
@@ -79,7 +79,7 @@ export default async function AgentSettingsPage() {
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-niki-ink/50">Agent since</dt>
+            <dt className="text-xs font-medium text-niki-muted">Agent since</dt>
             <dd className="mt-1.5 rounded-xl border border-niki-edge-strong bg-niki-surface px-4 py-2 text-sm text-niki-ink/75">
               {formatWhen(agent.createdAt)}
             </dd>

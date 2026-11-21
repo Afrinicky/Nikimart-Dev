@@ -28,12 +28,12 @@ export function MemberNotes({ memberId, notes }: { memberId: string; notes: Team
   return (
     <section className="rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
       <div className="flex items-start gap-2.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange-text">
           <NotebookPen className="h-4 w-4" />
         </span>
         <div>
           <h2 className="font-display font-bold text-niki-ink">Your notes</h2>
-          <p className="text-xs text-niki-ink/55">Only you can see these.</p>
+          <p className="text-xs text-niki-muted">Only you can see these.</p>
         </div>
       </div>
 
@@ -62,7 +62,7 @@ export function MemberNotes({ memberId, notes }: { memberId: string; notes: Team
             <li key={n.id} className="flex items-start gap-3 py-3">
               <div className="min-w-0 flex-1">
                 <p className="whitespace-pre-wrap text-sm text-niki-ink/75">{n.body}</p>
-                <p className="mt-1 text-[11px] text-niki-ink/40">{formatWhen(n.createdAt)}</p>
+                <p className="mt-1 text-[11px] text-niki-muted">{formatWhen(n.createdAt)}</p>
               </div>
               <form action={deleteMemberNote}>
                 <input type="hidden" name="id" value={n.id} />
@@ -70,7 +70,7 @@ export function MemberNotes({ memberId, notes }: { memberId: string; notes: Team
                 <button
                   type="submit"
                   aria-label="Delete note"
-                  className="niki-press niki-focus rounded-lg p-1.5 text-niki-ink/30 transition-colors hover:bg-niki-danger/10 hover:text-niki-danger"
+                  className="niki-press niki-focus rounded-lg p-1.5 text-niki-muted transition-colors hover:bg-niki-danger/10 hover:text-niki-danger"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

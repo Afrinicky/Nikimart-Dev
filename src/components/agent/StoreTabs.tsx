@@ -40,8 +40,8 @@ export function StoreTabs({ afaEnabled = true }: { afaEnabled?: boolean }) {
             className={cn(
               "flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold",
               active
-                ? "border-niki-orange text-niki-orange"
-                : "border-transparent text-niki-ink/55 hover:text-niki-ink",
+                ? "border-niki-orange text-niki-orange-text"
+                : "border-transparent text-niki-muted hover:text-niki-ink",
             )}
           >
             <Icon className="h-4 w-4" />

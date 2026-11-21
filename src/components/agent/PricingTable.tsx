@@ -92,7 +92,7 @@ export function PricingTable({ rows }: { rows: PricingRow[] }) {
 
   if (rows.length === 0) {
     return (
-      <p className="rounded-2xl bg-niki-surface px-4 py-10 text-center text-sm text-niki-ink/55">
+      <p className="rounded-2xl bg-niki-surface px-4 py-10 text-center text-sm text-niki-muted">
         No agent prices published yet.
       </p>
     );
@@ -151,9 +151,9 @@ export function PricingTable({ rows }: { rows: PricingRow[] }) {
       </div>
 
       <TableScroll>
-        <table className={cn("w-full min-w-[680px] text-left text-sm", pending && "opacity-70")}>
+        <table className={cn("niki-table-stack w-full sm:min-w-[680px] text-left text-sm", pending && "opacity-70")}>
           <thead>
-            <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-ink/45">
+            <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-muted">
               <th className="py-2.5 pr-4 font-semibold">Package</th>
               <th className="py-2.5 pr-4 font-semibold">Size</th>
               <th className="py-2.5 pr-4 font-semibold">Your cost</th>
@@ -169,7 +169,7 @@ export function PricingTable({ rows }: { rows: PricingRow[] }) {
               const busy = busyKey === key;
               return (
                 <tr key={key} className="transition-colors hover:bg-niki-surface/70">
-                  <td className="py-3 pr-4">
+                  <td data-label="" className="py-3 pr-4">
                     <span
                       className="inline-flex rounded-md px-2 py-1 text-[11px] font-bold"
                       style={{
@@ -180,9 +180,9 @@ export function PricingTable({ rows }: { rows: PricingRow[] }) {
                       {NETWORK_INFO[r.network].short}
                     </span>
                   </td>
-                  <td className="py-3 pr-4 font-semibold text-niki-ink">{bundleLabel(r.sizeGb)}</td>
-                  <td className="py-3 pr-4 text-niki-ink/60">{formatMoney(r.agentPrice)}</td>
-                  <td className="py-3 pr-4">
+                  <td data-label="Size" className="py-3 pr-4 font-semibold text-niki-ink">{bundleLabel(r.sizeGb)}</td>
+                  <td data-label="Your cost" className="py-3 pr-4 text-niki-ink/60">{formatMoney(r.agentPrice)}</td>
+                  <td data-label="Your price" className="py-3 pr-4">
                     {isEditing ? (
                       <span className="flex items-center gap-1.5">
                         <input
@@ -201,7 +201,7 @@ export function PricingTable({ rows }: { rows: PricingRow[] }) {
                           busy={busy}
                           onClick={() => savePrice(r)}
                           aria-label="Save price"
-                          className="rounded-lg bg-niki-success p-1.5 text-white"
+                          className="rounded-lg bg-niki-success-text p-1.5 text-white"
                         >
                           {busy ? null : <Check className="h-3.5 w-3.5" />}
                         </BusyButton>
@@ -209,7 +209,7 @@ export function PricingTable({ rows }: { rows: PricingRow[] }) {
                           type="button"
                           onClick={() => setEditing(null)}
                           aria-label="Cancel"
-                          className="niki-press rounded-lg bg-niki-surface p-1.5 text-niki-ink/50"
+                          className="niki-press rounded-lg bg-niki-surface p-1.5 text-niki-muted"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
@@ -224,19 +224,19 @@ export function PricingTable({ rows }: { rows: PricingRow[] }) {
                         className="niki-press niki-focus group flex items-center gap-1.5 rounded-lg px-2 py-1 font-semibold text-niki-ink hover:bg-niki-orange/10"
                       >
                         {formatMoney(r.price)}
-                        <Pencil className="h-3 w-3 text-niki-ink/30 group-hover:text-niki-orange" />
+                        <Pencil className="h-3 w-3 text-niki-muted group-hover:text-niki-orange-text" />
                       </button>
                     )}
                   </td>
-                  <td
+                  <td data-label="Profit"
                     className={cn(
                       "py-3 pr-4 font-semibold",
-                      r.profit > 0 ? "text-niki-success" : "text-niki-ink/30",
+                      r.profit > 0 ? "text-niki-success-text" : "text-niki-muted",
                     )}
                   >
                     {r.profit > 0 ? `+${formatMoney(r.profit)}` : "—"}
                   </td>
-                  <td className="py-3">
+                  <td data-label="In store" className="py-3">
                     <button
                       type="button"
                       onClick={() => toggle(r)}
@@ -264,7 +264,7 @@ export function PricingTable({ rows }: { rows: PricingRow[] }) {
         </table>
       </TableScroll>
 
-      <p className="text-xs text-niki-ink/45">
+      <p className="text-xs text-niki-muted">
         Showing {shown.length} of {rows.length} packages.
       </p>
     </div>

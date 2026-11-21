@@ -74,7 +74,7 @@ export function SessionRoom({
           >
             End session and save
           </SubmitButton>
-          <span className="text-xs text-niki-ink/50">
+          <span className="text-xs text-niki-muted">
             {transcript.length} {transcript.length === 1 ? "message" : "messages"} will be kept.
           </span>
           <FormFeedback error={state.error} success={state.ok ? state.message : undefined} />

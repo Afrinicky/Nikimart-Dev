@@ -55,12 +55,12 @@ export function ServicePayButton({
         onClick={pay}
         pendingLabel="Opening Paystack…"
         icon={<CreditCard className="h-4 w-4" />}
-        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         {`Pay ${formatPrice(amount)}`}
       </BusyButton>
 
-      <p className="mt-3 text-center text-[11px] text-niki-ink/40">
+      <p className="mt-3 text-center text-[11px] text-niki-muted">
         Secured by Paystack · MTN MoMo, Telecel Cash, AT Money &amp; cards
       </p>
     </div>

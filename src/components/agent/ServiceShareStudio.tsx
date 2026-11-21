@@ -187,7 +187,7 @@ export function ServiceShareStudio({
             rows={3}
             className={inputClass}
           />
-          <span className="mt-1 block text-xs text-niki-ink/50">
+          <span className="mt-1 block text-xs text-niki-muted">
             Goes on the flyer and in the caption.
           </span>
         </label>
@@ -197,7 +197,7 @@ export function ServiceShareStudio({
             type="button"
             onClick={share}
             disabled={busy !== null}
-            className="niki-press flex flex-1 items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-white hover:bg-niki-orange-light disabled:opacity-60"
+            className="niki-press flex flex-1 items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light disabled:opacity-60"
           >
             {busy === "share" ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -242,7 +242,7 @@ export function ServiceShareStudio({
               {copied ? "Copied" : "Copy"}
             </button>
           </div>
-          <p className="mt-1 text-xs text-niki-ink/50">
+          <p className="mt-1 text-xs text-niki-muted">
             Applications off this link are priced from your ladder and credited to you.
           </p>
         </div>

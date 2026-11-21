@@ -1,9 +1,11 @@
+import { redirect } from "next/navigation";
 import { Hero } from "@/components/home/Hero";
 import { SellCta } from "@/components/home/SellCta";
 import { FlashSaleSection } from "@/components/home/FlashSaleSection";
 import { AllProductsSection } from "@/components/home/AllProductsSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { TrustStrip } from "@/components/home/TrustStrip";
+import { getHomepageTarget } from "@/lib/settings";
 import {
   countProducts,
   getFlashSaleProducts,
@@ -31,6 +33,16 @@ import {
 export const revalidate = 1800;
 
 export default async function Home() {
+  // The front door. An admin can point the bare domain at the bundle
+  // storefront instead of the mall — for a business where bundles are what
+  // people arrive for, the mall homepage is a detour.
+  //
+  // A redirect rather than rendering the storefront here, so the storefront
+  // keeps one canonical URL instead of answering on two and splitting its own
+  // search results. The mall homepage is not removed; it stops being what the
+  // bare domain opens on.
+  if ((await getHomepageTarget()) === "data-bundles") redirect("/data-bundles");
+
   const [products, flashSale, total, vendorNames] = await Promise.all([
     getHomeProducts(),
     getFlashSaleProducts(),

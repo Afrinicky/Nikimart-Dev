@@ -16,9 +16,9 @@ export const metadata: Metadata = { title: "Team sessions — Agent — Nickimar
 export const dynamic = "force-dynamic";
 
 const TONES: Record<string, string> = {
-  scheduled: "bg-niki-trust/10 text-niki-trust ring-1 ring-niki-trust/25",
-  live: "bg-niki-success/10 text-niki-success ring-1 ring-niki-success/25",
-  ended: "bg-niki-ink/8 text-niki-ink/55 ring-1 ring-niki-ink/15",
+  scheduled: "bg-niki-trust/10 text-niki-trust-text ring-1 ring-niki-trust/25",
+  live: "bg-niki-success/10 text-niki-success-text ring-1 ring-niki-success/25",
+  ended: "bg-niki-ink/8 text-niki-muted ring-1 ring-niki-ink/15",
 };
 
 const LABELS: Record<string, string> = {
@@ -55,7 +55,7 @@ export default async function TeamSessionsPage() {
             {LABELS[s.status] ?? s.status}
           </span>
         </p>
-        <p className="mt-0.5 text-xs text-niki-ink/55">
+        <p className="mt-0.5 text-xs text-niki-muted">
           {formatWhen(s.startsAt)}
           {s.attendeeCount > 0
             ? ` · ${s.attendeeCount} ${s.attendeeCount === 1 ? "attended" : "attended"}`
@@ -68,7 +68,7 @@ export default async function TeamSessionsPage() {
           <input type="hidden" name="id" value={s.id} />
           <button
             type="submit"
-            className="niki-press niki-focus rounded-xl bg-niki-orange px-4 py-2 text-xs font-bold text-white"
+            className="niki-press niki-focus rounded-xl bg-niki-orange px-4 py-2 text-xs font-bold text-niki-ink"
           >
             Open the room
           </button>
@@ -96,7 +96,7 @@ export default async function TeamSessionsPage() {
 
       <Card title="You are hosting" icon={Radio}>
         {hosting.length === 0 ? (
-          <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+          <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
             Nothing scheduled. A session is the fastest way to get everyone the same answer.
           </p>
         ) : (

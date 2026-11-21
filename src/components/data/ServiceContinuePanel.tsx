@@ -89,16 +89,16 @@ export function ServiceContinuePanel({
         onClick={() => setOpen(true)}
         className="niki-press niki-focus flex w-full items-center gap-3 rounded-2xl bg-white px-5 py-4 text-left ring-1 ring-niki-edge hover:ring-niki-edge-strong"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange-text">
           <Bookmark className="h-5 w-5" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-display font-bold text-niki-ink">{heading}</span>
-          <span className="block text-sm text-niki-ink/55">
+          <span className="block text-sm text-niki-muted">
             Pick up a saved form, or add documents to an application you have paid for.
           </span>
         </span>
-        <ArrowRight className="h-4 w-4 shrink-0 text-niki-ink/35" />
+        <ArrowRight className="h-4 w-4 shrink-0 text-niki-muted" />
       </button>
     );
   }
@@ -106,18 +106,18 @@ export function ServiceContinuePanel({
   return (
     <div className="animate-fade-up rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange-text">
           <Bookmark className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-display font-bold text-niki-ink">{heading}</p>
-          <p className="mt-0.5 text-sm text-niki-ink/55">{blurb}</p>
+          <p className="mt-0.5 text-sm text-niki-muted">{blurb}</p>
         </div>
       </div>
 
       <form onSubmit={submit} className="mt-4 flex flex-wrap gap-2" noValidate>
         <label className="relative min-w-[12rem] flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niki-ink/35" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niki-muted" />
           <span className="sr-only">Code, reference, phone number or email</span>
           <input
             value={query}
@@ -130,7 +130,7 @@ export function ServiceContinuePanel({
         <button
           type="submit"
           disabled={pending || query.trim().length < 4}
-          className="niki-press flex items-center gap-2 rounded-xl bg-niki-orange px-5 py-2.5 text-sm font-bold text-white hover:bg-niki-orange-light disabled:opacity-60"
+          className="niki-press flex items-center gap-2 rounded-xl bg-niki-orange px-5 py-2.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light disabled:opacity-60"
         >
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
           {pending ? "Looking…" : "Find it"}
@@ -145,7 +145,7 @@ export function ServiceContinuePanel({
 
       {who && (drafts.length > 0 || orders.length > 0) ? (
         <div className="animate-fade-up mt-4 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-niki-ink/45">
+          <p className="text-xs font-semibold uppercase tracking-wide text-niki-muted">
             Found for {who}
           </p>
 
@@ -155,15 +155,15 @@ export function ServiceContinuePanel({
               href={o.href}
               className="niki-press flex items-center gap-3 rounded-xl bg-niki-surface px-4 py-3 text-left hover:bg-niki-black/5"
             >
-              <FileText className="h-4 w-4 shrink-0 text-niki-ink/40" />
+              <FileText className="h-4 w-4 shrink-0 text-niki-muted" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold text-niki-ink">
                   {o.serviceName} — {o.variantName}
                 </span>
-                <span className="block text-xs text-niki-ink/55">
+                <span className="block text-xs text-niki-muted">
                   {o.paymentStatus === "paid" ? (
                     o.outstanding > 0 ? (
-                      <span className="font-semibold text-niki-orange">
+                      <span className="font-semibold text-niki-orange-text">
                         <Paperclip className="mr-1 inline h-3 w-3" />
                         {o.outstanding} document{o.outstanding === 1 ? "" : "s"} still needed
                       </span>
@@ -171,13 +171,13 @@ export function ServiceContinuePanel({
                       "Paid · nothing outstanding"
                     )
                   ) : (
-                    <span className="font-semibold text-niki-orange">Awaiting payment</span>
+                    <span className="font-semibold text-niki-orange-text">Awaiting payment</span>
                   )}
                   {" · "}
                   {o.reference}
                 </span>
               </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-niki-ink/35" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-niki-muted" />
             </ActionLink>
           ))}
 
@@ -187,17 +187,17 @@ export function ServiceContinuePanel({
               href={d.href}
               className="niki-press flex items-center gap-3 rounded-xl bg-niki-surface px-4 py-3 text-left hover:bg-niki-black/5"
             >
-              <Bookmark className="h-4 w-4 shrink-0 text-niki-ink/40" />
+              <Bookmark className="h-4 w-4 shrink-0 text-niki-muted" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold text-niki-ink">
                   {d.serviceName} — saved form
                 </span>
-                <span className="flex items-center gap-1 text-xs text-niki-ink/55">
+                <span className="flex items-center gap-1 text-xs text-niki-muted">
                   <Clock3 className="h-3 w-3" />
                   Saved {when(d.savedAt)} · kept until {when(d.expiresAt)} · {d.code}
                 </span>
               </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-niki-ink/35" />
+              <ArrowRight className="h-4 w-4 shrink-0 text-niki-muted" />
             </ActionLink>
           ))}
         </div>

@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 
 const REDEMPTION_TONES: Record<string, string> = {
   pending: "bg-niki-gold/15 text-[#8a5a00]",
-  fulfilled: "bg-niki-success/10 text-niki-success",
+  fulfilled: "bg-niki-success/10 text-niki-success-text",
   rejected: "bg-niki-danger/10 text-niki-danger",
 };
 
@@ -150,12 +150,12 @@ export default async function AgentLeaderboardPage() {
                 <li key={entry.id} className="flex items-start justify-between gap-4 py-2.5">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-niki-ink">{entry.narration}</p>
-                    <p className="text-[11px] text-niki-ink/45">{formatWhen(entry.createdAt)}</p>
+                    <p className="text-[11px] text-niki-muted">{formatWhen(entry.createdAt)}</p>
                   </div>
                   <p
                     className={cn(
                       "shrink-0 font-figures text-sm font-bold",
-                      entry.points < 0 ? "text-niki-ink/50" : "text-niki-success",
+                      entry.points < 0 ? "text-niki-muted" : "text-niki-success-text",
                     )}
                   >
                     {entry.points > 0 ? "+" : "−"}
@@ -176,7 +176,7 @@ export default async function AgentLeaderboardPage() {
                 <li key={row.id} className="flex items-center justify-between gap-3 py-2.5">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-niki-ink">{row.label}</p>
-                    <p className="text-[11px] text-niki-ink/45">
+                    <p className="text-[11px] text-niki-muted">
                       {row.points.toLocaleString("en-GH")} points · {formatWhen(row.createdAt)}
                     </p>
                   </div>

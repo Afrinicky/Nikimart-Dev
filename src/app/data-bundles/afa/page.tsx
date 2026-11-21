@@ -15,6 +15,7 @@ export default async function AfaPage() {
   return (
     <>
       <PageHeader
+        homeHref="/data-bundles"
         title="AFA registration"
         subtitle="Register a number for AFA to unlock agent bundle rates. Fill in the details exactly as they appear on the Ghana Card."
         crumbs={[{ label: "Data bundles", href: "/data-bundles" }, { label: "AFA registration" }]}
@@ -25,7 +26,7 @@ export default async function AfaPage() {
         <div className="mx-auto max-w-2xl rounded-3xl bg-white p-6 ring-1 ring-niki-edge sm:p-8">
           <AfaForm price={config.afaPrice} />
         </div>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-niki-ink/40">
+        <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-niki-muted">
           Registrations are reviewed by the network before approval. Details that don&apos;t match the
           Ghana Card are rejected, so please check them before paying.
         </p>

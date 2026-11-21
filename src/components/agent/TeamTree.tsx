@@ -53,13 +53,13 @@ function Node({ m, nested }: { m: TreeNode; nested?: boolean }) {
       )}
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold text-niki-ink">{m.storeName}</span>
-        <span className="block truncate font-mono text-[11px] text-niki-ink/40">{m.code}</span>
+        <span className="block truncate font-mono text-[11px] text-niki-muted">{m.code}</span>
       </span>
       <span className="shrink-0 text-right">
         <span className="block font-figures text-sm font-bold text-niki-ink">
           {formatMoney(m.sales)}
         </span>
-        <span className="block text-[11px] text-niki-success">
+        <span className="block text-[11px] text-niki-success-text">
           {formatMoney(m.income)} to you
         </span>
       </span>
@@ -95,7 +95,7 @@ export function TeamTree({
       </div>
 
       {direct.length === 0 ? (
-        <p className="mt-3 rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+        <p className="mt-3 rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
           {empty}
         </p>
       ) : (

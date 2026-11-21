@@ -55,7 +55,7 @@ export function AfaForm({
   if (done) {
     return (
       <div className="animate-scale-in rounded-2xl bg-niki-success/10 p-6 text-center ring-1 ring-niki-success/30">
-        <BadgeCheck className="mx-auto h-8 w-8 text-niki-success" />
+        <BadgeCheck className="mx-auto h-8 w-8 text-niki-success-text" />
         <p className="mt-2 font-display font-bold text-niki-ink">Registration submitted</p>
         <p className="mt-1 text-sm text-niki-ink/70">
           Reference <span className="font-mono font-semibold">{done}</span>. We&apos;ll text you
@@ -115,11 +115,11 @@ export function AfaForm({
         busy={pending}
         pendingLabel="Opening Paystack…"
         icon={<BadgeCheck className="h-4 w-4" />}
-        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         {`Pay ${formatPrice(price)} & register`}
       </BusyButton>
-      <p className="text-center text-[11px] text-niki-ink/40">
+      <p className="text-center text-[11px] text-niki-muted">
         Secured by Paystack · MTN MoMo, Telecel Cash, AT Money & cards
       </p>
     </form>

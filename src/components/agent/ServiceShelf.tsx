@@ -72,23 +72,23 @@ function ShelfCard({ item }: { item: ShelfItem }) {
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="font-display font-bold text-niki-ink">{item.name}</h3>
-          <p className="mt-0.5 line-clamp-2 text-xs text-niki-ink/55">{item.tagline}</p>
+          <p className="mt-0.5 line-clamp-2 text-xs text-niki-muted">{item.tagline}</p>
         </div>
       </div>
 
       <dl className="grid grid-cols-3 gap-2 border-t border-niki-edge bg-niki-surface/60 px-4 py-3 text-sm">
         <div>
-          <dt className="text-[11px] font-medium text-niki-ink/45">From</dt>
+          <dt className="text-[11px] font-medium text-niki-muted">From</dt>
           <dd className="font-figures font-bold text-niki-ink">{formatPrice(item.fromPrice)}</dd>
         </div>
         <div>
-          <dt className="text-[11px] font-medium text-niki-ink/45">You earn up to</dt>
-          <dd className="font-figures font-bold text-niki-success">
+          <dt className="text-[11px] font-medium text-niki-muted">You earn up to</dt>
+          <dd className="font-figures font-bold text-niki-success-text">
             {formatPrice(item.bestCommission)}
           </dd>
         </div>
         <div>
-          <dt className="text-[11px] font-medium text-niki-ink/45">Options</dt>
+          <dt className="text-[11px] font-medium text-niki-muted">Options</dt>
           <dd className="font-figures font-bold text-niki-ink">{item.options}</dd>
         </div>
       </dl>
@@ -102,8 +102,8 @@ function ShelfCard({ item }: { item: ShelfItem }) {
           className={cn(
             "niki-press flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold disabled:opacity-60",
             visible
-              ? "bg-niki-success/10 text-niki-success"
-              : "bg-niki-surface text-niki-ink/55 hover:bg-niki-black/5",
+              ? "bg-niki-success/10 text-niki-success-text"
+              : "bg-niki-surface text-niki-muted hover:bg-niki-black/5",
           )}
         >
           {visible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
@@ -125,7 +125,7 @@ function ShelfCard({ item }: { item: ShelfItem }) {
 export function ServiceShelf({ items }: { items: ShelfItem[] }) {
   if (items.length === 0) {
     return (
-      <p className="rounded-2xl bg-white p-8 text-center text-sm text-niki-ink/55 ring-1 ring-niki-edge">
+      <p className="rounded-2xl bg-white p-8 text-center text-sm text-niki-muted ring-1 ring-niki-edge">
         Nothing to sell yet. Services appear here as soon as Nickimart lists one.
       </p>
     );

@@ -80,8 +80,8 @@ export function SupportTabs({
             className={cn(
               "niki-press niki-focus flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold",
               tab === value
-                ? "border-niki-orange text-niki-orange"
-                : "border-transparent text-niki-ink/55 hover:text-niki-ink",
+                ? "border-niki-orange text-niki-orange-text"
+                : "border-transparent text-niki-muted hover:text-niki-ink",
             )}
           >
             <Icon className="h-4 w-4" />
@@ -140,7 +140,7 @@ function CallbackForm({ defaultName, defaultPhone }: { defaultName: string; defa
   if (done) {
     return (
       <div className="animate-scale-in rounded-2xl bg-niki-success/10 p-6 text-center ring-1 ring-niki-success/30">
-        <Check className="mx-auto h-8 w-8 text-niki-success" />
+        <Check className="mx-auto h-8 w-8 text-niki-success-text" />
         <p className="mt-2 font-display font-bold text-niki-ink">Callback requested</p>
         <p className="mt-1 text-sm text-niki-ink/70">{done}</p>
       </div>
@@ -218,7 +218,7 @@ function CallbackForm({ defaultName, defaultPhone }: { defaultName: string; defa
         busy={pending}
         pendingLabel="Sending…"
         icon={<Send className="h-4 w-4" />}
-        className="rounded-xl bg-niki-orange px-6 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="rounded-xl bg-niki-orange px-6 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         Request callback
       </BusyButton>
@@ -273,7 +273,7 @@ function ContactPanel({
 
   if (cards.length === 0) {
     return (
-      <p className="rounded-2xl bg-niki-surface px-4 py-10 text-center text-sm text-niki-ink/55">
+      <p className="rounded-2xl bg-niki-surface px-4 py-10 text-center text-sm text-niki-muted">
         Support contacts haven&apos;t been published yet. Use Request Callback and we&apos;ll come
         to you.
       </p>
@@ -287,7 +287,7 @@ function ContactPanel({
           key={c.title}
           className="flex flex-col items-center rounded-2xl bg-white p-6 text-center ring-1 ring-niki-edge"
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-ghana/10 text-niki-ghana">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-ghana/10 text-niki-ghana-text">
             <c.icon className="h-5 w-5" />
           </span>
           <p className="mt-3 font-display font-bold text-niki-ink">{c.title}</p>
@@ -316,7 +316,7 @@ function FaqPanel() {
         >
           <summary className="niki-focus flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-niki-ink">
             {f.q}
-            <span className="text-niki-ink/30 transition-transform group-open:rotate-45">+</span>
+            <span className="text-niki-muted transition-transform group-open:rotate-45">+</span>
           </summary>
           <p className="animate-fade-up mt-3 text-sm leading-relaxed text-niki-ink/65">{f.a}</p>
         </details>
@@ -350,7 +350,7 @@ function TermsPanel({
       <ol className="mt-3 space-y-3">
         {terms.map((t, i) => (
           <li key={t} className="flex gap-3 text-sm leading-relaxed text-niki-ink/70">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-niki-surface text-xs font-bold text-niki-ink/45">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-niki-surface text-xs font-bold text-niki-muted">
               {i + 1}
             </span>
             {t}

@@ -39,7 +39,7 @@ export function TeamShell({
           </ActionLink>
           <ActionLink
             href="/agent/team/new"
-            className="flex items-center gap-1.5 rounded-xl bg-niki-orange px-4 py-2 text-xs font-semibold text-white hover:bg-niki-orange-light"
+            className="flex items-center gap-1.5 rounded-xl bg-niki-orange px-4 py-2 text-xs font-semibold text-niki-ink hover:bg-niki-orange-light"
           >
             <UserPlus className="h-3.5 w-3.5" />
             Add an agent
@@ -58,8 +58,8 @@ export function TeamShell({
               className={cn(
                 "shrink-0 border-b-2 px-3.5 py-3 text-sm font-semibold transition-colors",
                 on
-                  ? "border-niki-orange text-niki-orange"
-                  : "border-transparent text-niki-ink/55 hover:text-niki-ink",
+                  ? "border-niki-orange text-niki-orange-text"
+                  : "border-transparent text-niki-muted hover:text-niki-ink",
               )}
             >
               {t.label}

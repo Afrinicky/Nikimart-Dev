@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { Field, inputClass } from "@/components/ui/Field";
 import { SubmitButton } from "@/components/auth/SubmitButton";
-import { AcceptTerms } from "@/components/ui/AcceptTerms";
+import { AcceptTerms, useTermsGate } from "@/components/ui/AcceptTerms";
 import { registerAction, type AuthFormState } from "@/lib/auth-actions";
 import { FormFeedback } from "@/components/ui/FormFeedback";
 
@@ -15,9 +15,12 @@ export function RegisterForm({
   callbackUrl?: string;
 }) {
   const [state, formAction] = useActionState<AuthFormState, FormData>(registerAction, {});
+  // Stops the submit before the network when the box is unticked, and
+  // brings the person back to it. The server still checks.
+  const terms = useTermsGate(state.fieldErrors?.acceptTerms);
 
   return (
-    <form action={formAction} className="mt-6 space-y-4" noValidate>
+    <form action={formAction} onSubmit={terms.guardSubmit} className="mt-6 space-y-4" noValidate>
       {callbackUrl ? <input type="hidden" name="callbackUrl" value={callbackUrl} /> : null}
       <Field label="Full name" htmlFor="name" hint={state.fieldErrors?.name}>
         <input
@@ -100,7 +103,7 @@ export function RegisterForm({
         </Field>
       ) : null}
 
-      <AcceptTerms audience="customer" error={state.fieldErrors?.acceptTerms} />
+      <AcceptTerms audience="customer" {...terms.termsProps} />
 
       <FormFeedback error={state.error} />
       <SubmitButton>Create account</SubmitButton>

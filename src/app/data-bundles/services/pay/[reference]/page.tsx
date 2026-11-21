@@ -42,6 +42,7 @@ export default async function ServicePayPage({
   return (
     <>
       <PageHeader
+        homeHref="/data-bundles"
         title={order.serviceName}
         subtitle={`Prepared for ${order.customerName}`}
         crumbs={[{ label: "Data bundles", href: "/data-bundles" }, { label: "Payment" }]}
@@ -53,37 +54,37 @@ export default async function ServicePayPage({
           <div className="rounded-3xl bg-white p-6 ring-1 ring-niki-edge sm:p-8">
             <dl className="rounded-2xl bg-niki-surface p-4 text-sm">
               <div className="flex items-center justify-between py-1">
-                <dt className="text-niki-ink/55">Service</dt>
+                <dt className="text-niki-muted">Service</dt>
                 <dd className="font-semibold text-niki-ink">{order.serviceName}</dd>
               </div>
               <div className="flex items-center justify-between py-1">
-                <dt className="text-niki-ink/55">Option</dt>
+                <dt className="text-niki-muted">Option</dt>
                 <dd className="font-semibold text-niki-ink">{order.variantName}</dd>
               </div>
               {order.speedLabel ? (
                 <div className="flex items-center justify-between py-1">
-                  <dt className="text-niki-ink/55">Speed</dt>
+                  <dt className="text-niki-muted">Speed</dt>
                   <dd className="font-semibold text-niki-ink">{order.speedLabel}</dd>
                 </div>
               ) : null}
               {order.turnaround ? (
                 <div className="flex items-center justify-between py-1">
-                  <dt className="text-niki-ink/55">Turnaround</dt>
+                  <dt className="text-niki-muted">Turnaround</dt>
                   <dd className="flex items-center gap-1 font-semibold text-niki-ink">
-                    <Clock3 className="h-3.5 w-3.5 text-niki-ink/35" />
+                    <Clock3 className="h-3.5 w-3.5 text-niki-muted" />
                     {order.turnaround}
                   </dd>
                 </div>
               ) : null}
               <div className="flex items-center justify-between border-t border-niki-edge pt-2">
-                <dt className="text-niki-ink/55">Amount to pay</dt>
-                <dd className="font-figures text-lg font-bold text-niki-orange">
+                <dt className="text-niki-muted">Amount to pay</dt>
+                <dd className="font-figures text-lg font-bold text-niki-orange-text">
                   {formatPrice(order.price)}
                 </dd>
               </div>
             </dl>
 
-            <p className="mt-3 font-mono text-[11px] text-niki-ink/40">{order.reference}</p>
+            <p className="mt-3 font-mono text-[11px] text-niki-muted">{order.reference}</p>
 
             <div className="mt-5">
               {closed ? (
@@ -103,7 +104,7 @@ export default async function ServicePayPage({
                 href={store.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex shrink-0 items-center gap-1.5 rounded-full bg-niki-ghana px-5 py-2.5 text-sm font-semibold text-white"
+                className="flex shrink-0 items-center gap-1.5 rounded-full bg-niki-ghana-text px-5 py-2.5 text-sm font-semibold text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp
@@ -111,9 +112,9 @@ export default async function ServicePayPage({
             ) : null}
           </div>
 
-          <p className="mt-6 text-center text-xs text-niki-ink/40">
+          <p className="mt-6 text-center text-xs text-niki-muted">
             Already paid?{" "}
-            <Link href={orderHref} className="font-semibold text-niki-orange hover:underline">
+            <Link href={orderHref} className="font-semibold text-niki-orange-text hover:underline">
               Open your application
             </Link>
             .

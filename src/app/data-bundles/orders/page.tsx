@@ -19,6 +19,7 @@ export default async function DataOrdersPage({
   return (
     <>
       <PageHeader
+        homeHref="/data-bundles"
         title="Track a data order"
         subtitle="Enter your reference or the phone number you paid with to see where your bundle is."
         crumbs={[{ label: "Data bundles", href: "/data-bundles" }, { label: "Track order" }]}
@@ -42,7 +43,7 @@ export default async function DataOrdersPage({
             Need another bundle?{" "}
             <ActionLink
               href="/data-bundles"
-              className="font-semibold text-niki-orange hover:underline"
+              className="font-semibold text-niki-orange-text hover:underline"
             >
               Back to the data store
             </ActionLink>

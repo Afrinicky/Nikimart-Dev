@@ -44,11 +44,11 @@ export const dynamic = "force-dynamic";
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="rounded-2xl bg-white p-4 ring-1 ring-niki-edge sm:p-5">
-      <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-niki-ink/45">
+      <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-niki-muted">
         {label}
       </p>
       <p className="mt-2 font-figures text-xl font-bold text-niki-ink sm:text-2xl">{value}</p>
-      {hint ? <p className="mt-1 text-xs text-niki-ink/50">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs text-niki-muted">{hint}</p> : null}
     </div>
   );
 }
@@ -56,7 +56,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 function Line({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-niki-edge py-2.5 last:border-0">
-      <dt className="shrink-0 text-sm text-niki-ink/55">{label}</dt>
+      <dt className="shrink-0 text-sm text-niki-muted">{label}</dt>
       <dd className="min-w-0 truncate text-right text-sm font-medium text-niki-ink">{value}</dd>
     </div>
   );
@@ -90,7 +90,7 @@ export default async function TeamMemberPage({
     <div className="space-y-5">
       <ActionLink
         href="/agent/team"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-niki-ink/60 hover:text-niki-orange"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-niki-ink/60 hover:text-niki-orange-text"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to my team
@@ -131,7 +131,7 @@ export default async function TeamMemberPage({
             icon={ReceiptText}
           >
             {entries.length === 0 ? (
-              <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+              <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
                 They have earned you nothing in this window.
               </p>
             ) : (
@@ -142,11 +142,11 @@ export default async function TeamMemberPage({
                       <p className="truncate text-sm font-medium text-niki-ink">
                         {TEAM_INCOME_LABELS[e.type as TeamIncomeType] ?? e.type}
                       </p>
-                      <p className="truncate text-[11px] text-niki-ink/45">
+                      <p className="truncate text-[11px] text-niki-muted">
                         {formatWhen(e.createdAt)}
                       </p>
                     </div>
-                    <span className="shrink-0 font-figures text-sm font-bold text-niki-success">
+                    <span className="shrink-0 font-figures text-sm font-bold text-niki-success-text">
                       +{formatMoney(e.amount)}
                     </span>
                   </li>
@@ -157,7 +157,7 @@ export default async function TeamMemberPage({
 
           <Card title="What they have been selling" description="Their last ten paid orders" icon={ListOrdered}>
             {member.recentOrders.length === 0 ? (
-              <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+              <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
                 They have not sold anything yet. This is where a call helps.
               </p>
             ) : (
@@ -168,7 +168,7 @@ export default async function TeamMemberPage({
                       <p className="truncate text-sm font-medium text-niki-ink">
                         {o.sizeGb}GB {o.network}
                       </p>
-                      <p className="truncate font-mono text-[11px] text-niki-ink/45">
+                      <p className="truncate font-mono text-[11px] text-niki-muted">
                         {o.reference} · {formatWhen(o.createdAt)}
                       </p>
                     </div>
@@ -187,7 +187,7 @@ export default async function TeamMemberPage({
             icon={Users}
           >
             {member.recruits.length === 0 ? (
-              <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+              <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
                 They have not recruited anybody yet.
               </p>
             ) : (
@@ -196,9 +196,9 @@ export default async function TeamMemberPage({
                   <li key={r.id} className="flex items-center justify-between gap-3 py-2.5">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-niki-ink">{r.storeName}</p>
-                      <p className="truncate font-mono text-[11px] text-niki-ink/45">{r.code}</p>
+                      <p className="truncate font-mono text-[11px] text-niki-muted">{r.code}</p>
                     </div>
-                    <span className="shrink-0 text-[11px] text-niki-ink/45">
+                    <span className="shrink-0 text-[11px] text-niki-muted">
                       {formatWhen(r.joinedAt)}
                     </span>
                   </li>
@@ -216,7 +216,7 @@ export default async function TeamMemberPage({
               <Line
                 label="Earned you"
                 value={
-                  <span className="text-niki-success">{formatMoney(member.lifetimeIncome)}</span>
+                  <span className="text-niki-success-text">{formatMoney(member.lifetimeIncome)}</span>
                 }
               />
               <Line
@@ -233,7 +233,7 @@ export default async function TeamMemberPage({
                 label="Registration"
                 value={
                   member.registrationPaid ? (
-                    <span className="text-niki-success">Paid</span>
+                    <span className="text-niki-success-text">Paid</span>
                   ) : (
                     <span className="text-amber-600">Not paid yet</span>
                   )
@@ -258,7 +258,7 @@ export default async function TeamMemberPage({
                   member.ownerPhone || member.supportPhone ? (
                     <a
                       href={`tel:${member.ownerPhone || member.supportPhone}`}
-                      className="font-mono text-niki-trust hover:underline"
+                      className="font-mono text-niki-trust-text hover:underline"
                     >
                       {member.ownerPhone || member.supportPhone}
                     </a>
@@ -273,7 +273,7 @@ export default async function TeamMemberPage({
                   member.ownerEmail ? (
                     <a
                       href={`mailto:${member.ownerEmail}`}
-                      className="text-niki-trust hover:underline"
+                      className="text-niki-trust-text hover:underline"
                     >
                       {member.ownerEmail}
                     </a>

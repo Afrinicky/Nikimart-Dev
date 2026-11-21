@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Check, CreditCard, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Check, CreditCard } from "lucide-react";
 import { inputClass } from "@/components/ui/Field";
+import { Dialog } from "@/components/ui/Dialog";
 import { BusyButton } from "@/components/ui/motion";
 import { BundleCard, NetworkTabs } from "@/components/data/BundleCard";
 import { ServiceCard, type StoreService } from "@/components/data/ServiceCard";
@@ -19,6 +20,9 @@ export interface StoreBundle {
   price: number;
   validity: string;
 }
+
+/** The grid the network tabs swap; one panel, replaced in place. */
+const PANEL_ID = "bundle-store-panel";
 
 export interface NetworkGroup {
   network: Network;
@@ -83,6 +87,7 @@ export function BundleStore({
     <div>
       {/* Network chooser, with the services shelf at the end of the row. */}
       <NetworkTabs
+        panelId={PANEL_ID}
         networks={groups.map((g) => g.network)}
         value={network}
         onChange={(n) => {
@@ -109,6 +114,9 @@ export function BundleStore({
               visibly a change, rather than a swap. */}
           <div
             key="services"
+            id={PANEL_ID}
+            role="tabpanel"
+            aria-label={servicesLabel}
             className="stagger-children mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           >
             {services.map((s) => (
@@ -136,6 +144,9 @@ export function BundleStore({
               is then visibly a change, not a swap. */}
           <div
             key={active.network}
+            id={PANEL_ID}
+            role="tabpanel"
+            aria-label={`${NETWORK_INFO[active.network].label} bundles`}
             className="stagger-children mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           >
             {active.bundles.map((b) => (
@@ -196,19 +207,6 @@ export function PaystackDialog({
   const worthJudging = phone.replace(/\D/g, "").length >= 10;
   const phoneProblem = !check.ok && worthJudging ? check.message : null;
 
-  // Escape closes; the body stops scrolling behind the dialog.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !pending) onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose, pending]);
-
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -236,150 +234,156 @@ export function PaystackDialog({
   }
 
   return (
-    <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-niki-black/70 backdrop-blur-sm sm:items-center">
-      <button
-        type="button"
-        aria-label="Close"
-        className="absolute inset-0"
-        onClick={() => !pending && onClose()}
-      />
-
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Pay with Paystack"
-        className="animate-sheet-up relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-white pb-[max(env(safe-area-inset-bottom),4.5rem)] shadow-2xl sm:max-w-md sm:rounded-3xl sm:pb-0"
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-niki-edge px-5 py-4">
-          <p className="font-display text-lg font-bold text-niki-ink">Pay with Paystack</p>
-          <button
-            type="button"
-            onClick={() => !pending && onClose()}
-            aria-label="Close"
-            className="niki-press niki-focus rounded-full p-1.5 text-niki-ink/40 hover:bg-niki-surface hover:text-niki-ink"
+    <Dialog
+      open
+      onClose={onClose}
+      title="Pay with Paystack"
+      // A payment that has been started cannot be abandoned by pressing
+      // Escape or tapping beside the sheet.
+      locked={pending}
+    >
+      {done ? (
+        // The reference is the only way back to this order, so it is
+        // announced rather than just rendered.
+        <div
+          role="status"
+          aria-live="polite"
+          className="animate-scale-in rounded-2xl bg-niki-success/10 p-5 text-center ring-1 ring-niki-success/30"
+        >
+          <Check className="mx-auto h-8 w-8 text-niki-success" aria-hidden />
+          <p className="mt-2 font-display font-bold text-niki-ink">Order placed</p>
+          <p className="mt-1 text-sm text-niki-ink/70">
+            Reference <span className="font-mono font-semibold">{done}</span>. We&apos;ll text{" "}
+            {check.ok ? check.local : phone} once the data lands.
+          </p>
+          <a
+            href={`${trackHref}?q=${encodeURIComponent(done)}`}
+            className="niki-press mt-4 inline-flex rounded-full bg-niki-black px-5 py-2.5 text-sm font-semibold text-white"
           >
-            <X className="h-5 w-5" />
-          </button>
+            Track this order
+          </a>
         </div>
+      ) : (
+        <form onSubmit={submit} className="space-y-4" noValidate>
+          {/*
+            This dialog keeps the colours it had before the contrast pass, by
+            decision: it is the checkout, it is the screen everyone recognises,
+            and it was signed off as it stands.
 
-        <div className="p-5">
-          {done ? (
-            <div className="animate-scale-in rounded-2xl bg-niki-success/10 p-5 text-center ring-1 ring-niki-success/30">
-              <Check className="mx-auto h-8 w-8 text-niki-success" />
-              <p className="mt-2 font-display font-bold text-niki-ink">Order placed</p>
-              <p className="mt-1 text-sm text-niki-ink/70">
-                Reference <span className="font-mono font-semibold">{done}</span>. We&apos;ll text{" "}
-                {check.ok ? check.local : phone} once the data lands.
-              </p>
-              <a
-                href={`${trackHref}?q=${encodeURIComponent(done)}`}
-                className="niki-press mt-4 inline-flex rounded-full bg-niki-black px-5 py-2.5 text-sm font-semibold text-white"
-              >
-                Track this order
-              </a>
+            So the muted greys here are opacities of the ink rather than the
+            `niki-muted` token the rest of the shop moved to, and they do not
+            reach 4.5:1 — ink/55 is 4.12:1, ink/50 is 3.50:1 and the Paystack
+            footnote at ink/40 is 2.61:1. Full-strength orange on the amount is
+            2.87:1, as is white on the orange button.
+
+            Nothing here is an oversight to tidy up later. If the decision is
+            revisited, the replacements are niki-muted for the labels and
+            hints, niki-orange-text for the amount, and ink on the button.
+          */}
+          {/* What you're buying, and what it costs. */}
+          <dl className="rounded-2xl bg-niki-surface p-4 text-sm">
+            <div className="flex items-center justify-between py-1">
+              <dt className="text-niki-ink/55">Network</dt>
+              <dd className="font-semibold text-niki-ink">{info.label}</dd>
             </div>
-          ) : (
-            <form onSubmit={submit} className="space-y-4" noValidate>
-              {/* What you're buying, and what it costs. */}
-              <dl className="rounded-2xl bg-niki-surface p-4 text-sm">
-                <div className="flex items-center justify-between py-1">
-                  <dt className="text-niki-ink/55">Network</dt>
-                  <dd className="font-semibold text-niki-ink">{info.label}</dd>
-                </div>
-                <div className="flex items-center justify-between py-1">
-                  <dt className="text-niki-ink/55">Data Size</dt>
-                  <dd className="font-semibold text-niki-ink">{bundleLabel(bundle.sizeGb)}</dd>
-                </div>
-                <div className="flex items-center justify-between py-1">
-                  <dt className="text-niki-ink/55">Amount to pay</dt>
-                  <dd className="font-figures text-lg font-bold text-niki-orange">
-                    {formatMoney(bundle.price)}
-                  </dd>
-                </div>
-              </dl>
+            <div className="flex items-center justify-between py-1">
+              <dt className="text-niki-ink/55">Data Size</dt>
+              <dd className="font-semibold text-niki-ink">{bundleLabel(bundle.sizeGb)}</dd>
+            </div>
+            <div className="flex items-center justify-between py-1">
+              <dt className="text-niki-ink/55">Amount to pay</dt>
+              <dd className="font-figures text-lg font-bold text-niki-orange">
+                {formatMoney(bundle.price)}
+              </dd>
+            </div>
+          </dl>
 
-              {error ? (
-                <p className="animate-fade-up rounded-xl bg-niki-danger/10 px-4 py-3 text-sm font-medium text-niki-danger">
-                  {error}
-                </p>
-              ) : null}
+          {error ? (
+            <p
+              role="alert"
+              className="animate-fade-up rounded-xl bg-niki-danger/10 px-4 py-3 text-sm font-medium text-niki-danger"
+            >
+              {error}
+            </p>
+          ) : null}
 
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-medium text-niki-ink">
-                  Phone Number <span className="text-niki-danger">*</span>
-                </span>
-                <input
-                  inputMode="tel"
-                  autoComplete="tel"
-                  autoFocus
-                  required
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="0241234567"
-                  maxLength={15}
-                  aria-invalid={phoneProblem ? true : undefined}
-                  className={cn(
-                    inputClass,
-                    phoneProblem && "border-niki-danger focus:border-niki-danger focus:ring-niki-danger/20",
-                  )}
-                />
-                {phoneProblem ? (
-                  <span
-                    role="alert"
-                    className="animate-fade-in mt-1 block text-xs font-medium text-niki-danger"
-                  >
-                    {phoneProblem}
-                  </span>
-                ) : (
-                  <span className="mt-1 block text-xs text-niki-ink/50">
-                    10 digits starting with 0. The data is credited to this number.
-                  </span>
-                )}
-              </label>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-niki-ink">
+              Phone Number <span className="text-niki-danger">*</span>
+            </span>
+            <input
+              inputMode="tel"
+              autoComplete="tel"
+              autoFocus
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="0241234567"
+              maxLength={15}
+              aria-invalid={phoneProblem ? true : undefined}
+              className={cn(
+                inputClass,
+                phoneProblem &&
+                  "border-niki-danger focus:border-niki-danger focus:ring-niki-danger/20",
+              )}
+            />
+            {phoneProblem ? (
+              <span
+                role="alert"
+                className="animate-fade-in mt-1 block text-xs font-medium text-niki-danger"
+              >
+                {phoneProblem}
+              </span>
+            ) : (
+              <span className="mt-1 block text-xs text-niki-ink/50">
+                10 digits starting with 0. The data is credited to this number.
+              </span>
+            )}
+          </label>
 
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-medium text-niki-ink">
-                  Email <span className="font-normal text-niki-ink/50">(optional)</span>
-                </span>
-                <input
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="customer@example.com"
-                  className={inputClass}
-                />
-              </label>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-niki-ink">
+              Email <span className="font-normal text-niki-ink/50">(optional)</span>
+            </span>
+            <input
+              type="email"
+              autoComplete="email"
+              // A receipt address is not a word, and the browser's spellchecker
+              // underlining it looks like a validation error.
+              spellCheck={false}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="customer@example.com"
+              className={inputClass}
+            />
+          </label>
 
-              <div className="flex gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  disabled={pending}
-                  className="niki-press niki-focus flex-1 rounded-xl bg-niki-surface px-4 py-3 text-sm font-bold text-niki-ink/70 hover:bg-niki-black/5 disabled:opacity-60"
-                >
-                  Cancel
-                </button>
-                <BusyButton
-                  type="submit"
-                  busy={pending}
-                  disabled={!check.ok}
-                  pendingLabel="Opening Paystack…"
-                  icon={<CreditCard className="h-4 w-4" />}
-                  className="flex-[1.6] whitespace-nowrap rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
-                >
-                  Continue to Paystack
-                </BusyButton>
-              </div>
+          <div className="flex gap-3 pt-1">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={pending}
+              className="niki-press niki-focus flex-1 rounded-xl bg-niki-surface px-4 py-3 text-sm font-bold text-niki-ink/70 hover:bg-niki-black/5 disabled:opacity-60"
+            >
+              Cancel
+            </button>
+            <BusyButton
+              type="submit"
+              busy={pending}
+              disabled={!check.ok}
+              pendingLabel="Opening Paystack…"
+              icon={<CreditCard className="h-4 w-4" />}
+              className="flex-[1.6] whitespace-nowrap rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
+            >
+              Continue to Paystack
+            </BusyButton>
+          </div>
 
-              <p className="text-center text-[11px] text-niki-ink/40">
-                Secured by Paystack · MTN MoMo, Telecel Cash, AT Money &amp; cards
-              </p>
-            </form>
-          )}
-        </div>
-      </div>
-    </div>
+          <p className="text-center text-[11px] text-niki-ink/40">
+            Secured by Paystack · MTN MoMo, Telecel Cash, AT Money &amp; cards
+          </p>
+        </form>
+      )}
+    </Dialog>
   );
 }

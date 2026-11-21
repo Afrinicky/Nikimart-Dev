@@ -47,8 +47,8 @@ export default async function TeamBuildPage() {
 
       <TeamPosts posts={posts} />
 
-      <p className="flex items-start gap-2.5 rounded-2xl bg-white px-5 py-4 text-xs leading-relaxed text-niki-ink/55 ring-1 ring-niki-edge">
-        <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-niki-ink/35" />
+      <p className="flex items-start gap-2.5 rounded-2xl bg-white px-5 py-4 text-xs leading-relaxed text-niki-muted ring-1 ring-niki-edge">
+        <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-niki-muted" />
         <span>
           Your team sees announcements on their own dashboard. Keep one pinned for the thing you
           are tired of repeating.

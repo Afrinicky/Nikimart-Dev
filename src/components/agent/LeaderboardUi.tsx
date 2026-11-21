@@ -27,7 +27,7 @@ export function RankBadge({ rank, size = "md" }: { rank: number; size?: "sm" | "
   const podium: Record<number, string> = {
     1: "bg-niki-gold/20 text-[#8a5a00] ring-niki-gold/60",
     2: "bg-niki-ink/10 text-niki-ink/70 ring-niki-ink/25",
-    3: "bg-niki-orange/15 text-niki-orange ring-niki-orange/40",
+    3: "bg-niki-orange/15 text-niki-orange-text ring-niki-orange/40",
   };
   return (
     <span
@@ -35,7 +35,7 @@ export function RankBadge({ rank, size = "md" }: { rank: number; size?: "sm" | "
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-full font-figures font-bold ring-1",
         size === "sm" ? "h-7 w-7 text-xs" : "h-9 w-9 text-sm",
-        podium[rank] ?? "bg-niki-surface text-niki-ink/50 ring-niki-edge",
+        podium[rank] ?? "bg-niki-surface text-niki-muted ring-niki-edge",
       )}
     >
       {rank}
@@ -51,7 +51,7 @@ export function GradePill({ grade }: { grade: "EXCELLENT" | "EXCEPTIONAL" }) {
         "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide",
         grade === "EXCEPTIONAL"
           ? "bg-niki-gold/20 text-[#8a5a00]"
-          : "bg-niki-success/10 text-niki-success",
+          : "bg-niki-success/10 text-niki-success-text",
       )}
     >
       <Award className="h-3 w-3" />
@@ -82,19 +82,19 @@ export function LeaderRow({
         <p className="flex items-center gap-2 truncate text-sm font-semibold text-niki-ink">
           <span className="truncate">{row.isYou ? "You" : row.storeName}</span>
           {row.isYou ? (
-            <span className="shrink-0 rounded-full bg-niki-orange px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="shrink-0 rounded-full bg-niki-orange px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-niki-ink">
               You
             </span>
           ) : null}
         </p>
-        <p className="flex items-center gap-2 truncate text-[11px] text-niki-ink/45">
+        <p className="flex items-center gap-2 truncate text-[11px] text-niki-muted">
           <span className="font-mono">{row.code}</span>
           {row.grade ? <GradePill grade={row.grade} /> : null}
         </p>
       </div>
       <div className="shrink-0 text-right">
         <p className="font-figures text-base font-bold text-niki-ink">{row.score}</p>
-        <p className="text-[10px] uppercase tracking-wide text-niki-ink/40">{unit}</p>
+        <p className="text-[10px] uppercase tracking-wide text-niki-muted">{unit}</p>
       </div>
     </li>
   );
@@ -128,12 +128,12 @@ export function BoardCard({
     <section className={cn("rounded-2xl bg-white p-4 ring-1 ring-niki-edge sm:p-5", className)}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange-text">
             <Icon className="h-4.5 w-4.5" />
           </span>
           <div>
             <h3 className="font-display font-bold text-niki-ink">{board.title}</h3>
-            <p className="text-[11px] text-niki-ink/50">{board.periodLabel}</p>
+            <p className="text-[11px] text-niki-muted">{board.periodLabel}</p>
           </div>
         </div>
         {board.you ? (
@@ -144,7 +144,7 @@ export function BoardCard({
       </div>
 
       {shown.length === 0 ? (
-        <p className="mt-4 rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+        <p className="mt-4 rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
           {board.note ?? "Nobody is on this board yet. Be the first."}
         </p>
       ) : (

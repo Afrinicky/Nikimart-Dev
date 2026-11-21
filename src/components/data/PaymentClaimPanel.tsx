@@ -88,7 +88,7 @@ export function PaymentClaimPanel({
         <p
           className={
             notice.tone === "ok"
-              ? "animate-fade-up mb-3 flex items-start gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success"
+              ? "animate-fade-up mb-3 flex items-start gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text"
               : "animate-fade-up mb-3 flex items-start gap-2 rounded-xl bg-niki-danger/10 px-4 py-3 text-sm font-medium text-niki-danger"
           }
         >
@@ -107,7 +107,7 @@ export function PaymentClaimPanel({
             Tell us where {formatPrice(amount)} went
           </p>
           <div>
-            <label htmlFor="claim-contact" className="text-xs font-medium text-niki-ink/55">
+            <label htmlFor="claim-contact" className="text-xs font-medium text-niki-muted">
               The number you paid with
             </label>
             <input
@@ -121,7 +121,7 @@ export function PaymentClaimPanel({
             />
           </div>
           <div>
-            <label htmlFor="claim-note" className="text-xs font-medium text-niki-ink/55">
+            <label htmlFor="claim-note" className="text-xs font-medium text-niki-muted">
               Anything that helps us trace it (optional)
             </label>
             <input
@@ -137,7 +137,7 @@ export function PaymentClaimPanel({
               type="button"
               onClick={send}
               disabled={sending}
-              className="niki-press niki-focus inline-flex items-center gap-2 rounded-full bg-niki-orange px-5 py-2.5 text-sm font-bold text-white disabled:opacity-60"
+              className="niki-press niki-focus inline-flex items-center gap-2 rounded-full bg-niki-orange px-5 py-2.5 text-sm font-bold text-niki-ink disabled:opacity-60"
             >
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               {sending ? "Sending…" : "Submit claim"}

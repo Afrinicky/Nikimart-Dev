@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 py-2">
-      <dt className="text-sm text-niki-ink/55">{label}</dt>
+      <dt className="text-sm text-niki-muted">{label}</dt>
       <dd className="text-right text-sm font-semibold text-niki-ink">{value}</dd>
     </div>
   );
@@ -61,7 +61,7 @@ export default async function AgentOrderDetailPage({
     <div className="space-y-5">
       <ActionLink
         href="/agent/orders"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-niki-ink/60 hover:text-niki-orange"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-niki-ink/60 hover:text-niki-orange-text"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to orders
@@ -91,9 +91,9 @@ export default async function AgentOrderDetailPage({
                   <span
                     className={cn(
                       order.commissionStatus === "earned"
-                        ? "text-niki-success"
+                        ? "text-niki-success-text"
                         : order.commissionStatus === "void"
-                          ? "text-niki-ink/35 line-through"
+                          ? "text-niki-muted line-through"
                           : "text-niki-ink/60",
                     )}
                     title={commissionNote}
@@ -106,7 +106,7 @@ export default async function AgentOrderDetailPage({
               }
             />
           </dl>
-          <p className="mt-3 text-xs text-niki-ink/50">{commissionNote}.</p>
+          <p className="mt-3 text-xs text-niki-muted">{commissionNote}.</p>
         </Card>
 
         <Card title="Customer & delivery" icon={Phone}>

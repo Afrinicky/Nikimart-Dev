@@ -94,14 +94,14 @@ function Slot({
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5 text-sm font-semibold text-niki-ink">
             {name ? (
-              <Check className="h-4 w-4 text-niki-success" />
+              <Check className="h-4 w-4 text-niki-success-text" />
             ) : (
-              <Paperclip className="h-4 w-4 text-niki-ink/35" />
+              <Paperclip className="h-4 w-4 text-niki-muted" />
             )}
             {slot.label}
             {slot.required && !name ? <span className="text-niki-danger">*</span> : null}
           </span>
-          <span className="mt-0.5 block truncate text-xs text-niki-ink/50">
+          <span className="mt-0.5 block truncate text-xs text-niki-muted">
             {name ?? slot.hint ?? "Photo or PDF"}
           </span>
         </span>
@@ -153,7 +153,7 @@ export function ServiceDocuments({
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="font-display font-bold text-niki-ink">Documents</p>
-        <p className="text-xs text-niki-ink/55">
+        <p className="text-xs text-niki-muted">
           {outstanding === 0
             ? "Everything we need is in."
             : `${outstanding} still needed before we can start.`}
@@ -164,7 +164,7 @@ export function ServiceDocuments({
           <Slot key={s.key} slot={s} reference={reference} maxBytes={maxBytes} />
         ))}
       </ul>
-      <p className="mt-3 text-xs text-niki-ink/45">
+      <p className="mt-3 text-xs text-niki-muted">
         Up to {(maxBytes / 1_000_000).toFixed(1).replace(/\.0$/, "")}MB each. Nothing was stored
         before your payment cleared.
       </p>

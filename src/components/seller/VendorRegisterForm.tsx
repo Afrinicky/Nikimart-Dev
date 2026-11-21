@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { Field, inputClass } from "@/components/ui/Field";
 import { SubmitButton } from "@/components/auth/SubmitButton";
-import { AcceptTerms } from "@/components/ui/AcceptTerms";
+import { AcceptTerms, useTermsGate } from "@/components/ui/AcceptTerms";
 import { registerVendor, type VendorRegisterState } from "@/lib/seller-actions";
 import { SELLER_TYPE_LABELS, type SellerType } from "@/lib/types";
 import { FormFeedback } from "@/components/ui/FormFeedback";
@@ -30,11 +30,14 @@ export function VendorRegisterForm({
   via?: string;
 }) {
   const [state, formAction] = useActionState<VendorRegisterState, FormData>(registerVendor, {});
+  // Stops the submit before the network when the box is unticked, and
+  // brings the person back to it. The server still checks.
+  const terms = useTermsGate(state.fieldErrors?.acceptTerms);
   const [payoutMethod, setPayoutMethod] = useState<"momo" | "bank">("momo");
   const fe = state.fieldErrors ?? {};
 
   return (
-    <form action={formAction} className="space-y-8" noValidate>
+    <form action={formAction} onSubmit={terms.guardSubmit} className="space-y-8" noValidate>
       {/* The door they came through, which can carry a price of its own. The
           server re-reads it and re-prices from it, so this is a hint, not a
           number a browser gets to choose. */}
@@ -199,7 +202,7 @@ export function VendorRegisterForm({
 
       <FormFeedback error={state.error} />
       <div className="space-y-3">
-        <AcceptTerms audience="seller" error={state.fieldErrors?.acceptTerms} />
+        <AcceptTerms audience="seller" {...terms.termsProps} />
 
         <SubmitButton>Submit registration</SubmitButton>
         <p className="rounded-xl bg-niki-surface p-3 text-xs text-niki-ink/50">

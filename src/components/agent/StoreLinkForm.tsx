@@ -66,7 +66,7 @@ export function StoreLinkForm({
         </p>
       ) : null}
       {saved ? (
-        <p className="animate-fade-up flex items-center gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success">
+        <p className="animate-fade-up flex items-center gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text">
           <Check className="h-4 w-4" />
           {saved}
         </p>
@@ -76,7 +76,7 @@ export function StoreLinkForm({
       <div>
         <span className="mb-1.5 block text-sm font-medium text-niki-ink">Store URL</span>
         <div className="flex flex-col overflow-hidden rounded-xl border border-niki-edge-strong sm:flex-row">
-          <span className="bg-niki-surface px-4 py-2.5 font-mono text-sm text-niki-ink/50">
+          <span className="bg-niki-surface px-4 py-2.5 font-mono text-sm text-niki-muted">
             {origin}/store/
           </span>
           <input
@@ -86,7 +86,7 @@ export function StoreLinkForm({
             className="min-w-0 flex-1 border-0 bg-white px-4 py-2.5 font-mono text-sm text-niki-ink outline-none focus:ring-2 focus:ring-inset focus:ring-niki-orange/30"
           />
         </div>
-        <span className="mt-1 block text-xs text-niki-ink/50">
+        <span className="mt-1 block text-xs text-niki-muted">
           Only letters, numbers and hyphens. No spaces.
         </span>
       </div>
@@ -172,7 +172,7 @@ export function StoreLinkForm({
       <label className="block">
         <span className="mb-1.5 block text-sm font-medium text-niki-ink">
           About your store
-          <span className="font-normal text-niki-ink/50"> (shown to customers)</span>
+          <span className="font-normal text-niki-muted"> (shown to customers)</span>
         </span>
         <textarea
           rows={3}
@@ -188,7 +188,7 @@ export function StoreLinkForm({
         busy={pending}
         pendingLabel="Saving…"
         icon={<Save className="h-4 w-4" />}
-        className="rounded-xl bg-niki-orange px-6 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="rounded-xl bg-niki-orange px-6 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         Save store details
       </BusyButton>

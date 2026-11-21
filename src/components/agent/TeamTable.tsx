@@ -37,11 +37,11 @@ export function TeamTable({ rows, empty }: { rows: TeamTableRow[]; empty: string
   if (rows.length === 0) {
     return (
       <div className="px-4 py-12 text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-surface text-niki-ink/35">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-surface text-niki-muted">
           <Users className="h-5 w-5" />
         </span>
         <p className="mt-3 font-display font-bold text-niki-ink">No one here yet</p>
-        <p className="mx-auto mt-1 max-w-sm text-sm text-niki-ink/55">{empty}</p>
+        <p className="mx-auto mt-1 max-w-sm text-sm text-niki-muted">{empty}</p>
       </div>
     );
   }
@@ -50,7 +50,7 @@ export function TeamTable({ rows, empty }: { rows: TeamTableRow[]; empty: string
 
   return (
     <>
-      <div className="hidden grid-cols-12 gap-3 px-3 pb-2 text-[11px] font-semibold uppercase tracking-wide text-niki-ink/40 sm:grid">
+      <div className="hidden grid-cols-12 gap-3 px-3 pb-2 text-[11px] font-semibold uppercase tracking-wide text-niki-muted sm:grid">
         <span className="col-span-4">Agent</span>
         <span className="col-span-1 text-right">Orders</span>
         <span className="col-span-2 text-right">Sales</span>
@@ -84,7 +84,7 @@ export function TeamTable({ rows, empty }: { rows: TeamTableRow[]; empty: string
                       </span>
                     ) : null}
                   </p>
-                  <p className="truncate font-mono text-[11px] text-niki-ink/40">
+                  <p className="truncate font-mono text-[11px] text-niki-muted">
                     {m.code}
                     {m.ownerName ? ` · ${m.ownerName}` : ""}
                     {m.level === 2 ? " · 2nd level" : ""}
@@ -103,13 +103,13 @@ export function TeamTable({ rows, empty }: { rows: TeamTableRow[]; empty: string
                     {m.customers}
                     <span className="ml-1 sm:hidden">customers</span>
                   </span>
-                  <span className="text-niki-ink/45 sm:col-span-1 sm:text-right">
+                  <span className="text-niki-muted sm:col-span-1 sm:text-right">
                     {m.teamSize}
                     <span className="ml-1 sm:hidden">team</span>
                   </span>
-                  <span className="font-figures font-semibold text-niki-success sm:col-span-2 sm:text-right">
+                  <span className="font-figures font-semibold text-niki-success-text sm:col-span-2 sm:text-right">
                     {formatMoney(m.income)}
-                    <span className="ml-1 font-sans font-normal text-niki-ink/45 sm:hidden">
+                    <span className="ml-1 font-sans font-normal text-niki-muted sm:hidden">
                       to you
                     </span>
                   </span>

@@ -48,7 +48,7 @@ function Select({
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niki-ink/40" />
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niki-muted" />
     </div>
   );
 }
@@ -73,7 +73,7 @@ function SearchBox({ initial, onSearch }: { initial: string; onSearch: (q: strin
       }}
       className="relative"
     >
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niki-ink/35" />
+      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-niki-muted" />
       <input
         value={term}
         onChange={(e) => setTerm(e.target.value)}
@@ -84,7 +84,7 @@ function SearchBox({ initial, onSearch }: { initial: string; onSearch: (q: strin
       />
       <button
         type="submit"
-        className="niki-press niki-focus absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg bg-niki-orange px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-niki-orange-light"
+        className="niki-press niki-focus absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg bg-niki-orange px-3 py-1.5 text-xs font-bold text-niki-ink transition-colors hover:bg-niki-orange-light"
       >
         Search
       </button>
@@ -158,7 +158,7 @@ export function OrderFilters({
               <Download className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-px motion-reduce:transform-none motion-reduce:transition-none" />
             </span>
             Export
-            <span className="rounded-full bg-niki-black/5 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-niki-ink/55">
+            <span className="rounded-full bg-niki-black/5 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-niki-muted">
               xlsx
             </span>
           </a>
@@ -204,7 +204,7 @@ export function OrderFilters({
             />
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-niki-ink/50">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-niki-muted">
             <p>
               Showing <span className="font-semibold text-niki-ink/70">{shown}</span> of{" "}
               <span className="font-semibold text-niki-ink/70">{total}</span> {noun}

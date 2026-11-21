@@ -86,7 +86,7 @@ export function WithdrawPanel({
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="niki-press niki-focus rounded-full bg-niki-orange px-4 py-2 text-xs font-bold text-white hover:bg-niki-orange-light"
+            className="niki-press niki-focus rounded-full bg-niki-orange px-4 py-2 text-xs font-bold text-niki-ink hover:bg-niki-orange-light"
           >
             Withdraw
           </button>
@@ -94,14 +94,14 @@ export function WithdrawPanel({
       }
     >
       {done ? (
-        <p className="animate-fade-up flex items-center gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success">
+        <p className="animate-fade-up flex items-center gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text">
           <Check className="h-4 w-4" />
           {done}
         </p>
       ) : null}
 
       {!canWithdraw ? (
-        <p className="text-sm text-niki-ink/55">
+        <p className="text-sm text-niki-muted">
           Withdrawals open at {formatPrice(minWithdrawal + withdrawalFee)}.
         </p>
       ) : open ? (
@@ -125,7 +125,7 @@ export function WithdrawPanel({
                 placeholder={maxRequest.toFixed(2)}
                 className={inputClass}
               />
-              <span className="mt-1 block text-xs text-niki-ink/50">
+              <span className="mt-1 block text-xs text-niki-muted">
                 Max {formatPrice(maxRequest)}
                 {withdrawalFee > 0 ? ` · ${formatPrice(withdrawalFee)} fee deducted on top` : ""}
               </span>
@@ -176,7 +176,7 @@ export function WithdrawPanel({
             </label>
           </div>
 
-          <p className="text-xs text-niki-ink/50">
+          <p className="text-xs text-niki-muted">
             Paid by hand, usually the same day. Refunded to your balance if rejected.
           </p>
 
@@ -194,14 +194,14 @@ export function WithdrawPanel({
               busy={pending}
               pendingLabel="Sending request…"
               icon={<Banknote className="h-4 w-4" />}
-              className="flex-1 rounded-xl bg-niki-orange px-5 py-3 text-sm font-bold text-white hover:bg-niki-orange-light sm:flex-none"
+              className="flex-1 rounded-xl bg-niki-orange px-5 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light sm:flex-none"
             >
               Request withdrawal
             </BusyButton>
           </div>
         </form>
       ) : (
-        <p className="text-sm text-niki-ink/55">
+        <p className="text-sm text-niki-muted">
           {formatPrice(maxRequest)} is ready to go to your MoMo.
         </p>
       )}

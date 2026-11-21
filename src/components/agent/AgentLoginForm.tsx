@@ -82,7 +82,7 @@ function CodeStep({
       {callbackUrl ? <input type="hidden" name="callbackUrl" value={callbackUrl} /> : null}
 
       <div className="flex items-start gap-3 rounded-2xl bg-niki-surface px-4 py-3.5">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-niki-orange" />
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-niki-orange-text" />
         <p className="text-sm text-niki-ink/70">
           We sent a 6-digit code to {current.hint}. It expires in 10 minutes.
         </p>
@@ -107,7 +107,7 @@ function CodeStep({
 
       <a
         href={`/agent-login${identifier ? `?identifier=${encodeURIComponent(identifier)}` : ""}`}
-        className="niki-focus block text-center text-sm font-medium text-niki-ink/55 hover:text-niki-orange"
+        className="niki-focus block text-center text-sm font-medium text-niki-muted hover:text-niki-orange-text"
       >
         Start again
       </a>

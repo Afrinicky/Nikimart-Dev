@@ -62,7 +62,7 @@ export function ServicePricingTable({ rows }: { rows: ServicePricingRow[] }) {
 
   if (rows.length === 0) {
     return (
-      <p className="rounded-xl bg-niki-surface px-4 py-3 text-sm text-niki-ink/55">
+      <p className="rounded-xl bg-niki-surface px-4 py-3 text-sm text-niki-muted">
         No services are resold to agents yet.
       </p>
     );
@@ -77,9 +77,9 @@ export function ServicePricingTable({ rows }: { rows: ServicePricingRow[] }) {
       ) : null}
 
       <TableScroll>
-        <table className="w-full min-w-[720px] text-left text-sm">
+        <table className="niki-table-stack w-full sm:min-w-[720px] text-left text-sm">
           <thead>
-            <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-ink/45">
+            <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-muted">
               <th className="py-2.5 pr-4 font-semibold">Service</th>
               <th className="py-2.5 pr-4 font-semibold">Option</th>
               <th className="py-2.5 pr-4 font-semibold">Your cost</th>
@@ -95,10 +95,10 @@ export function ServicePricingTable({ rows }: { rows: ServicePricingRow[] }) {
 
               return (
                 <tr key={r.variantId} className="transition-colors hover:bg-niki-surface/70">
-                  <td className="py-3 pr-4 font-medium text-niki-ink">{r.serviceName}</td>
-                  <td className="py-3 pr-4 text-niki-ink/70">{r.variantName}</td>
-                  <td className="py-3 pr-4 text-niki-ink/55">{formatMoney(r.agentPrice)}</td>
-                  <td className="py-3 pr-4">
+                  <td data-label="" className="py-3 pr-4 font-medium text-niki-ink">{r.serviceName}</td>
+                  <td data-label="Option" className="py-3 pr-4 text-niki-ink/70">{r.variantName}</td>
+                  <td data-label="Your cost" className="py-3 pr-4 text-niki-muted">{formatMoney(r.agentPrice)}</td>
+                  <td data-label="Your price" className="py-3 pr-4">
                     {isEditing ? (
                       <input
                         type="number"
@@ -117,32 +117,32 @@ export function ServicePricingTable({ rows }: { rows: ServicePricingRow[] }) {
                       <span className="font-figures font-bold text-niki-ink">
                         {formatMoney(r.price)}
                         {!r.isCustom ? (
-                          <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-niki-ink/35">
+                          <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-niki-muted">
                             standard
                           </span>
                         ) : null}
                       </span>
                     )}
                   </td>
-                  <td
+                  <td data-label="You earn"
                     className={cn(
                       "py-3 pr-4 font-figures font-bold",
-                      r.commission > 0 ? "text-niki-success" : "text-niki-ink/35",
+                      r.commission > 0 ? "text-niki-success-text" : "text-niki-muted",
                     )}
                   >
                     {formatMoney(r.commission)}
                   </td>
-                  <td className="py-3">
+                  <td data-label="" className="py-3">
                     <div className="flex justify-end gap-1">
                       {working ? (
-                        <Loader2 className="h-4 w-4 animate-spin text-niki-ink/40" />
+                        <Loader2 className="h-4 w-4 animate-spin text-niki-muted" />
                       ) : isEditing ? (
                         <>
                           <button
                             type="button"
                             onClick={() => void write(r.variantId, draft)}
                             aria-label="Save price"
-                            className="niki-press rounded-lg bg-niki-success/10 p-2 text-niki-success"
+                            className="niki-press rounded-lg bg-niki-success/10 p-2 text-niki-success-text"
                           >
                             <Check className="h-4 w-4" />
                           </button>
@@ -150,7 +150,7 @@ export function ServicePricingTable({ rows }: { rows: ServicePricingRow[] }) {
                             type="button"
                             onClick={() => setEditing(null)}
                             aria-label="Cancel"
-                            className="niki-press rounded-lg bg-niki-surface p-2 text-niki-ink/50"
+                            className="niki-press rounded-lg bg-niki-surface p-2 text-niki-muted"
                           >
                             <X className="h-4 w-4" />
                           </button>
@@ -164,7 +164,7 @@ export function ServicePricingTable({ rows }: { rows: ServicePricingRow[] }) {
                               setDraft(String(r.price));
                             }}
                             aria-label={`Edit the price of ${r.variantName}`}
-                            className="niki-press rounded-lg bg-niki-surface p-2 text-niki-ink/55 hover:bg-niki-black/5 hover:text-niki-ink"
+                            className="niki-press rounded-lg bg-niki-surface p-2 text-niki-muted hover:bg-niki-black/5 hover:text-niki-ink"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
@@ -174,7 +174,7 @@ export function ServicePricingTable({ rows }: { rows: ServicePricingRow[] }) {
                               onClick={() => void write(r.variantId, "")}
                               aria-label={`Put ${r.variantName} back on the standard price`}
                               title="Back to the standard price"
-                              className="niki-press rounded-lg bg-niki-surface p-2 text-niki-ink/40 hover:bg-niki-black/5 hover:text-niki-ink"
+                              className="niki-press rounded-lg bg-niki-surface p-2 text-niki-muted hover:bg-niki-black/5 hover:text-niki-ink"
                             >
                               <RotateCcw className="h-4 w-4" />
                             </button>
@@ -190,7 +190,7 @@ export function ServicePricingTable({ rows }: { rows: ServicePricingRow[] }) {
         </table>
       </TableScroll>
 
-      <p className="mt-3 text-xs text-niki-ink/45">
+      <p className="mt-3 text-xs text-niki-muted">
         Your price can&apos;t go below your cost. A faster delivery option adds its fee to both
         sides, so it never changes what you earn.
       </p>

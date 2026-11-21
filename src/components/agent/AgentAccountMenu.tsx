@@ -94,12 +94,12 @@ export function AgentAccountMenu({
         >
           <div className="border-b border-niki-edge px-4 py-3">
             <p className="truncate text-sm font-bold text-niki-ink">{name}</p>
-            <p className="truncate font-mono text-xs text-niki-ink/50">{code}</p>
+            <p className="truncate font-mono text-xs text-niki-muted">{code}</p>
           </div>
 
           <div className="p-1.5">
             <ActionLink href="/account" role="menuitem" onClick={() => setOpen(false)} className={item}>
-              <UserRound className="h-4 w-4 shrink-0 text-niki-ink/45" />
+              <UserRound className="h-4 w-4 shrink-0 text-niki-muted" />
               My account
             </ActionLink>
             <ActionLink
@@ -108,7 +108,7 @@ export function AgentAccountMenu({
               onClick={() => setOpen(false)}
               className={item}
             >
-              <Settings2 className="h-4 w-4 shrink-0 text-niki-ink/45" />
+              <Settings2 className="h-4 w-4 shrink-0 text-niki-muted" />
               Settings
             </ActionLink>
           </div>

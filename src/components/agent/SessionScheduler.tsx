@@ -18,7 +18,7 @@ export function SessionScheduler() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="niki-press niki-focus flex shrink-0 items-center gap-1.5 rounded-xl bg-niki-orange px-4 py-2 text-xs font-bold text-white hover:bg-niki-orange-light"
+        className="niki-press niki-focus flex shrink-0 items-center gap-1.5 rounded-xl bg-niki-orange px-4 py-2 text-xs font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         <Plus className="h-3.5 w-3.5" />
         Schedule a session
@@ -32,7 +32,7 @@ export function SessionScheduler() {
       className="animate-fade-up w-full space-y-3 rounded-2xl bg-white p-5 ring-1 ring-niki-edge"
     >
       <div className="flex items-center gap-2.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange-text">
           <CalendarPlus className="h-4 w-4" />
         </span>
         <h2 className="font-display font-bold text-niki-ink">New session</h2>

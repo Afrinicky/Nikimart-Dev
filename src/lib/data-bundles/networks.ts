@@ -19,6 +19,15 @@ export interface NetworkInfo {
   accentTo: string;
   /** Text colour that stays readable on the accent gradient. */
   onAccent: string;
+  /**
+   * The network's colour at a strength that can be read as text on white.
+   *
+   * `accentTo` was doing this job on the unselected tab, and for MTN that is
+   * #c79000 — 2.83:1, the least readable label in the row, on the biggest
+   * network in Ghana and the tab the store opens on. The other three already
+   * passed; this is the measured value for each so none of them can drift.
+   */
+  onLight: string;
   /** Local prefixes (leading 0) that belong to this network. */
   prefixes: string[];
 }
@@ -32,6 +41,8 @@ export const NETWORK_INFO: Record<Network, NetworkInfo> = {
     accentFrom: "#ffcc00",
     accentTo: "#c79000",
     onAccent: "#111827",
+    // 4.54:1 on white. #c79000 was 2.83:1.
+    onLight: "#996f00",
     prefixes: ["024", "025", "053", "054", "055", "059"],
   },
   TELECEL: {
@@ -42,6 +53,8 @@ export const NETWORK_INFO: Record<Network, NetworkInfo> = {
     accentFrom: "#e2231a",
     accentTo: "#8c0f0a",
     onAccent: "#ffffff",
+    // 9.60:1 on white.
+    onLight: "#8c0f0a",
     prefixes: ["020", "050"],
   },
   AIRTELTIGO_ISHARE: {
@@ -52,6 +65,8 @@ export const NETWORK_INFO: Record<Network, NetworkInfo> = {
     accentFrom: "#0a5eb0",
     accentTo: "#062f59",
     onAccent: "#ffffff",
+    // 13.47:1 on white.
+    onLight: "#062f59",
     prefixes: ["026", "027", "056", "057"],
   },
   AIRTELTIGO_BIGTIME: {
@@ -59,9 +74,13 @@ export const NETWORK_INFO: Record<Network, NetworkInfo> = {
     label: "AirtelTigo BigTime",
     short: "AT BigTime",
     blurb: "AirtelTigo BigTime — large-volume data at the lowest rate per GB.",
-    accentFrom: "#1f8a70",
+    // Darkened from #1f8a70, where white on the band was 4.26:1 — under the
+    // 4.5:1 the band's own label needs. 4.54:1 now.
+    accentFrom: "#1e856c",
     accentTo: "#0b3d31",
     onAccent: "#ffffff",
+    // 12.17:1 on white.
+    onLight: "#0b3d31",
     prefixes: ["026", "027", "056", "057"],
   },
 };

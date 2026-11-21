@@ -57,7 +57,7 @@ export function ServiceResumeForm() {
       <button
         type="submit"
         disabled={pending || code.trim().length < 6}
-        className="niki-press flex w-full items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-white hover:bg-niki-orange-light disabled:opacity-60"
+        className="niki-press flex w-full items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light disabled:opacity-60"
       >
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
         {pending ? "Opening…" : "Continue my application"}

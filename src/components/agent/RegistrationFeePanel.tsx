@@ -51,7 +51,7 @@ export function RegistrationFeePanel({ amount }: { amount: string }) {
         onClick={pay}
         disabled={pending}
         aria-busy={pending || undefined}
-        className="niki-press niki-focus mt-4 flex items-center gap-2 rounded-full bg-niki-orange px-5 py-2.5 text-sm font-semibold text-white hover:bg-niki-orange-light disabled:cursor-not-allowed disabled:opacity-60"
+        className="niki-press niki-focus mt-4 flex items-center gap-2 rounded-full bg-niki-orange px-5 py-2.5 text-sm font-semibold text-niki-ink hover:bg-niki-orange-light disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
         {pending ? "Starting payment…" : `Pay ${amount} now`}

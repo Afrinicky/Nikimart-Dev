@@ -58,6 +58,7 @@ export default async function ServiceApplyPage({
   return (
     <>
       <PageHeader
+        homeHref="/data-bundles"
         title={service.name}
         subtitle={service.tagline}
         crumbs={[
@@ -115,7 +116,7 @@ export default async function ServiceApplyPage({
                 href={store.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex shrink-0 items-center gap-1.5 rounded-full bg-niki-ghana px-5 py-2.5 text-sm font-semibold text-white"
+                className="flex shrink-0 items-center gap-1.5 rounded-full bg-niki-ghana-text px-5 py-2.5 text-sm font-semibold text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp
@@ -123,9 +124,9 @@ export default async function ServiceApplyPage({
             ) : null}
           </div>
 
-          <p className="mt-6 text-center text-xs text-niki-ink/40">
+          <p className="mt-6 text-center text-xs text-niki-muted">
             Already started? Open{" "}
-            <Link href="/data-bundles/services/resume" className="font-semibold text-niki-orange hover:underline">
+            <Link href="/data-bundles/services/resume" className="font-semibold text-niki-orange-text hover:underline">
               your saved application
             </Link>{" "}
             with the code you were given.

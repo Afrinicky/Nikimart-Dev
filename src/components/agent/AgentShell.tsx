@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import {
   BadgeCheck,
@@ -105,6 +105,31 @@ function readCollapsed(): boolean {
   return sidebarStore.override ?? sidebarStore.get();
 }
 
+/**
+ * Whether the sidebar is a sidebar (desktop) or a drawer (phone, tablet).
+ *
+ * Only `inert` needs this — everything else about the breakpoint is handled in
+ * CSS, which is where it belongs. The server snapshot says desktop, so the
+ * sidebar is never inert in the markup and a desktop visitor cannot land on a
+ * frame where the navigation does not respond; a phone corrects itself on
+ * hydration, before anyone has had time to press Tab.
+ */
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
+const desktopStore = {
+  subscribe(listener: () => void) {
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    mq.addEventListener("change", listener);
+    return () => mq.removeEventListener("change", listener);
+  },
+  get(): boolean {
+    return window.matchMedia(DESKTOP_QUERY).matches;
+  },
+  server(): boolean {
+    return true;
+  },
+};
+
 export function AgentShell({
   store,
   announcements = [],
@@ -127,10 +152,28 @@ export function AgentShell({
   const unread = useUnreadAnnouncements(announcements.map((a) => a.id));
   const collapsed = useSyncExternalStore(sidebarStore.subscribe, readCollapsed, () => false);
   const toggle = useCallback(() => sidebarStore.set(!readCollapsed()), []);
+  const desktop = useSyncExternalStore(
+    desktopStore.subscribe,
+    desktopStore.get,
+    desktopStore.server,
+  );
 
+  const drawerRef = useRef<HTMLElement>(null);
   const [openFor, setOpenFor] = useState<string | null>(null);
   const drawerOpen = openFor === pathname;
   const closeDrawer = useCallback(() => setOpenFor(null), []);
+
+  // Escape closes the drawer, and opening it moves focus inside so a keyboard
+  // or screen-reader user is put where the menu is rather than left behind it.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeDrawer();
+    };
+    document.addEventListener("keydown", onKey);
+    drawerRef.current?.querySelector<HTMLElement>("button, a")?.focus();
+    return () => document.removeEventListener("keydown", onKey);
+  }, [drawerOpen, closeDrawer]);
 
   // A screen the admin has switched off is a dead end, not a menu item.
   const items = ITEMS.filter(
@@ -151,7 +194,22 @@ export function AgentShell({
         />
       ) : null}
 
+      {/*
+        A closed drawer used to still be in the document: translated off-screen,
+        invisible, and fully focusable. On a phone the first dozen Tab presses
+        went into a menu nobody could see — and because each item scrolls
+        itself into view on focus, the page lurched sideways towards an element
+        that was not there.
+
+        `inert` takes the whole subtree out of the tab order, out of the
+        accessibility tree and out of hit-testing. It has to be driven from
+        JavaScript rather than a breakpoint class, because it is an attribute
+        and no CSS can lift it: above `lg` the sidebar is genuinely on screen
+        and must stay reachable.
+      */}
       <aside
+        ref={drawerRef}
+        inert={!desktop && !drawerOpen ? true : undefined}
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex flex-col bg-niki-black text-white transition-[width,transform] duration-200 ease-out",
           collapsed ? "w-[76px]" : "w-[248px]",
@@ -205,7 +263,7 @@ export function AgentShell({
                     className={cn(
                       "flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
                       active
-                        ? "bg-niki-orange text-white"
+                        ? "bg-niki-orange text-niki-ink"
                         : "text-white/60 hover:bg-white/10 hover:text-white",
                       collapsed && "justify-center px-0",
                     )}
@@ -213,7 +271,7 @@ export function AgentShell({
                     <Icon className="h-4 w-4 shrink-0" />
                     {!collapsed ? <span className="truncate">{item.label}</span> : null}
                     {item.href === "/agent/notifications" && unread > 0 && !collapsed ? (
-                      <span className="ml-auto rounded-md bg-niki-orange px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="ml-auto rounded-md bg-niki-orange px-1.5 py-0.5 text-[10px] font-bold text-niki-ink">
                         {unread}
                       </span>
                     ) : null}
@@ -268,7 +326,7 @@ export function AgentShell({
               <p className="truncate font-display text-base font-bold text-niki-ink">
                 {store.name}
               </p>
-              <p className="truncate font-mono text-[11px] text-niki-ink/45">{store.code}</p>
+              <p className="truncate font-mono text-[11px] text-niki-muted">{store.code}</p>
             </div>
 
             <div className="ml-auto flex items-center gap-1.5">
@@ -286,7 +344,7 @@ export function AgentShell({
               >
                 <Bell className="h-4.5 w-4.5" />
                 {unread > 0 ? (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-md bg-niki-orange px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-md bg-niki-orange px-1 text-[10px] font-bold text-niki-ink">
                     {unread > 9 ? "9+" : unread}
                   </span>
                 ) : null}
@@ -319,7 +377,7 @@ export function AgentShell({
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex flex-col items-center gap-1 px-1 py-2.5 text-[10px] font-semibold transition-colors",
-                  active ? "text-niki-orange" : "text-niki-ink/50",
+                  active ? "text-niki-orange-text" : "text-niki-muted",
                 )}
               >
                 <Icon className="h-5 w-5" />
@@ -330,7 +388,7 @@ export function AgentShell({
           <button
             type="button"
             onClick={() => setOpenFor(pathname)}
-            className="flex flex-col items-center gap-1 px-1 py-2.5 text-[10px] font-semibold text-niki-ink/50"
+            className="flex flex-col items-center gap-1 px-1 py-2.5 text-[10px] font-semibold text-niki-muted"
           >
             <MoreHorizontal className="h-5 w-5" />
             More

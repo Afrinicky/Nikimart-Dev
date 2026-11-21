@@ -26,6 +26,9 @@ function revalidateChrome() {
   revalidatePath("/pickup-points");
   revalidatePath("/shipped-from-abroad");
   revalidatePath("/admin/settings");
+  // The front-door switch changes what "/" answers with, and /data-bundles is
+  // where it now sends people.
+  revalidatePath("/data-bundles");
 
   // The performance switches (see lib/compute-settings.ts) are read by routes
   // that cache themselves for far longer than the settings tag: the link-
@@ -89,7 +92,11 @@ export async function updateSettings(_prev: SettingsState, fd: FormData): Promis
     // managed on other pages (the whole shipping console, for one) would be
     // blanked by a save from here.
     if (!fd.has(key)) continue;
-    const value = str(fd, key);
+    let value = str(fd, key);
+    // The front door is a switch on the form and a named target in the store:
+    // "retail" and "data-bundles" say what they mean when somebody reads the
+    // settings table, where a bare "1" would not.
+    if (key === "homepageTarget") value = value === "1" ? "data-bundles" : "retail";
     await prisma.siteSetting.upsert({
       where: { key },
       update: { value },
