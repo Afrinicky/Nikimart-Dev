@@ -95,7 +95,7 @@ export function TeamRange({
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-niki-ink/40">
+      <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-niki-muted">
         Showing
       </span>
 

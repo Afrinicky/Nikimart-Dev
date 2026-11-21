@@ -44,7 +44,7 @@ export const dynamic = "force-dynamic";
 function Tile({ label, value, icon: Icon }: { label: string; value: string; icon: React.ElementType }) {
   return (
     <div className="rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
-      <div className="flex items-start gap-2 text-niki-ink/50">
+      <div className="flex items-start gap-2 text-niki-muted">
         <Icon className="h-4 w-4" />
         <span className="text-[11px] font-semibold uppercase leading-tight tracking-wide sm:text-xs">
           {label}
@@ -207,9 +207,9 @@ async function OrdersPanel({ agentId }: { agentId: string }) {
           <EmptyRow>No service orders yet. Share a flyer to get started.</EmptyRow>
         ) : (
           <TableScroll>
-            <table className="w-full min-w-[760px] text-left text-sm">
+            <table className="niki-table-stack w-full sm:min-w-[760px] text-left text-sm">
               <thead>
-                <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-ink/45">
+                <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-muted">
                   <th className="py-2.5 pr-4 font-semibold">Customer</th>
                   <th className="py-2.5 pr-4 font-semibold">Service</th>
                   <th className="py-2.5 pr-4 font-semibold">Price</th>
@@ -223,28 +223,28 @@ async function OrdersPanel({ agentId }: { agentId: string }) {
                   const status = isServiceStatus(o.status) ? o.status : "pending";
                   return (
                     <tr key={o.id} className="transition-colors hover:bg-niki-surface/70">
-                      <td className="py-3 pr-4">
+                      <td data-label="" className="py-3 pr-4">
                         <span className="font-medium text-niki-ink">{o.customerName}</span>
-                        <span className="block font-mono text-[11px] text-niki-ink/45">
+                        <span className="block font-mono text-[11px] text-niki-muted">
                           {o.customerPhone}
                         </span>
                       </td>
-                      <td className="py-3 pr-4 text-niki-ink/70">
+                      <td data-label="Service" className="py-3 pr-4 text-niki-ink/70">
                         {o.serviceName}
-                        <span className="block text-[11px] text-niki-ink/45">{o.variantName}</span>
+                        <span className="block text-[11px] text-niki-muted">{o.variantName}</span>
                       </td>
-                      <td className="py-3 pr-4 font-semibold text-niki-ink">
+                      <td data-label="Price" className="py-3 pr-4 font-semibold text-niki-ink">
                         {formatMoney(o.price)}
                       </td>
-                      <td
+                      <td data-label="Commission"
                         className={cn(
                           "py-3 pr-4 font-semibold",
-                          o.commissionStatus === "earned" ? "text-niki-success" : "text-niki-ink/40",
+                          o.commissionStatus === "earned" ? "text-niki-success-text" : "text-niki-muted",
                         )}
                       >
                         {o.agentCommission > 0 ? formatMoney(o.agentCommission) : "—"}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td data-label="Status" className="py-3 pr-4">
                         <span
                           className={cn(
                             "inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold",
@@ -254,7 +254,7 @@ async function OrdersPanel({ agentId }: { agentId: string }) {
                           {SERVICE_STATUS_LABELS[status]}
                         </span>
                       </td>
-                      <td className="py-3 whitespace-nowrap text-xs text-niki-ink/55">
+                      <td data-label="Date" className="py-3 whitespace-nowrap text-xs text-niki-muted">
                         {formatWhen(o.createdAt)}
                       </td>
                     </tr>

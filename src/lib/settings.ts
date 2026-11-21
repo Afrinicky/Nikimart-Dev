@@ -30,6 +30,12 @@ export const SETTINGS_DEFAULTS = {
   // storefront; set an external URL to hand the traffic elsewhere, or empty to
   // hide the shortcuts entirely.
   dataBundlesUrl: "/data-bundles",
+  // What nickimart.com itself opens on. "retail" is the mall homepage it has
+  // always been; "data-bundles" sends the bare domain to the bundle
+  // storefront instead, for when bundles are the business the front door
+  // should be selling. Only the front door moves — the mall homepage stays
+  // reachable, and every other route is untouched.
+  homepageTarget: "retail",
   // --- Data bundle storefront ----------------------------------------------
   // Master switch. "0" takes the storefront offline (browsing and buying) while
   // leaving the admin console reachable.
@@ -447,6 +453,20 @@ export const getSettings = cache(async (): Promise<Settings> => {
   return merged;
 });
 
+
+/**
+ * Where the bare domain should land.
+ *
+ * Only two answers, and anything unrecognised means the mall — a half-written
+ * value must not be able to move the front door, which is the one URL every
+ * printed flyer and saved bookmark points at.
+ */
+export async function getHomepageTarget(): Promise<"retail" | "data-bundles"> {
+  const settings = await getSettings();
+  return settings.homepageTarget.trim().toLowerCase() === "data-bundles"
+    ? "data-bundles"
+    : "retail";
+}
 
 /** Platform default commission rate (percent). Falls back if unset/invalid. */
 export async function getCommissionRate(): Promise<number> {

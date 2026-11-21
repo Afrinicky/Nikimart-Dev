@@ -46,7 +46,7 @@ export function DataOrderLookup({
         busy={pending}
         pendingLabel="Searching…"
         icon={<Search className="h-4 w-4" />}
-        className="shrink-0 rounded-xl bg-niki-orange px-6 py-2.5 text-sm font-semibold text-white hover:bg-niki-orange-light"
+        className="shrink-0 rounded-xl bg-niki-orange px-6 py-2.5 text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
       >
         Find order
       </BusyButton>

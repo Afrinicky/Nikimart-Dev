@@ -47,7 +47,7 @@ export function Toggle({
         <span>
           <span className="block text-sm font-medium text-niki-ink/80">{label}</span>
           {hint ? (
-            <span className="mt-0.5 block text-xs leading-relaxed text-niki-ink/50">{hint}</span>
+            <span className="mt-0.5 block text-xs leading-relaxed text-niki-muted">{hint}</span>
           ) : null}
         </span>
       </label>

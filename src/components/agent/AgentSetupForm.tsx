@@ -35,12 +35,12 @@ export function AgentSetupForm({
   if (state.ok) {
     return (
       <div className="animate-scale-in rounded-2xl bg-niki-success/10 p-6 text-center ring-1 ring-niki-success/30">
-        <Check className="mx-auto h-8 w-8 text-niki-success" />
+        <Check className="mx-auto h-8 w-8 text-niki-success-text" />
         <p className="mt-2 font-display font-bold text-niki-ink">You&apos;re all set</p>
         <p className="mt-1 text-sm text-niki-ink/70">{state.message}</p>
         <ActionLink
           href="/login?callbackUrl=%2Fagent"
-          className="mt-5 inline-flex rounded-full bg-niki-orange px-6 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
+          className="mt-5 inline-flex rounded-full bg-niki-orange px-6 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
         >
           Sign in to your store
         </ActionLink>
@@ -106,7 +106,7 @@ export function AgentSetupForm({
       <SubmitButton
         pendingLabel="Opening your store…"
         icon={<KeyRound className="h-4 w-4" />}
-        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         Set password and open my store
       </SubmitButton>

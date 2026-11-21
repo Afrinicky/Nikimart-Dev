@@ -5,7 +5,11 @@ import { Container } from "@/components/ui/Container";
 import { ActionLink } from "@/components/ui/motion";
 import { BundleStore, type NetworkGroup } from "@/components/data/BundleStore";
 import { formatPrice } from "@/lib/format";
-import { getDataStoreConfig, getServicesConfig } from "@/lib/data-bundles/settings";
+import {
+  getAgentProgramConfig,
+  getDataStoreConfig,
+  getServicesConfig,
+} from "@/lib/data-bundles/settings";
 import { agentIsSelling, getAgentBySlug, getAgentStorefrontGroups } from "@/lib/data-bundles/agents";
 import { getAgentShelf } from "@/lib/data-bundles/services";
 import type { StoreService } from "@/components/data/ServiceCard";
@@ -51,12 +55,12 @@ export default async function AgentStorefrontPage({
     return (
       <Container className="py-16">
         <div className="animate-fade-up mx-auto max-w-md rounded-3xl bg-white p-10 text-center ring-1 ring-niki-edge">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-niki-surface text-niki-ink/40">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-niki-surface text-niki-muted">
             <Store className="h-6 w-6" />
           </span>
-          <p className="mt-4 font-display text-lg font-bold text-niki-ink">
+          <h2 className="mt-4 font-display text-lg font-bold text-niki-ink">
             {agent.storeName} is closed right now
-          </p>
+          </h2>
           <p className="mt-2 text-sm text-niki-ink/60">
             This store isn&apos;t taking orders at the moment. Please check back shortly.
           </p>
@@ -65,7 +69,7 @@ export default async function AgentStorefrontPage({
               href={`https://wa.me/${agent.supportWhatsapp.replace(/\D/g, "").replace(/^0/, "233")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="niki-press mt-5 inline-flex items-center gap-2 rounded-full bg-niki-ghana px-5 py-2.5 text-sm font-semibold text-white"
+              className="niki-press mt-5 inline-flex items-center gap-2 rounded-full bg-niki-ghana-text px-5 py-2.5 text-sm font-semibold text-white"
             >
               <MessageCircle className="h-4 w-4" />
               Message the store
@@ -110,18 +114,22 @@ export default async function AgentStorefrontPage({
   const afaPrice = agent.afaPrice > 0 ? agent.afaPrice : store.afaPrice;
   const showAfa = store.afaEnabled && agent.afaEnabled;
 
+  // This agent's own recruitment pitch. The header carries the button; this
+  // carries the reason and the price, same as Nickimart's own store does.
+  const program = await getAgentProgramConfig();
+
   return (
     <>
       <div className="border-b border-niki-edge bg-white">
         <Container className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-3 text-xs font-semibold text-niki-ink/60 sm:text-sm">
           <span className="flex items-center gap-1.5">
-            <Zap className="h-4 w-4 text-niki-orange" /> Delivered in seconds
+            <Zap className="h-4 w-4 text-niki-orange-text" /> Delivered in seconds
           </span>
           <span className="flex items-center gap-1.5">
-            <Clock3 className="h-4 w-4 text-niki-orange" /> No expiry on bundles
+            <Clock3 className="h-4 w-4 text-niki-orange-text" /> No expiry on bundles
           </span>
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-niki-orange" /> Paystack-secured payment
+            <ShieldCheck className="h-4 w-4 text-niki-orange-text" /> Paystack-secured payment
           </span>
         </Container>
       </div>
@@ -144,7 +152,7 @@ export default async function AgentStorefrontPage({
         {showAfa ? (
           <section className="niki-gradient-card mt-8 flex flex-col justify-between gap-4 rounded-2xl p-6 text-white sm:flex-row sm:items-center">
             <div>
-              <p className="font-figures text-lg font-bold">AFA registration</p>
+              <h2 className="font-display text-lg font-bold">AFA registration</h2>
               <p className="mt-1 max-w-sm text-sm text-white/70">
                 Register a number for AFA and unlock agent bundle rates. {formatPrice(afaPrice)} —
                 done online, no paperwork.
@@ -152,7 +160,7 @@ export default async function AgentStorefrontPage({
             </div>
             <ActionLink
               href={`/store/${agent.slug}/afa`}
-              className="flex shrink-0 items-center justify-center gap-2 rounded-full bg-niki-orange px-5 py-2.5 text-sm font-semibold text-white hover:bg-niki-orange-light"
+              className="niki-press flex shrink-0 items-center justify-center gap-2 rounded-full bg-niki-orange px-5 py-2.5 text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
             >
               <BadgeCheck className="h-4 w-4" />
               Register now
@@ -160,7 +168,34 @@ export default async function AgentStorefrontPage({
           </section>
         ) : null}
 
-        <p className="mt-8 text-center text-xs text-niki-ink/40">
+        {/* Recruitment, after the store rather than before it — somebody who
+            came to buy data should be able to buy data first. Credited to this
+            agent, because it is their shop that did the convincing. */}
+        {program.enabled ? (
+          <section className="niki-gradient-card mt-8 flex flex-col justify-between gap-4 rounded-2xl p-6 text-white sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-niki-gold ring-1 ring-white/15">
+                <Store className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="font-display text-lg font-bold">Sell data bundles yourself</h2>
+                <p className="mt-1 max-w-md text-sm text-white/70">
+                  {program.pitch} Nothing to pay up front — your storefront costs{" "}
+                  {formatPrice(program.setupFee)} and clears out of what you earn. Sign up through
+                  this store and {agent.storeName} is credited as the agent who brought you in.
+                </p>
+              </div>
+            </div>
+            <ActionLink
+              href={`/become-an-agent?store=${agent.slug}`}
+              className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-2.5 text-center text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
+            >
+              Start Selling Data Bundles
+            </ActionLink>
+          </section>
+        ) : null}
+
+        <p className="mt-8 text-center text-xs text-niki-muted">
           Data is credited to the exact number entered at checkout. Bundles sent to a wrong number
           cannot be reversed, so please double-check before paying.
         </p>

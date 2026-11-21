@@ -174,7 +174,7 @@ export function AgentTour({ agentId, autoStart }: { agentId: string; autoStart: 
       <div className="animate-sheet-up absolute inset-x-0 bottom-0 z-10 p-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] sm:left-1/2 sm:w-[26rem] sm:-translate-x-1/2 sm:pb-6">
         <div className="rounded-2xl bg-white p-5 shadow-2xl">
           <div className="flex items-start gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange-text">
               <Compass className="h-4.5 w-4.5" />
             </span>
             <div className="min-w-0 flex-1">
@@ -185,7 +185,7 @@ export function AgentTour({ agentId, autoStart }: { agentId: string; autoStart: 
               type="button"
               onClick={finish}
               aria-label="Skip walkthrough"
-              className="niki-press niki-focus rounded-lg p-1.5 text-niki-ink/35 hover:bg-niki-surface hover:text-niki-ink"
+              className="niki-press niki-focus rounded-lg p-1.5 text-niki-muted hover:bg-niki-surface hover:text-niki-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -207,7 +207,7 @@ export function AgentTour({ agentId, autoStart }: { agentId: string; autoStart: 
               <button
                 type="button"
                 onClick={finish}
-                className="niki-press niki-focus rounded-lg px-3 py-2 text-xs font-semibold text-niki-ink/50 hover:text-niki-ink"
+                className="niki-press niki-focus rounded-lg px-3 py-2 text-xs font-semibold text-niki-muted hover:text-niki-ink"
               >
                 Skip
               </button>

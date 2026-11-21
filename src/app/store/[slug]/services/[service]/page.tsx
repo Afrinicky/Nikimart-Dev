@@ -118,7 +118,7 @@ export default async function StoreServicePage({
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex shrink-0 items-center gap-1.5 rounded-full bg-niki-ghana px-5 py-2.5 text-sm font-semibold text-white"
+              className="flex shrink-0 items-center gap-1.5 rounded-full bg-niki-ghana-text px-5 py-2.5 text-sm font-semibold text-white"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp

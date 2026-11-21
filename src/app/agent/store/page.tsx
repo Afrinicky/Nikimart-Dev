@@ -39,14 +39,14 @@ export const dynamic = "force-dynamic";
 
 const WITHDRAWAL_TONES: Record<string, string> = {
   pending: "bg-amber-50 text-amber-700 ring-1 ring-amber-200",
-  processed: "bg-niki-success/10 text-niki-success ring-1 ring-niki-success/30",
+  processed: "bg-niki-success/10 text-niki-success-text ring-1 ring-niki-success/30",
   rejected: "bg-niki-danger/10 text-niki-danger ring-1 ring-niki-danger/30",
 };
 
 function Tile({ label, value, icon: Icon }: { label: string; value: string; icon: React.ElementType }) {
   return (
     <div className="rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
-      <div className="flex items-start gap-2 text-niki-ink/50">
+      <div className="flex items-start gap-2 text-niki-muted">
         <Icon className="h-4 w-4" />
         <span className="text-[11px] font-semibold uppercase leading-tight tracking-wide sm:text-xs">{label}</span>
       </div>
@@ -167,9 +167,9 @@ async function OverviewPanel({ agent }: { agent: AgentAccount }) {
           <EmptyRow>No sales yet. Share your store link to get started.</EmptyRow>
         ) : (
           <TableScroll>
-            <table className="w-full min-w-[700px] text-left text-sm">
+            <table className="niki-table-stack w-full text-left text-sm sm:min-w-[700px]">
               <thead>
-                <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-ink/45">
+                <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-muted">
                   <th className="py-2.5 pr-4 font-semibold">Phone</th>
                   <th className="py-2.5 pr-4 font-semibold">Package</th>
                   <th className="py-2.5 pr-4 font-semibold">Price</th>
@@ -181,34 +181,37 @@ async function OverviewPanel({ agent }: { agent: AgentAccount }) {
               <tbody className="divide-y divide-niki-edge">
                 {recent.rows.map((o) => (
                   <tr key={o.id} className="transition-colors hover:bg-niki-surface/70">
-                    <td className="py-3 pr-4 font-mono text-xs text-niki-ink/70">
+                    <td data-label="" className="py-3 pr-4 font-mono text-xs text-niki-ink/70">
                       {o.recipientPhone}
                     </td>
-                    <td className="py-3 pr-4 text-niki-ink/70">
+                    <td data-label="Package" className="py-3 pr-4 text-niki-ink/70">
                       {networkLabel(o.network)} · {bundleLabel(o.sizeGb)}
                     </td>
-                    <td className="py-3 pr-4 font-semibold text-niki-ink">{formatMoney(o.price)}</td>
+                    <td data-label="Price" className="py-3 pr-4 font-semibold text-niki-ink">
+                      {formatMoney(o.price)}
+                    </td>
                     <td
+                      data-label="Commission"
                       className={cn(
                         "py-3 pr-4 font-semibold",
-                        o.commissionStatus === "earned" ? "text-niki-success" : "text-niki-ink/40",
+                        o.commissionStatus === "earned" ? "text-niki-success-text" : "text-niki-muted",
                       )}
                     >
                       {o.agentCommission > 0 ? formatMoney(o.agentCommission) : "—"}
                     </td>
-                    <td className="py-3 pr-4">
+                    <td data-label="Payment" className="py-3 pr-4">
                       <span
                         className={cn(
                           "inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold",
                           o.paymentStatus === "paid"
-                            ? "bg-niki-success/10 text-niki-success ring-1 ring-niki-success/30"
+                            ? "bg-niki-success/10 text-niki-success-text ring-1 ring-niki-success/30"
                             : "bg-niki-danger/10 text-niki-danger ring-1 ring-niki-danger/30",
                         )}
                       >
                         {o.paymentStatus === "paid" ? "Payment success" : "Payment failed"}
                       </span>
                     </td>
-                    <td className="py-3 whitespace-nowrap text-xs text-niki-ink/55">
+                    <td data-label="Date" className="py-3 whitespace-nowrap text-xs text-niki-muted">
                       {formatWhen(o.createdAt)}
                     </td>
                   </tr>
@@ -235,9 +238,9 @@ async function WithdrawalsPanel({ agentId }: { agentId: string }) {
         <EmptyRow>No withdrawals yet.</EmptyRow>
       ) : (
         <TableScroll>
-          <table className="w-full min-w-[700px] text-left text-sm">
+          <table className="niki-table-stack w-full text-left text-sm sm:min-w-[700px]">
             <thead>
-              <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-ink/45">
+              <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-muted">
                 <th className="py-2.5 pr-4 font-semibold">Date</th>
                 <th className="py-2.5 pr-4 font-semibold">Amount</th>
                 <th className="py-2.5 pr-4 font-semibold">Fee</th>
@@ -250,17 +253,25 @@ async function WithdrawalsPanel({ agentId }: { agentId: string }) {
             <tbody className="divide-y divide-niki-edge">
               {rows.map((w) => (
                 <tr key={w.id} className="transition-colors hover:bg-niki-surface/70">
-                  <td className="py-3 pr-4 whitespace-nowrap text-xs text-niki-ink/55">
+                  <td data-label="" className="py-3 pr-4 whitespace-nowrap text-xs text-niki-muted">
                     {formatWhen(w.createdAt)}
                   </td>
-                  <td className="py-3 pr-4 font-semibold text-niki-ink">{formatMoney(w.amount)}</td>
-                  <td className="py-3 pr-4 text-niki-ink/55">
+                  <td data-label="Amount" className="py-3 pr-4 font-semibold text-niki-ink">
+                    {formatMoney(w.amount)}
+                  </td>
+                  <td data-label="Fee" className="py-3 pr-4 text-niki-muted">
                     {w.fee > 0 ? formatMoney(w.fee) : "—"}
                   </td>
-                  <td className="py-3 pr-4 font-mono text-xs text-niki-ink/70">{w.momoPhone}</td>
-                  <td className="py-3 pr-4 text-niki-ink/70">{w.momoName}</td>
-                  <td className="py-3 pr-4 text-niki-ink/70">{w.momoNetwork}</td>
-                  <td className="py-3">
+                  <td data-label="MoMo number" className="py-3 pr-4 font-mono text-xs text-niki-ink/70">
+                    {w.momoPhone}
+                  </td>
+                  <td data-label="Name on account" className="py-3 pr-4 text-niki-ink/70">
+                    {w.momoName}
+                  </td>
+                  <td data-label="Network" className="py-3 pr-4 text-niki-ink/70">
+                    {w.momoNetwork}
+                  </td>
+                  <td data-label="Status" className="py-3">
                     <span
                       className={cn(
                         "inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase",

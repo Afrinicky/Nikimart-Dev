@@ -39,6 +39,56 @@
   --color-niki-trust: #0ea5e9;
   --color-niki-ghana: #16a34a;
 
+  /* --- Type colours -------------------------------------------------------
+     Two things were wrong here, and both came from the same habit: reaching
+     for `text-niki-ink/45` when a label should look quieter than the words
+     around it. Opacity is not a colour. What it actually produces depends on
+     whatever is behind it, and on the two surfaces this shop uses — white and
+     the #eeeef0 page — everything below 60% fails WCAG AA:
+
+         ink/60  4.88:1 on white   ink/55  4.12:1   ink/45  3.03:1
+         ink/40  2.61:1            ink/30  1.98:1
+
+     ink/40 was carrying the one sentence on the storefront that matters most
+     ("bundles sent to a wrong number cannot be reversed") and every input
+     placeholder. So the muted greys are solid values now, measured once, and
+     they do not move when the surface under them changes.
+
+     Only two, for the same reason the medical palette has no fifth grey: a
+     third, lighter one would end up on body copy. Non-text greys that may go
+     lighter are named `line`/`disabled` below so they cannot be mistaken for
+     type. */
+  --color-niki-muted: #6c6c6c;
+  --color-niki-subtle: #595959;
+
+  /* --- Text-safe brand hues ------------------------------------------------
+     The brand colours at full strength cannot carry text. Measured on white:
+
+         orange #ff6a00  2.87:1      success #10b981  2.54:1
+         trust  #0ea5e9  2.77:1      gold    #ffb020  1.83:1
+         ghana  #16a34a  3.30:1
+
+     Orange was the worst of it, because it is the one colour the shop acts
+     on: white on #ff6a00 is 2.87:1, which misses even the 3:1 floor that
+     large text gets. Buttons keep the loud orange and take `niki-ink`
+     instead (6.52:1) — the pairing the system already used on gold.
+
+     These are the same hues darkened until they clear 4.5:1 on white *and*
+     on the page, for the places the colour has to be the text itself: a
+     price, a link, an "earned" figure, a status word. Still recognisably the
+     brand; just dark enough to read in sunlight on a mid-range phone, which
+     is where this shop is actually used. */
+  --color-niki-orange-text: #b64c00;
+  --color-niki-success-text: #0b7b56;
+  --color-niki-trust-text: #0a73a3;
+  --color-niki-ghana-text: #117d39;
+  --color-niki-gold-text: #906312;
+
+  /* Icons and other non-text UI, which WCAG holds to 3:1 rather than 4.5:1
+     (1.4.11). Full-strength orange misses that too — 2.87:1 — so the trust
+     strip's icons and the small accent marks use this. */
+  --color-niki-orange-icon: #e55f00;
+
   /* --- Edges ---------------------------------------------------------------
      White cards on the near-white page background (#eeeef0) lose their edge:
      the card and the page read as one surface and the layout goes soft. These
@@ -374,6 +424,144 @@ summary {
     box-shadow:
       0 0 0 2px #fff,
       0 0 0 4px var(--color-niki-orange);
+  }
+
+  /* --- The modal ----------------------------------------------------------
+     A native <dialog>, so the backdrop is `::backdrop` rather than a div, and
+     the page behind is genuinely inert instead of merely covered.
+
+     `allow-discrete` is what lets the dialog animate out: `display` and
+     `overlay` are discrete properties, and without it the element is removed
+     from the top layer on the first frame of the close and the exit animation
+     never plays. */
+  .niki-dialog {
+    opacity: 1;
+    transition:
+      opacity 0.18s ease,
+      display 0.18s allow-discrete,
+      overlay 0.18s allow-discrete;
+  }
+  .niki-dialog:not([open]) {
+    opacity: 0;
+  }
+  @starting-style {
+    .niki-dialog[open] {
+      opacity: 0;
+    }
+  }
+
+  .niki-dialog::backdrop {
+    background: rgba(16, 16, 16, 0.7);
+    backdrop-filter: blur(4px);
+    opacity: 1;
+    transition:
+      opacity 0.2s ease,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+  .niki-dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    .niki-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* The panel itself: up from the bottom edge on a phone, because that is
+     where it is anchored and where the thumb is; a centred card from `sm`,
+     scaled from its own centre, which is the one place Emil's origin rule
+     does not apply — a modal is not anchored to a trigger.
+
+     Enter 260ms, exit 160ms. Exits are shorter than entrances: by then the
+     user has decided and is waiting on us. */
+  .niki-dialog-panel {
+    animation: niki-sheet-up 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .niki-dialog:not([open]) .niki-dialog-panel {
+    animation: niki-sheet-up 0.16s cubic-bezier(0.4, 0, 1, 1) reverse both;
+  }
+  @media (min-width: 640px) {
+    .niki-dialog-panel {
+      animation-name: niki-scale-in;
+      transform-origin: center;
+    }
+    .niki-dialog:not([open]) .niki-dialog-panel {
+      animation-name: niki-scale-in;
+    }
+  }
+
+  /* --- Tables on a phone --------------------------------------------------
+     A nine-column order list has nowhere to go on a 360px screen. It used to
+     scroll sideways, which keeps every figure but separates it from the row it
+     belongs to: an agent could see an amount or its status, not both, and had
+     to swipe back and forth to pair them.
+
+     Below `sm` each row becomes its own card and each cell carries its column
+     name, taken from `data-label` on the cell. The table is still a table from
+     `sm` up, where there is room for one — this is the same data in the shape
+     the screen can hold, not a second, lesser version of it.
+
+     Pair it with `sm:min-w-[...]` rather than `min-w-[...]` on the table, so
+     the width that forces the scroll only applies once the table is a table.
+
+     A cell with `data-label=""` prints no label: for the one cell that is the
+     row's own heading, where the column name adds nothing. */
+  @media (width < 40rem) {
+    .niki-table-stack,
+    .niki-table-stack tbody {
+      display: block;
+    }
+    .niki-table-stack thead {
+      display: none;
+    }
+    .niki-table-stack tr {
+      display: block;
+      border-radius: 1rem;
+      /* The page tint, not another white card: these sit inside a white panel
+         already, and a white card on a white card is the one grouping that
+         never reads as grouping. The same device the checkout summary and the
+         empty rows use. */
+      background: var(--color-niki-surface);
+      /* Any row border the table used for its own rules — `divide-y` on the
+         body, a `border-b` on a row — would otherwise hang above the block. */
+      border: 0;
+      padding: 0.25rem 0.875rem;
+    }
+    .niki-table-stack tr + tr {
+      margin-top: 0.625rem;
+    }
+    .niki-table-stack td {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border: 0;
+      text-align: right;
+      white-space: normal;
+    }
+    .niki-table-stack td + td {
+      border-top: 1px solid rgba(16, 16, 16, 0.1);
+    }
+    .niki-table-stack td::before {
+      content: attr(data-label);
+      flex: 0 0 auto;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-niki-muted);
+    }
+    .niki-table-stack td[data-label=""]::before {
+      content: none;
+    }
+  }
+
+  /* Scrolling to the end of the sheet stops there. Without this the gesture
+     chains to the document and drags the shop up behind a sheet the buyer is
+     still reading. */
+  .niki-dialog-scroll {
+    overscroll-behavior: contain;
   }
 }
 

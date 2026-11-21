@@ -11,9 +11,9 @@ export const metadata: Metadata = { title: "Notifications — Agent — Nickimar
 export const dynamic = "force-dynamic";
 
 const TONES: Record<string, string> = {
-  info: "bg-niki-trust/10 text-niki-trust ring-niki-trust/25",
+  info: "bg-niki-trust/10 text-niki-trust-text ring-niki-trust/25",
   warning: "bg-niki-gold/15 text-amber-700 ring-niki-gold/40",
-  success: "bg-niki-success/10 text-niki-success ring-niki-success/25",
+  success: "bg-niki-success/10 text-niki-success-text ring-niki-success/25",
 };
 
 export default async function AgentNotificationsPage() {
@@ -54,7 +54,7 @@ export default async function AgentNotificationsPage() {
                     {n.title}
                   </h2>
                 </div>
-                <time className="text-xs text-niki-ink/45">{formatWhen(n.createdAt)}</time>
+                <time className="text-xs text-niki-muted">{formatWhen(n.createdAt)}</time>
               </div>
               {/* Announcements are written by admins in plain text; blank lines
                   separate paragraphs. */}

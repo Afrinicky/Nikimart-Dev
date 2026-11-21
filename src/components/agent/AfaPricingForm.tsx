@@ -60,14 +60,14 @@ export function AfaPricingForm({
         </p>
       ) : null}
       {saved ? (
-        <p className="animate-fade-up flex items-center gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success">
+        <p className="animate-fade-up flex items-center gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text">
           <Check className="h-4 w-4" />
           {saved}
         </p>
       ) : null}
 
       <div className="rounded-2xl bg-niki-surface p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-niki-ink/45">
+        <p className="text-xs font-semibold uppercase tracking-wide text-niki-muted">
           Nickimart&apos;s price
         </p>
         <p className="mt-1 font-figures text-2xl font-bold text-niki-ink">
@@ -86,9 +86,9 @@ export function AfaPricingForm({
           }}
           className={inputClass}
         />
-        <span className="mt-1 block text-xs text-niki-ink/50">
+        <span className="mt-1 block text-xs text-niki-muted">
           Your commission:{" "}
-          <span className={cn("font-semibold", commission > 0 ? "text-niki-success" : "text-niki-ink/50")}>
+          <span className={cn("font-semibold", commission > 0 ? "text-niki-success-text" : "text-niki-muted")}>
             {formatMoney(commission)}
           </span>
         </span>
@@ -123,7 +123,7 @@ export function AfaPricingForm({
             {available ? "Available" : "Unavailable"}
           </span>
         </button>
-        <p className="mt-1 text-xs text-niki-ink/50">
+        <p className="mt-1 text-xs text-niki-muted">
           When unavailable, customers won&apos;t see AFA registration on your storefront.
         </p>
       </div>
@@ -133,7 +133,7 @@ export function AfaPricingForm({
         busy={pending}
         pendingLabel="Saving…"
         icon={<Save className="h-4 w-4" />}
-        className="rounded-xl bg-niki-orange px-6 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="rounded-xl bg-niki-orange px-6 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         Save AFA pricing
       </BusyButton>

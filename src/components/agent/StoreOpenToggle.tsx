@@ -28,7 +28,7 @@ export function StoreOpenToggle({ open }: { open: boolean }) {
     >
       <p className="text-sm text-niki-ink/75">
         Your store is{" "}
-        <span className={cn("font-bold", open ? "text-niki-success" : "text-niki-danger")}>
+        <span className={cn("font-bold", open ? "text-niki-success-text" : "text-niki-danger")}>
           {open ? "open" : "closed"}
         </span>{" "}
         {open ? "and visible to customers." : "— customers can't buy from it right now."}

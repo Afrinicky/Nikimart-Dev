@@ -136,7 +136,7 @@ export default async function AgentTeamPage({
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Card title="Team activity" description="What they have been doing" icon={Activity}>
           {activity.length === 0 ? (
-            <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+            <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
               Nothing yet. Activity shows up here as your team trades.
             </p>
           ) : (
@@ -145,13 +145,13 @@ export default async function AgentTeamPage({
                 <li key={a.id} className="flex items-center justify-between gap-3 py-2.5">
                   <div className="min-w-0">
                     <p className="truncate text-sm text-niki-ink/80">{a.text}</p>
-                    <p className="truncate text-[11px] text-niki-ink/45">{formatWhen(a.at)}</p>
+                    <p className="truncate text-[11px] text-niki-muted">{formatWhen(a.at)}</p>
                   </div>
                   {a.amount === undefined ? null : (
                     <span
                       className={cn(
                         "shrink-0 font-figures text-sm font-bold",
-                        a.kind === "earned" ? "text-niki-success" : "text-niki-ink/60",
+                        a.kind === "earned" ? "text-niki-success-text" : "text-niki-ink/60",
                       )}
                     >
                       {a.kind === "earned" ? "+" : ""}
@@ -170,7 +170,7 @@ export default async function AgentTeamPage({
           icon={ReceiptText}
         >
           {entries.length === 0 ? (
-            <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+            <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
               Nothing from your team in this window yet.
             </p>
           ) : (
@@ -184,11 +184,11 @@ export default async function AgentTeamPage({
                         ? ` · ${byId.get(e.sourceAgentId)}`
                         : ""}
                     </p>
-                    <p className="truncate text-[11px] text-niki-ink/45">
+                    <p className="truncate text-[11px] text-niki-muted">
                       {formatWhen(e.createdAt)}
                     </p>
                   </div>
-                  <span className="shrink-0 font-figures text-sm font-bold text-niki-success">
+                  <span className="shrink-0 font-figures text-sm font-bold text-niki-success-text">
                     +{formatMoney(e.amount)}
                   </span>
                 </li>
@@ -198,8 +198,8 @@ export default async function AgentTeamPage({
         </Card>
       </div>
 
-      <p className="flex items-start gap-2.5 rounded-2xl bg-white px-5 py-4 text-xs leading-relaxed text-niki-ink/55 ring-1 ring-niki-edge">
-        <Coins className="mt-0.5 h-4 w-4 shrink-0 text-niki-ink/35" />
+      <p className="flex items-start gap-2.5 rounded-2xl bg-white px-5 py-4 text-xs leading-relaxed text-niki-muted ring-1 ring-niki-edge">
+        <Coins className="mt-0.5 h-4 w-4 shrink-0 text-niki-muted" />
         <span>
           The programme stops at two levels. You earn a joining reward from your recruits and from
           theirs, and a sales commission from your direct recruits only. Nothing is paid on a sale

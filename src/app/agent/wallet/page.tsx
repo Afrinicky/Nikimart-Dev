@@ -37,19 +37,19 @@ function Tile({
 }) {
   const tones = {
     ink: "text-niki-ink",
-    success: "text-niki-success",
+    success: "text-niki-success-text",
     danger: "text-niki-danger",
-    orange: "text-niki-orange",
-    trust: "text-niki-trust",
+    orange: "text-niki-orange-text",
+    trust: "text-niki-trust-text",
   } as const;
   return (
     <div className="rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
-      <div className="flex items-start gap-2 text-niki-ink/50">
+      <div className="flex items-start gap-2 text-niki-muted">
         <Icon className="h-4 w-4" />
         <span className="text-[11px] font-semibold uppercase leading-tight tracking-wide sm:text-xs">{label}</span>
       </div>
       <p className={`mt-2 font-figures text-xl font-bold sm:text-2xl ${tones[tone]}`}>{value}</p>
-      {hint ? <p className="mt-0.5 text-[11px] leading-snug text-niki-ink/50 sm:text-xs">{hint}</p> : null}
+      {hint ? <p className="mt-0.5 text-[11px] leading-snug text-niki-muted sm:text-xs">{hint}</p> : null}
     </div>
   );
 }
@@ -94,7 +94,7 @@ export default async function AgentWalletPage({
       />
 
       {params.topup === "paid" ? (
-        <p className="animate-fade-up rounded-2xl bg-niki-success/10 px-5 py-4 text-sm font-medium text-niki-success ring-1 ring-niki-success/30">
+        <p className="animate-fade-up rounded-2xl bg-niki-success/10 px-5 py-4 text-sm font-medium text-niki-success-text ring-1 ring-niki-success/30">
           Top-up received — it&apos;s on your balance and ready to spend.
         </p>
       ) : params.topup === "pending" ? (
@@ -170,9 +170,9 @@ export default async function AgentWalletPage({
           <EmptyRow>Nothing yet. Your first commission will show up here.</EmptyRow>
         ) : (
           <TableScroll>
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="niki-table-stack w-full sm:min-w-[640px] text-left text-sm">
               <thead>
-                <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-ink/45">
+                <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-muted">
                   <th className="py-2.5 pr-4 font-semibold">Type</th>
                   <th className="py-2.5 pr-4 font-semibold">Amount</th>
                   <th className="py-2.5 pr-4 font-semibold">Balance after</th>
@@ -183,7 +183,7 @@ export default async function AgentWalletPage({
               <tbody className="divide-y divide-niki-edge">
                 {ledger.map((e) => (
                   <tr key={e.id} className="transition-colors hover:bg-niki-surface/70">
-                    <td className="py-3 pr-4">
+                    <td data-label="" className="py-3 pr-4">
                       <span
                         className={cn(
                           "inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold",
@@ -193,10 +193,10 @@ export default async function AgentWalletPage({
                         {ledgerTypeLabel(e.type)}
                       </span>
                     </td>
-                    <td
+                    <td data-label="Amount"
                       className={cn(
                         "py-3 pr-4 whitespace-nowrap font-semibold",
-                        e.amount < 0 ? "text-niki-danger" : "text-niki-success",
+                        e.amount < 0 ? "text-niki-danger" : "text-niki-success-text",
                       )}
                     >
                       <span className="inline-flex items-center gap-1">
@@ -209,11 +209,11 @@ export default async function AgentWalletPage({
                         {formatMoney(Math.abs(e.amount))}
                       </span>
                     </td>
-                    <td className="py-3 pr-4 whitespace-nowrap font-semibold text-niki-ink">
+                    <td data-label="Balance after" className="py-3 pr-4 whitespace-nowrap font-semibold text-niki-ink">
                       {formatMoney(e.balanceAfter)}
                     </td>
-                    <td className="py-3 pr-4 text-xs text-niki-ink/65">{e.narration}</td>
-                    <td className="py-3 whitespace-nowrap text-xs text-niki-ink/55">
+                    <td data-label="Narration" className="py-3 pr-4 text-xs text-niki-ink/65">{e.narration}</td>
+                    <td data-label="Date" className="py-3 whitespace-nowrap text-xs text-niki-muted">
                       {formatWhen(e.createdAt)}
                     </td>
                   </tr>

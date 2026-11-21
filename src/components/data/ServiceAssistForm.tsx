@@ -85,7 +85,7 @@ export function ServiceAssistForm({ services }: { services: AssistService[] }) {
 
   if (services.length === 0) {
     return (
-      <p className="rounded-xl bg-niki-surface px-4 py-3 text-sm text-niki-ink/55">
+      <p className="rounded-xl bg-niki-surface px-4 py-3 text-sm text-niki-muted">
         Nothing to register for yet.
       </p>
     );
@@ -96,7 +96,7 @@ export function ServiceAssistForm({ services }: { services: AssistService[] }) {
   if (state.ok && state.link) {
     return (
       <div className="animate-scale-in rounded-2xl bg-niki-success/[0.07] p-5 ring-1 ring-niki-success/25">
-        <div className="flex items-center gap-2 text-niki-success">
+        <div className="flex items-center gap-2 text-niki-success-text">
           <Check className="h-5 w-5" />
           <p className="font-display font-bold">Order created</p>
         </div>
@@ -121,7 +121,7 @@ export function ServiceAssistForm({ services }: { services: AssistService[] }) {
             href={`https://wa.me/?text=${encodeURIComponent(state.link)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="niki-press flex items-center gap-1.5 rounded-xl bg-niki-ghana px-4 py-2.5 text-sm font-semibold text-white"
+            className="niki-press flex items-center gap-1.5 rounded-xl bg-niki-ghana-text px-4 py-2.5 text-sm font-semibold text-white"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp
@@ -131,7 +131,7 @@ export function ServiceAssistForm({ services }: { services: AssistService[] }) {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-4 text-sm font-semibold text-niki-orange hover:underline"
+          className="mt-4 text-sm font-semibold text-niki-orange-text hover:underline"
         >
           Register another customer
         </button>
@@ -243,14 +243,14 @@ export function ServiceAssistForm({ services }: { services: AssistService[] }) {
         type="submit"
         disabled={saving || !variant}
         className={cn(
-          "niki-press flex w-full items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-white hover:bg-niki-orange-light disabled:opacity-60",
+          "niki-press flex w-full items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light disabled:opacity-60",
         )}
       >
         {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
         {saving ? "Creating…" : "Create order & get payment link"}
       </button>
 
-      <p className="flex items-start gap-1.5 text-xs text-niki-ink/45">
+      <p className="flex items-start gap-1.5 text-xs text-niki-muted">
         <Link2 className="mt-0.5 h-3 w-3 shrink-0" />
         Nothing is charged here. The customer pays the link themselves, through the same checkout
         the website uses.

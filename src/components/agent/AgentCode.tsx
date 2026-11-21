@@ -57,7 +57,7 @@ export function CopyChip({
       <span className="flex items-center gap-1 opacity-80">
         {copied ? (
           <>
-            <Check className="animate-scale-in h-3.5 w-3.5 text-niki-success" />
+            <Check className="animate-scale-in h-3.5 w-3.5 text-niki-success-text" />
             {hideValue ? null : "Copied"}
           </>
         ) : (

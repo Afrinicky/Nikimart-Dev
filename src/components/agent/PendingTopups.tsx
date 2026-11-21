@@ -61,12 +61,12 @@ export function PendingTopups({
               <p className="font-figures text-base font-bold text-niki-ink">
                 {formatMoney(t.amount)}
               </p>
-              <p className="truncate font-mono text-[11px] text-niki-ink/50">{t.reference}</p>
+              <p className="truncate font-mono text-[11px] text-niki-muted">{t.reference}</p>
             </div>
             <div className="flex items-center gap-3">
               {note?.ref === t.reference ? (
                 <span
-                  className={`text-xs font-medium ${note.ok ? "text-niki-success" : "text-niki-danger"}`}
+                  className={`text-xs font-medium ${note.ok ? "text-niki-success-text" : "text-niki-danger"}`}
                 >
                   {note.text}
                 </span>

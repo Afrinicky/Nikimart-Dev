@@ -38,11 +38,19 @@ const POINTS = [
 
 export async function AgentRegistration({
   referralCode,
+  referralLockedTo = null,
   inviteLookup,
   channel = "default",
 }: {
   /** The recruiter's agent code from `?ref=`, normalised, or "". */
   referralCode: string;
+  /**
+   * The store name this application is tied to, when the applicant arrived
+   * from an agent's storefront. Set means the referral code is fixed: they
+   * came through that agent's shop, so that agent is the recruiter and it is
+   * not a field to negotiate. Null for every other door.
+   */
+  referralLockedTo?: string | null;
   /** The Nickimart link this applicant arrived on, already resolved. */
   inviteLookup: InviteLookup | null;
   /** The door they came through, which can carry a price of its own. */
@@ -165,6 +173,7 @@ export async function AgentRegistration({
               <ApplyAgentForm
                 origin={siteUrl()}
                 referralCode={invitedBy}
+                referralLockedTo={referralLockedTo}
                 invite={invite}
                 setupFee={setupFee}
                 referralOpen={referral.enabled}

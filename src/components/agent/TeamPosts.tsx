@@ -29,12 +29,12 @@ export function TeamPosts({ posts }: { posts: TeamPost[] }) {
     <section className="rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange-text">
             <Megaphone className="h-4 w-4" />
           </span>
           <div>
             <h2 className="font-display font-bold text-niki-ink">Team announcements</h2>
-            <p className="text-xs text-niki-ink/55">Your team sees these on their dashboard.</p>
+            <p className="text-xs text-niki-muted">Your team sees these on their dashboard.</p>
           </div>
         </div>
         {!open ? (
@@ -81,7 +81,7 @@ export function TeamPosts({ posts }: { posts: TeamPost[] }) {
             </button>
             <SubmitButton
               pendingLabel="Posting…"
-              className="rounded-xl bg-niki-orange px-5 py-2.5 text-sm font-bold text-white"
+              className="rounded-xl bg-niki-orange px-5 py-2.5 text-sm font-bold text-niki-ink"
             >
               Post to my team
             </SubmitButton>
@@ -90,7 +90,7 @@ export function TeamPosts({ posts }: { posts: TeamPost[] }) {
       ) : null}
 
       {posts.length === 0 ? (
-        <p className="mt-4 rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+        <p className="mt-4 rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
           You haven&apos;t said anything to your team yet.
         </p>
       ) : (
@@ -100,19 +100,19 @@ export function TeamPosts({ posts }: { posts: TeamPost[] }) {
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-niki-ink">
                   {p.isPinned ? (
-                    <Pin className="h-3.5 w-3.5 shrink-0 text-niki-orange" />
+                    <Pin className="h-3.5 w-3.5 shrink-0 text-niki-orange-text" />
                   ) : null}
                   {p.title}
                 </p>
                 <p className="mt-0.5 whitespace-pre-wrap text-sm text-niki-ink/70">{p.body}</p>
-                <p className="mt-1 text-[11px] text-niki-ink/40">{formatWhen(p.createdAt)}</p>
+                <p className="mt-1 text-[11px] text-niki-muted">{formatWhen(p.createdAt)}</p>
               </div>
               <form action={deleteTeamPost}>
                 <input type="hidden" name="id" value={p.id} />
                 <button
                   type="submit"
                   aria-label="Delete"
-                  className="niki-press niki-focus rounded-lg p-1.5 text-niki-ink/30 transition-colors hover:bg-niki-danger/10 hover:text-niki-danger"
+                  className="niki-press niki-focus rounded-lg p-1.5 text-niki-muted transition-colors hover:bg-niki-danger/10 hover:text-niki-danger"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

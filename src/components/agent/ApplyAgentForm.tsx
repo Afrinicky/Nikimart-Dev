@@ -33,6 +33,7 @@ import { FormFeedback } from "@/components/ui/FormFeedback";
 export function ApplyAgentForm({
   origin,
   referralCode = "",
+  referralLockedTo = null,
   invite,
   setupFee,
   referralOpen,
@@ -43,6 +44,16 @@ export function ApplyAgentForm({
   origin: string;
   /** Prefilled from ?ref= on an invite link, and still editable. */
   referralCode?: string;
+  /**
+   * The storefront this application came through, when it came through one.
+   *
+   * Set means the code above is not a suggestion: they tapped "Start Selling"
+   * inside that agent's shop, so that agent recruited them and the field is
+   * shown as a fact rather than offered as an input. The code still travels in
+   * a hidden field and is still re-resolved on submit — this changes what the
+   * form lets them do, not what the server trusts.
+   */
+  referralLockedTo?: string | null;
   /**
    * A registration link Nickimart issued, already resolved on the server. Not
    * editable and not a field: it came from the URL they were given, and the
@@ -133,7 +144,7 @@ export function ApplyAgentForm({
   if (state.ok) {
     return (
       <div className="animate-scale-in rounded-2xl bg-niki-success/10 p-6 text-center ring-1 ring-niki-success/30">
-        <Check className="mx-auto h-8 w-8 text-niki-success" />
+        <Check className="mx-auto h-8 w-8 text-niki-success-text" />
         <p className="mt-2 font-display font-bold text-niki-ink">Application received</p>
         <p className="mt-1 text-sm text-niki-ink/70">{state.message}</p>
       </div>
@@ -191,7 +202,7 @@ export function ApplyAgentForm({
           <p className="rounded-xl border border-niki-edge-strong bg-niki-surface px-4 py-2.5 text-sm text-niki-ink/70">
             {signedInAs.email}
           </p>
-          <span className="mt-1 block text-xs text-niki-ink/50">
+          <span className="mt-1 block text-xs text-niki-muted">
             Your store is added to this account — sign in with the password you already use.
           </span>
         </div>
@@ -228,7 +239,7 @@ export function ApplyAgentForm({
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="niki-focus absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-niki-ink/40 hover:text-niki-ink/70"
+                className="niki-focus absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-niki-muted hover:text-niki-ink/70"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -262,9 +273,9 @@ export function ApplyAgentForm({
           />
           <span className="absolute right-3 top-1/2 -translate-y-1/2">
             {checking ? (
-              <Loader2 className="h-4 w-4 animate-spin text-niki-ink/30" aria-hidden />
+              <Loader2 className="h-4 w-4 animate-spin text-niki-muted" aria-hidden />
             ) : slug.state === "free" ? (
-              <Check className="animate-scale-in h-4 w-4 text-niki-success" aria-hidden />
+              <Check className="animate-scale-in h-4 w-4 text-niki-success-text" aria-hidden />
             ) : slug.state === "taken" || slug.state === "invalid" ? (
               <X className="animate-scale-in h-4 w-4 text-niki-danger" aria-hidden />
             ) : null}
@@ -275,22 +286,39 @@ export function ApplyAgentForm({
             verdict rather than just watching an icon change. */}
         <p id="storeName-status" aria-live="polite" className="mt-1 text-xs">
           {checking ? (
-            <span className="text-niki-ink/50">Checking…</span>
+            <span className="text-niki-muted">Checking…</span>
           ) : slug.state === "free" ? (
-            <span className="font-medium text-niki-success">
+            <span className="font-medium text-niki-success-text">
               Available — {origin}/store/{slug.slug}
             </span>
           ) : slug.state === "taken" || slug.state === "invalid" ? (
             <span className="font-medium text-niki-danger">{slug.message}</span>
           ) : (
-            <span className="text-niki-ink/50">
+            <span className="text-niki-muted">
               {preview ? `${origin}/store/${preview}` : "This becomes your public store link."}
             </span>
           )}
         </p>
       </div>
 
-      {referralOpen ? (
+      {referralOpen && referralLockedTo ? (
+        // Came in through a storefront. The code is who recruited them, which
+        // is settled by the door they used — so it is reported, not asked.
+        // The hidden input is what actually submits.
+        <div className="rounded-2xl bg-niki-orange-soft p-4 ring-1 ring-niki-orange/25">
+          <p className="text-xs font-semibold uppercase tracking-wide text-niki-orange-text">
+            Referred by
+          </p>
+          <p className="mt-1 font-display font-bold text-niki-ink">{referralLockedTo}</p>
+          <p className="mt-1 font-mono text-sm font-semibold text-niki-subtle">{referralCode}</p>
+          <p className="mt-2 text-xs text-niki-muted">
+            You opened this from {referralLockedTo}&apos;s store, so they are credited as the agent
+            who signed you up. Register from Nickimart&apos;s own store if you would rather sign up
+            on your own.
+          </p>
+          <input type="hidden" name="referralCode" value={referralCode} />
+        </div>
+      ) : referralOpen ? (
         <Field label="Referral code" htmlFor="referralCode" hint="Optional.">
           <input
             id="referralCode"
@@ -299,6 +327,9 @@ export function ApplyAgentForm({
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             maxLength={20}
             autoCapitalize="characters"
+            // A code is not a word, and a red squiggle under one reads as a
+            // rejection.
+            spellCheck={false}
             placeholder="e.g. NKM4821"
             className={`${inputClass} font-mono uppercase`}
           />
@@ -312,7 +343,7 @@ export function ApplyAgentForm({
             <p className="font-figures text-lg font-bold text-niki-ink">
               {discounted ? (
                 <>
-                  <span className="mr-2 text-sm font-medium text-niki-ink/40 line-through">
+                  <span className="mr-2 text-sm font-medium text-niki-muted line-through">
                     {money(setupFee)}
                   </span>
                   {payable > 0 ? money(payable) : "Free"}
@@ -324,7 +355,7 @@ export function ApplyAgentForm({
           </div>
 
           {discounted ? (
-            <p className="mt-1 text-xs font-medium text-niki-success">
+            <p className="mt-1 text-xs font-medium text-niki-success-text">
               {waiverPercent >= 100 ? "Waived in full" : `${waiverPercent}% off`}
               {inviteWaiver >= referralWaiver
                 ? " — your Nickimart invitation"
@@ -337,7 +368,7 @@ export function ApplyAgentForm({
           {payable <= 0 ? (
             <>
               <input type="hidden" name="feeMethod" value="BALANCE" />
-              <p className="mt-2 text-xs font-medium text-niki-success">Nothing to pay.</p>
+              <p className="mt-2 text-xs font-medium text-niki-success-text">Nothing to pay.</p>
             </>
           ) : choosable ? (
             <div className="mt-3">
@@ -371,12 +402,12 @@ export function ApplyAgentForm({
       <SubmitButton
         pendingLabel={payingNow ? "Taking you to payment…" : "Sending…"}
         disabled={slug.state === "taken" || slug.state === "invalid"}
-        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+        className="w-full rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
       >
         {payingNow ? "Continue to payment" : "Create my agent account"}
       </SubmitButton>
 
-      <p className="text-center text-[11px] leading-relaxed text-niki-ink/45">
+      <p className="text-center text-[11px] leading-relaxed text-niki-muted">
         {payingNow
           ? "Closed Paystack or the payment failed? Submit this form again with the same email."
           : "We review every application and text you the decision."}

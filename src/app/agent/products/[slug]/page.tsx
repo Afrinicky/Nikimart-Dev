@@ -58,7 +58,7 @@ export default async function AgentServiceSharePage({
     <div className="space-y-5">
       <Link
         href="/agent/products"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-niki-ink/55 hover:text-niki-ink"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-niki-muted hover:text-niki-ink"
       >
         <ArrowLeft className="h-4 w-4" />
         Products

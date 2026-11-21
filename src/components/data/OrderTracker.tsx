@@ -98,7 +98,7 @@ const STATUS_NOTE: Record<"bundle" | "afa", Record<DataOrderStatus, string>> = {
 function Detail({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium text-niki-ink/45">{label}</dt>
+      <dt className="text-xs font-medium text-niki-muted">{label}</dt>
       <dd className="mt-0.5 text-sm font-semibold text-niki-ink">{value}</dd>
     </div>
   );
@@ -126,7 +126,7 @@ function OrderCard({ hit }: { hit: LookupHit }) {
     <div className="animate-fade-up mt-5 overflow-hidden rounded-2xl bg-niki-surface ring-1 ring-niki-edge-strong">
       <div className="flex flex-wrap items-start justify-between gap-4 p-5">
         <div className="min-w-0">
-          <p className="font-figures text-xl font-bold text-niki-ink">{title}</p>
+          <h2 className="font-display text-xl font-bold text-niki-ink">{title}</h2>
           <p className="mt-1 text-sm text-niki-ink/60">To {maskPhone(recipient)}</p>
         </div>
         <StatusPill status={status} />
@@ -175,7 +175,7 @@ function ServiceCard({ hit }: { hit: LookupService }) {
     <div className="animate-fade-up mt-5 overflow-hidden rounded-2xl bg-niki-surface ring-1 ring-niki-edge-strong">
       <div className="flex flex-wrap items-start justify-between gap-4 p-5">
         <div className="min-w-0">
-          <p className="font-figures text-xl font-bold text-niki-ink">{hit.serviceName}</p>
+          <h2 className="font-display text-xl font-bold text-niki-ink">{hit.serviceName}</h2>
           <p className="mt-1 text-sm text-niki-ink/60">{hit.variantName}</p>
         </div>
         <span
@@ -226,12 +226,12 @@ export function OrderTracker({
   return (
     <>
       {notices.paid ? (
-        <p className="animate-fade-up mb-4 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success ring-1 ring-niki-success/30">
+        <p className="animate-fade-up mb-4 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text ring-1 ring-niki-success/30">
           Payment received. Your bundle is being sent now — this page updates as it progresses.
         </p>
       ) : null}
       {notices.afa ? (
-        <p className="animate-fade-up mb-4 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success ring-1 ring-niki-success/30">
+        <p className="animate-fade-up mb-4 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text ring-1 ring-niki-success/30">
           Payment received. Your AFA registration has been submitted for approval.
         </p>
       ) : null}
@@ -244,7 +244,7 @@ export function OrderTracker({
 
       <div className="rounded-3xl bg-white p-6 ring-1 ring-niki-edge sm:p-8">
         <div className="mb-4 flex items-center gap-2">
-          <PackageSearch className="h-5 w-5 text-niki-orange" />
+          <PackageSearch className="h-5 w-5 text-niki-orange-text" />
           <h2 className="font-semibold text-niki-ink">Where&apos;s my data?</h2>
         </div>
         <DataOrderLookup defaultValue={query} basePath={basePath} />

@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { MessageCircle, Phone, Search, Store } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ActionLink } from "@/components/ui/motion";
-import { getAgentBySlug } from "@/lib/data-bundles/agents";
+import { agentIsSelling, getAgentBySlug } from "@/lib/data-bundles/agents";
+import { getAgentProgramConfig } from "@/lib/data-bundles/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,13 @@ export default async function StoreLayout({
   const { slug } = await params;
   const agent = await getAgentBySlug(slug);
   if (!agent) notFound();
+
+  // An agent recruits through their own shop, so the door is on their header.
+  // It only appears while the programme is open and this store is actually
+  // trading — a closed store cannot be credited for a recruit, and the
+  // registration page falls back to an ordinary signup if it is used anyway.
+  const program = await getAgentProgramConfig();
+  const canRecruit = program.enabled && agentIsSelling(agent);
 
   const wa = agent.supportWhatsapp
     ? `https://wa.me/${agent.supportWhatsapp.replace(/\D/g, "").replace(/^0/, "233")}`
@@ -58,7 +66,7 @@ export default async function StoreLayout({
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="niki-press flex items-center gap-2 rounded-full bg-niki-ghana px-4 py-2.5 text-sm font-semibold text-white"
+                  className="niki-press flex items-center gap-2 rounded-full bg-niki-ghana-text px-4 py-2.5 text-sm font-semibold text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp
@@ -67,11 +75,24 @@ export default async function StoreLayout({
               {agent.supportPhone ? (
                 <a
                   href={`tel:${agent.supportPhone}`}
-                  className="niki-press flex items-center gap-2 rounded-full bg-niki-orange px-4 py-2.5 text-sm font-semibold text-white"
+                  className="niki-press flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
                 >
                   <Phone className="h-4 w-4" />
                   Call
                 </a>
+              ) : null}
+              {/* `store`, not `ref`: the registration page resolves the slug
+                  to this agent and reads their code off the record, so the
+                  recruiter is whoever owns the shop that sent them rather than
+                  whatever a URL claims. */}
+              {canRecruit ? (
+                <ActionLink
+                  href={`/become-an-agent?store=${agent.slug}`}
+                  className="niki-press flex items-center gap-2 rounded-full bg-niki-orange px-4 py-2.5 text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
+                >
+                  <Store className="h-4 w-4" />
+                  Start Selling Data Bundles
+                </ActionLink>
               ) : null}
             </div>
           </div>
@@ -81,7 +102,7 @@ export default async function StoreLayout({
       {children}
 
       <Container className="pb-10">
-        <p className="text-center text-xs text-niki-ink/40">
+        <p className="text-center text-xs text-niki-muted">
           {agent.storeName} is an authorised Nickimart data agent. Payments are processed by Paystack
           and bundles are delivered by Nickimart.
         </p>

@@ -35,7 +35,7 @@ export function PasswordInput({
         // Not a tab stop: it sits between the password and the submit button,
         // and a keyboard user tabbing out of the field wants Sign in.
         tabIndex={-1}
-        className="niki-focus absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-niki-ink/40 transition-colors hover:text-niki-ink"
+        className="niki-focus absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-niki-muted transition-colors hover:text-niki-ink"
       >
         {shown ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>

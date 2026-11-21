@@ -14,12 +14,19 @@ export function PageHeader({
   subtitle,
   crumbs = [],
   tone = "light",
+  /**
+   * Where the first crumb goes. The mall is the default, but the bundle
+   * storefront is its own shop: somebody who came to buy data and taps "Home"
+   * wants the bundles they were looking at, not a hardware catalogue.
+   */
+  homeHref = "/",
   children,
 }: {
   title: string;
   subtitle?: string;
   crumbs?: Crumb[];
   tone?: "light" | "dark";
+  homeHref?: string;
   children?: ReactNode;
 }) {
   const dark = tone === "dark";
@@ -36,10 +43,10 @@ export function PageHeader({
         <nav
           className={cn(
             "flex flex-wrap items-center gap-1 text-xs",
-            dark ? "text-white/60" : "text-niki-ink/55",
+            dark ? "text-white/70" : "text-niki-muted",
           )}
         >
-          <Link href="/" className="hover:text-niki-orange">
+          <Link href={homeHref} className="hover:text-niki-orange">
             Home
           </Link>
           {crumbs.map((c) => (

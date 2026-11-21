@@ -72,7 +72,7 @@ export function RewardsPanel({
 
   if (tiers.length === 0) {
     return (
-      <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+      <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
         No rewards on the shelf yet. Keep selling — your points are safe and they carry over.
       </p>
     );
@@ -83,7 +83,7 @@ export function RewardsPanel({
       {done ? (
         <p
           role="status"
-          className="flex items-start gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success ring-1 ring-niki-success/25"
+          className="flex items-start gap-2 rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text ring-1 ring-niki-success/25"
         >
           <Check className="mt-0.5 h-4 w-4 shrink-0" />
           {done}
@@ -114,14 +114,14 @@ export function RewardsPanel({
                 <span
                   className={cn(
                     "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
-                    affordable ? "bg-niki-orange/10 text-niki-orange" : "bg-niki-surface text-niki-ink/40",
+                    affordable ? "bg-niki-orange/10 text-niki-orange-text" : "bg-niki-surface text-niki-muted",
                   )}
                 >
                   <Icon className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-display font-bold text-niki-ink">{tier.label}</p>
-                  <p className="text-xs text-niki-ink/55">{tier.detail}</p>
+                  <p className="text-xs text-niki-muted">{tier.detail}</p>
                 </div>
                 <span className="shrink-0 rounded-full bg-niki-surface px-2.5 py-1 font-figures text-xs font-bold text-niki-ink/75">
                   {tier.points.toLocaleString("en-GH")} pts
@@ -146,9 +146,9 @@ export function RewardsPanel({
 
               <div className="mt-3 flex items-center justify-between gap-2">
                 {affordable ? (
-                  <span className="text-xs font-semibold text-niki-success">Ready to claim</span>
+                  <span className="text-xs font-semibold text-niki-success-text">Ready to claim</span>
                 ) : (
-                  <span className="text-xs text-niki-ink/50">
+                  <span className="text-xs text-niki-muted">
                     {short.toLocaleString("en-GH")} points to go
                   </span>
                 )}

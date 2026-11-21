@@ -94,7 +94,7 @@ export function AcceptTerms({
             "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md ring-1 transition-all",
             "peer-focus-visible:ring-2 peer-focus-visible:ring-niki-orange peer-focus-visible:ring-offset-2",
             accepted
-              ? "bg-niki-success text-white ring-niki-success"
+              ? "bg-niki-success-text text-white ring-niki-success"
               : "bg-white ring-niki-edge-control",
           )}
         >

@@ -5,6 +5,9 @@ import { Check, CreditCard, X } from "lucide-react";
 import { inputClass } from "@/components/ui/Field";
 import { BusyButton } from "@/components/ui/motion";
 import { BundleCard, NetworkTabs } from "@/components/data/BundleCard";
+
+/** The grid the network tabs swap. */
+const PANEL_ID = "admin-topup-panel";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { NETWORK_INFO, bundleLabel, type Network } from "@/lib/data-bundles/networks";
@@ -56,9 +59,20 @@ export function AdminTopup({ bundles }: { bundles: AdminBundle[] }) {
 
   return (
     <div>
-      <NetworkTabs networks={networks} value={network} onChange={setNetwork} />
+      <NetworkTabs
+        panelId={PANEL_ID}
+        networks={networks}
+        value={network}
+        onChange={setNetwork}
+      />
 
-      <div key={network} className="stagger-children mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div
+        key={network}
+        id={PANEL_ID}
+        role="tabpanel"
+        aria-label={`${NETWORK_INFO[network].label} bundles`}
+        className="stagger-children mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+      >
         {shown.map((b) => {
           const saving = Math.round((b.retailPrice - b.agentPrice) * 100) / 100;
           return (

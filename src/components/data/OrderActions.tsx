@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft,
   ArrowRightLeft,
   BadgeCheck,
   Check,
@@ -22,6 +21,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
+import { Dialog } from "@/components/ui/Dialog";
 import {
   DATA_STATUS_LABELS,
   DATA_STATUS_TONES,
@@ -164,7 +164,7 @@ function PaymentPill({ status }: { status: string }) {
       className={cn(
         "inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold",
         paid
-          ? "bg-niki-success/10 text-niki-success ring-1 ring-niki-success/30"
+          ? "bg-niki-success/10 text-niki-success-text ring-1 ring-niki-success/30"
           : "bg-niki-danger/10 text-niki-danger ring-1 ring-niki-danger/30",
       )}
     >
@@ -174,20 +174,12 @@ function PaymentPill({ status }: { status: string }) {
 }
 
 /** Close the dialog on Escape and lock the body scroll while it is open. */
-function useDialog(open: boolean, onClose: () => void) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [open, onClose]);
-}
-
+/**
+ * The order dialog. Chrome, focus handling, Escape, the scroll lock and the
+ * 44px close target all live in the shared `Dialog` now — this used to be a
+ * second hand-rolled copy of them, with the same focus-escape bug the
+ * checkout had.
+ */
 function Shell({
   title,
   caption,
@@ -203,57 +195,24 @@ function Shell({
   children: React.ReactNode;
   footer?: React.ReactNode;
 }) {
-  useDialog(true, onClose);
   return (
-    <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-niki-black/70 backdrop-blur-sm sm:items-center">
-      <button type="button" aria-label="Close" className="absolute inset-0" onClick={onClose} />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="animate-sheet-up relative z-10 max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-white pb-[max(env(safe-area-inset-bottom),1.25rem)] shadow-2xl sm:max-w-md sm:rounded-3xl sm:pb-0"
-      >
-        <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-niki-edge bg-white/95 px-5 py-4 backdrop-blur">
-          {onBack ? (
-            <button
-              type="button"
-              onClick={onBack}
-              aria-label="Back"
-              className="niki-press niki-focus -ml-1 rounded-full p-1.5 text-niki-ink/40 hover:bg-niki-surface hover:text-niki-ink"
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </button>
-          ) : null}
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-lg font-bold leading-tight text-niki-ink">{title}</p>
-            {caption ? (
-              <p className="truncate text-xs text-niki-ink/45">{caption}</p>
-            ) : null}
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="niki-press niki-focus rounded-full p-1.5 text-niki-ink/40 hover:bg-niki-surface hover:text-niki-ink"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <div className="p-5">{children}</div>
-        {footer ? (
-          <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-2 border-t border-niki-edge bg-white/95 px-5 py-4 backdrop-blur">
-            {footer}
-          </div>
-        ) : null}
-      </div>
-    </div>
+    <Dialog
+      open
+      onClose={onClose}
+      title={title}
+      caption={caption}
+      onBack={onBack}
+      footer={footer}
+    >
+      {children}
+    </Dialog>
   );
 }
 
 function DetailRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 py-2.5">
-      <dt className="text-sm text-niki-ink/55">{label}</dt>
+      <dt className="text-sm text-niki-muted">{label}</dt>
       <dd className="text-right text-sm font-semibold text-niki-ink">{value}</dd>
     </div>
   );
@@ -262,7 +221,7 @@ function DetailRow({ label, value }: { label: string; value: React.ReactNode }) 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl bg-niki-surface/60 p-4 ring-1 ring-niki-edge">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-niki-ink/45">{title}</p>
+      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-niki-muted">{title}</p>
       <dl className="divide-y divide-niki-edge">{children}</dl>
     </div>
   );
@@ -301,7 +260,7 @@ function ActionRow({
 }) {
   const chip = {
     neutral: "bg-niki-surface text-niki-ink/60 ring-niki-edge",
-    primary: "bg-niki-orange/10 text-niki-orange ring-niki-orange/20",
+    primary: "bg-niki-orange/10 text-niki-orange-text ring-niki-orange/20",
     danger: "bg-niki-danger/10 text-niki-danger ring-niki-danger/20",
   }[tone];
   return (
@@ -328,7 +287,7 @@ function ActionRow({
         >
           {label}
         </span>
-        <span className="block text-xs leading-snug text-niki-ink/50">{caption}</span>
+        <span className="block text-xs leading-snug text-niki-muted">{caption}</span>
       </span>
       <ChevronRight className="h-4 w-4 shrink-0 text-niki-ink/25 transition-transform group-hover:translate-x-0.5" />
     </button>
@@ -340,7 +299,7 @@ function Notice({ feedback }: { feedback: PaymentActionFeedback }) {
     <p
       className={cn(
         "animate-fade-up mt-4 flex items-start gap-2 rounded-xl px-3.5 py-3 text-sm font-medium",
-        feedback.ok ? "bg-niki-success/10 text-niki-success" : "bg-niki-danger/10 text-niki-danger",
+        feedback.ok ? "bg-niki-success/10 text-niki-success-text" : "bg-niki-danger/10 text-niki-danger",
       )}
     >
       {feedback.ok ? (
@@ -367,8 +326,8 @@ function Prompt({
 }) {
   const chip = {
     danger: "bg-niki-danger/10 text-niki-danger",
-    primary: "bg-niki-orange/10 text-niki-orange",
-    trust: "bg-niki-trust/10 text-niki-trust",
+    primary: "bg-niki-orange/10 text-niki-orange-text",
+    trust: "bg-niki-trust/10 text-niki-trust-text",
   }[tone];
   return (
     <div className="text-center">
@@ -417,14 +376,14 @@ function DestinationCard({
       <span
         className={cn(
           "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-          active ? "bg-niki-orange text-white" : "bg-niki-surface text-niki-ink/50",
+          active ? "bg-niki-orange text-niki-ink" : "bg-niki-surface text-niki-muted",
         )}
       >
         <Icon className="h-4 w-4" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold text-niki-ink">{title}</span>
-        <span className="block text-xs leading-snug text-niki-ink/50">{caption}</span>
+        <span className="block text-xs leading-snug text-niki-muted">{caption}</span>
       </span>
       <span
         className={cn(
@@ -517,7 +476,7 @@ function CancelPanel({
 
       {!unpaid ? (
         <div className="mt-5">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-niki-ink/45">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-niki-muted">
             Refund to
           </p>
           <div className="space-y-2">
@@ -552,7 +511,7 @@ function CancelPanel({
             </p>
           ) : null}
           {!choosable && !admin ? (
-            <p className="mt-2 text-xs text-niki-ink/45">
+            <p className="mt-2 text-xs text-niki-muted">
               Send the customer their money on MoMo once the balance is credited.
             </p>
           ) : null}
@@ -561,7 +520,7 @@ function CancelPanel({
 
       {!unpaid && toBuyer ? (
         <div className="animate-fade-up mt-4 space-y-2.5 rounded-2xl bg-niki-surface/60 p-4 ring-1 ring-niki-edge">
-          <p className="text-xs font-semibold uppercase tracking-wide text-niki-ink/45">
+          <p className="text-xs font-semibold uppercase tracking-wide text-niki-muted">
             Where to send it
           </p>
           <div>
@@ -612,7 +571,7 @@ function CancelPanel({
       {!unpaid ? (
         <div className="mt-3">
           <label className="text-xs font-medium text-niki-ink/60" htmlFor="refund-note">
-            Reason <span className="text-niki-ink/35">(optional)</span>
+            Reason <span className="text-niki-muted">(optional)</span>
           </label>
           <input
             id="refund-note"
@@ -715,7 +674,7 @@ function RecreditPanel({
           placeholder="0XXXXXXXXX"
           className={cn(field, "mt-1 font-mono text-base tracking-wide")}
         />
-        <p className="mt-1.5 text-xs text-niki-ink/45">
+        <p className="mt-1.5 text-xs text-niki-muted">
           It has to be on {networkLabel(order.network)} — data sent to the wrong network can&apos;t
           be reversed.
         </p>
@@ -744,7 +703,7 @@ function RecreditPanel({
         type="button"
         onClick={confirm}
         disabled={pending || phone.trim().length < 9}
-        className="niki-press niki-focus mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-niki-trust px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
+        className="niki-press niki-focus mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-niki-trust-text px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
       >
         {pending ? (
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -839,7 +798,7 @@ function ReorderPanel({
         type="button"
         onClick={send}
         disabled={busy}
-        className="niki-press niki-focus mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-niki-orange px-5 py-3 text-sm font-bold text-white disabled:opacity-60"
+        className="niki-press niki-focus mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-niki-orange px-5 py-3 text-sm font-bold text-niki-ink disabled:opacity-60"
       >
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />}
         {busy ? "Ordering…" : "Yes, re-order it"}
@@ -902,7 +861,7 @@ function CollectPanel({ order }: { order: OrderView }) {
 
       {link ? (
         <div className="animate-fade-up mt-5">
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-niki-ink/45">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-niki-muted">
             Payment link
           </p>
           <input
@@ -931,7 +890,7 @@ function CollectPanel({ order }: { order: OrderView }) {
               Open checkout
             </a>
           </div>
-          <p className="mt-2.5 text-xs leading-relaxed text-niki-ink/45">
+          <p className="mt-2.5 text-xs leading-relaxed text-niki-muted">
             The link stays good until it is paid. Nothing has been charged yet, and this order is
             untouched until the gateway confirms it.
           </p>
@@ -941,7 +900,7 @@ function CollectPanel({ order }: { order: OrderView }) {
           type="button"
           onClick={create}
           disabled={busy}
-          className="niki-press niki-focus mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-niki-orange px-5 py-3 text-sm font-bold text-white disabled:opacity-60"
+          className="niki-press niki-focus mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-niki-orange px-5 py-3 text-sm font-bold text-niki-ink disabled:opacity-60"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <CreditCard className="h-4 w-4" />}
           {busy ? "Opening a checkout…" : `Create a ${formatMoney(order.price)} payment link`}
@@ -1032,7 +991,7 @@ function SettlementPanel({
             Paid from <span className="font-mono font-semibold">{claim.contact}</span>
             {claim.note ? <span className="text-niki-ink/70"> — {claim.note}</span> : null}
           </p>
-          <p className="mt-0.5 text-xs text-niki-ink/45">Raised {formatWhen(claim.createdAt)}</p>
+          <p className="mt-0.5 text-xs text-niki-muted">Raised {formatWhen(claim.createdAt)}</p>
         </div>
       ) : null}
 
@@ -1041,7 +1000,7 @@ function SettlementPanel({
           className={cn(
             "animate-fade-up mt-3 flex items-start gap-2 rounded-xl px-3 py-2.5 text-sm font-medium",
             notice.ok
-              ? "bg-niki-success/10 text-niki-success"
+              ? "bg-niki-success/10 text-niki-success-text"
               : "bg-niki-danger/10 text-niki-danger",
           )}
         >
@@ -1077,7 +1036,7 @@ function SettlementPanel({
               type="button"
               disabled={busy !== null}
               onClick={() => run("confirm", () => forms.decideClaim!(claim.id, "confirm", ""))}
-              className="niki-press niki-focus inline-flex items-center gap-1.5 rounded-full bg-niki-success px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              className="niki-press niki-focus inline-flex items-center gap-1.5 rounded-full bg-niki-success-text px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
               {busy === "confirm" ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1115,7 +1074,7 @@ function SettlementPanel({
                   type="button"
                   disabled={busy !== null}
                   onClick={() => run("settle", () => forms.settlePayment!(order.id))}
-                  className="niki-press niki-focus inline-flex items-center gap-1.5 rounded-full bg-niki-orange px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
+                  className="niki-press niki-focus inline-flex items-center gap-1.5 rounded-full bg-niki-orange px-4 py-2 text-sm font-bold text-niki-ink disabled:opacity-60"
                 >
                   {busy === "settle" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   {busy === "settle" ? "Sending…" : "Yes, mark paid & send"}
@@ -1298,14 +1257,14 @@ function OrderDetailsModal({
         }
       >
         <div className="animate-scale-in rounded-2xl bg-niki-success/[0.08] p-6 text-center ring-1 ring-niki-success/25">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-success/15 text-niki-success">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-success/15 text-niki-success-text">
             <Check className="h-6 w-6" />
           </span>
           <p className="mt-3 font-display font-bold text-niki-ink">{done.title}</p>
           <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-niki-ink/65">
             {done.message}
           </p>
-          <p className="mt-3 font-mono text-[11px] text-niki-ink/40">{order.reference}</p>
+          <p className="mt-3 font-mono text-[11px] text-niki-muted">{order.reference}</p>
         </div>
       </Shell>
     );
@@ -1341,7 +1300,7 @@ function OrderDetailsModal({
             <DetailRow
               label="Bought for"
               value={
-                <span className="font-mono text-niki-ink/55 line-through">
+                <span className="font-mono text-niki-muted line-through">
                   {order.originalRecipientPhone}
                 </span>
               }
@@ -1388,9 +1347,9 @@ function OrderDetailsModal({
                 <span
                   className={cn(
                     order.commissionStatus === "earned"
-                      ? "text-niki-success"
+                      ? "text-niki-success-text"
                       : order.commissionStatus === "void"
-                        ? "text-niki-ink/35 line-through"
+                        ? "text-niki-muted line-through"
                         : "text-niki-ink/60",
                   )}
                 >
@@ -1421,7 +1380,7 @@ function OrderDetailsModal({
 
         {hasActions ? (
           <div className="rounded-2xl bg-white p-2 ring-1 ring-niki-edge">
-            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-niki-ink/45">
+            <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-niki-muted">
               Actions
             </p>
             <div className="divide-y divide-niki-edge/70">
@@ -1538,7 +1497,7 @@ function ReportModal({
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
-            className="niki-press inline-flex items-center gap-2 rounded-full bg-niki-success px-5 py-2.5 text-sm font-semibold text-white"
+            className="niki-press inline-flex items-center gap-2 rounded-full bg-niki-success-text px-5 py-2.5 text-sm font-semibold text-white"
           >
             <MessageCircle className="h-4 w-4" />
             Open WhatsApp
@@ -1567,7 +1526,7 @@ function ReportModal({
 }
 
 const iconBtn =
-  "niki-press niki-focus inline-flex h-8 w-8 items-center justify-center rounded-full text-niki-trust ring-1 ring-niki-edge hover:bg-niki-trust/10";
+  "niki-press niki-focus inline-flex h-8 w-8 items-center justify-center rounded-full text-niki-trust-text ring-1 ring-niki-edge hover:bg-niki-trust/10";
 
 /**
  * The Actions cell for one order row: an eye and a chat bubble, and nothing

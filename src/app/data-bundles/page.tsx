@@ -72,9 +72,12 @@ export default async function DataBundlesPage() {
   return (
     <>
       <PageHeader
+        homeHref="/data-bundles"
         title={config.name}
         subtitle={config.tagline}
-        crumbs={[{ label: "Data bundles" }]}
+        // No crumb: this page is the bundle store's home, so "Home › Data
+        // bundles" would be one link to here followed by the name of here.
+        // Every page below it still crumbs back to this one.
         tone="dark"
       >
         <div className="flex flex-wrap gap-2">
@@ -88,10 +91,25 @@ export default async function DataBundlesPage() {
           {config.afaEnabled ? (
             <Link
               href="/data-bundles/afa"
-              className="flex items-center gap-2 rounded-full bg-niki-orange px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-niki-orange-light"
+              className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
             >
               <BadgeCheck className="h-4 w-4" />
               AFA registration
+            </Link>
+          ) : null}
+          {/* The recruitment door, at the top where somebody who came to sell
+              rather than to buy will actually find it. The pitch and the price
+              are still further down the page; this is the shortcut for people
+              who already know what they came for.
+
+              Ink on the orange, not white: white on #ff6a00 is 2.87:1. */}
+          {program.enabled ? (
+            <Link
+              href="/become-an-agent"
+              className="niki-press flex items-center gap-2 rounded-full bg-niki-orange px-4 py-2.5 text-sm font-semibold text-niki-ink transition-colors hover:bg-niki-orange-light"
+            >
+              <Store className="h-4 w-4" />
+              Start Selling Data Bundles
             </Link>
           ) : null}
         </div>
@@ -101,13 +119,13 @@ export default async function DataBundlesPage() {
       <div className="border-b border-niki-edge bg-white">
         <Container className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-3 text-xs font-semibold text-niki-ink/60 sm:text-sm">
           <span className="flex items-center gap-1.5">
-            <Zap className="h-4 w-4 text-niki-orange" /> Delivered in seconds
+            <Zap className="h-4 w-4 text-niki-orange-text" /> Delivered in seconds
           </span>
           <span className="flex items-center gap-1.5">
-            <Clock3 className="h-4 w-4 text-niki-orange" /> No expiry on bundles
+            <Clock3 className="h-4 w-4 text-niki-orange-text" /> No expiry on bundles
           </span>
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-niki-orange" /> Paystack-secured payment
+            <ShieldCheck className="h-4 w-4 text-niki-orange-text" /> Paystack-secured payment
           </span>
         </Container>
       </div>
@@ -122,14 +140,14 @@ export default async function DataBundlesPage() {
             {STEPS.map((s, i) => (
               <div key={s.title} className="rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-niki-surface text-niki-orange">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-niki-surface text-niki-orange-text">
                     <s.icon className="h-5 w-5" />
                   </span>
-                  <span className="font-display text-sm font-bold text-niki-ink/30">
+                  <span className="font-display text-sm font-bold text-niki-muted">
                     0{i + 1}
                   </span>
                 </div>
-                <p className="mt-3 font-display font-bold text-niki-ink">{s.title}</p>
+                <h3 className="mt-3 font-display font-bold text-niki-ink">{s.title}</h3>
                 <p className="mt-1 text-sm text-niki-ink/60">{s.body}</p>
               </div>
             ))}
@@ -141,7 +159,7 @@ export default async function DataBundlesPage() {
           {config.afaEnabled ? (
             <div className="niki-gradient-card flex flex-col justify-between gap-4 rounded-2xl p-6 text-white sm:flex-row sm:items-center">
               <div>
-                <p className="font-display text-lg font-bold">AFA registration</p>
+                <h2 className="font-display text-lg font-bold">AFA registration</h2>
                 <p className="mt-1 max-w-sm text-sm text-white/70">
                   Register a number for AFA and unlock agent bundle rates. Costs{" "}
                   {formatPrice(config.afaPrice)} — done online, no paperwork.
@@ -149,7 +167,7 @@ export default async function DataBundlesPage() {
               </div>
               <Link
                 href="/data-bundles/afa"
-                className="shrink-0 rounded-full bg-niki-orange px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-niki-orange-light"
+                className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-2.5 text-center text-sm font-semibold text-niki-ink transition-colors hover:bg-niki-orange-light"
               >
                 Register now
               </Link>
@@ -158,7 +176,7 @@ export default async function DataBundlesPage() {
 
           <div className="flex flex-col justify-between gap-4 rounded-2xl bg-white p-6 ring-1 ring-niki-edge sm:flex-row sm:items-center">
             <div>
-              <p className="font-display text-lg font-bold text-niki-ink">Need help with an order?</p>
+              <h2 className="font-display text-lg font-bold text-niki-ink">Need help with an order?</h2>
               <p className="mt-1 max-w-sm text-sm text-niki-ink/60">
                 Look up any order with your reference or the number you paid with.
               </p>
@@ -175,7 +193,7 @@ export default async function DataBundlesPage() {
                   href={config.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 rounded-full bg-niki-ghana px-5 py-2.5 text-sm font-semibold text-white"
+                  className="niki-press flex items-center gap-1.5 rounded-full bg-niki-ghana-text px-5 py-2.5 text-sm font-semibold text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp
@@ -194,7 +212,7 @@ export default async function DataBundlesPage() {
                 <Store className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-display text-lg font-bold">Sell data yourself</p>
+                <h2 className="font-display text-lg font-bold">Sell data yourself</h2>
                 <p className="mt-1 max-w-md text-sm text-white/70">
                   {program.pitch} Nothing to pay up front — your storefront costs{" "}
                   {formatPrice(program.setupFee)} and clears out of what you earn.
@@ -203,14 +221,14 @@ export default async function DataBundlesPage() {
             </div>
             <Link
               href="/become-an-agent"
-              className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-niki-orange-light"
+              className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-2.5 text-center text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
             >
-              Become an agent
+              Start Selling Data Bundles
             </Link>
           </section>
         ) : null}
 
-        <p className="mt-8 text-center text-xs text-niki-ink/40">
+        <p className="mt-8 text-center text-xs text-niki-muted">
           Data is credited to the exact number entered at checkout. Bundles sent to a wrong number
           cannot be reversed, so please double-check before paying.
         </p>

@@ -25,11 +25,11 @@ export default async function AgentRequestsPage() {
     <AgentChatroomShell active="/agent/chatroom/requests" requests={requests.length}>
       {requests.length === 0 ? (
         <div className="rounded-2xl bg-white px-4 py-14 text-center ring-1 ring-niki-edge">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-surface text-niki-ink/30">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-surface text-niki-muted">
             <DoorOpen className="h-5 w-5" />
           </span>
           <p className="mt-3 font-display font-bold text-niki-ink">Nobody is waiting</p>
-          <p className="mx-auto mt-1 max-w-sm text-sm text-niki-ink/55">
+          <p className="mx-auto mt-1 max-w-sm text-sm text-niki-muted">
             Requests to join your rooms show up here.
           </p>
         </div>
@@ -43,14 +43,14 @@ export default async function AgentRequestsPage() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-niki-ink">
                   {r.displayName}
-                  <span className="ml-2 font-normal text-niki-ink/50">
+                  <span className="ml-2 font-normal text-niki-muted">
                     wants into {r.conversationTitle}
                   </span>
                 </p>
                 {r.message ? (
                   <p className="mt-0.5 truncate text-xs text-niki-ink/60">&ldquo;{r.message}&rdquo;</p>
                 ) : null}
-                <p className="mt-0.5 text-[11px] text-niki-ink/40">{formatWhen(r.createdAt)}</p>
+                <p className="mt-0.5 text-[11px] text-niki-muted">{formatWhen(r.createdAt)}</p>
               </div>
 
               <div className="flex shrink-0 gap-2">
@@ -69,7 +69,7 @@ export default async function AgentRequestsPage() {
                   <input type="hidden" name="decision" value="approve" />
                   <button
                     type="submit"
-                    className="niki-press niki-focus rounded-xl bg-niki-success px-4 py-2 text-xs font-bold text-white"
+                    className="niki-press niki-focus rounded-xl bg-niki-success-text px-4 py-2 text-xs font-bold text-white"
                   >
                     Let them in
                   </button>

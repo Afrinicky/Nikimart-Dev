@@ -59,8 +59,8 @@ export interface AgentAlert {
 const TONES = {
   info: {
     card: "bg-niki-trust/[0.07] ring-niki-trust/20",
-    chip: "bg-niki-trust/15 text-niki-trust",
-    cta: "bg-niki-trust text-white hover:bg-niki-trust/90",
+    chip: "bg-niki-trust/15 text-niki-trust-text",
+    cta: "bg-niki-trust-text text-white hover:brightness-110",
   },
   warn: {
     card: "bg-amber-50 ring-amber-200",
@@ -69,8 +69,8 @@ const TONES = {
   },
   success: {
     card: "bg-niki-success/[0.07] ring-niki-success/20",
-    chip: "bg-niki-success/15 text-niki-success",
-    cta: "bg-niki-success text-white hover:bg-niki-success/90",
+    chip: "bg-niki-success/15 text-niki-success-text",
+    cta: "bg-niki-success-text text-white hover:brightness-110",
   },
   danger: {
     card: "bg-niki-danger/[0.07] ring-niki-danger/20",
@@ -133,7 +133,7 @@ export function AgentAlerts({ alerts }: { alerts: AgentAlert[] }) {
                 type="button"
                 onClick={() => dismissedAlerts.dismiss(a.key)}
                 aria-label="Dismiss"
-                className="niki-press niki-focus shrink-0 rounded-lg p-1.5 text-niki-ink/35 transition-colors hover:bg-niki-black/5 hover:text-niki-ink"
+                className="niki-press niki-focus shrink-0 rounded-lg p-1.5 text-niki-muted transition-colors hover:bg-niki-black/5 hover:text-niki-ink"
               >
                 <X className="h-4 w-4" />
               </button>

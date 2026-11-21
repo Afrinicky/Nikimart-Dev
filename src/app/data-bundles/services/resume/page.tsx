@@ -19,6 +19,7 @@ export default function ServiceResumePage() {
   return (
     <>
       <PageHeader
+        homeHref="/data-bundles"
         title="Continue your application"
         subtitle="Pick up a saved form, or add documents to something you have already paid for."
         crumbs={[{ label: "Data bundles", href: "/data-bundles" }, { label: "Continue" }]}
@@ -33,11 +34,11 @@ export default function ServiceResumePage() {
             blurb="Your saved code, your order reference, or the phone number or email you used."
           />
 
-          <p className="mt-5 text-xs leading-relaxed text-niki-ink/45">
+          <p className="mt-5 text-xs leading-relaxed text-niki-muted">
             Saved forms are kept for 30 days. Looking for a data bundle instead? Use the{" "}
             <Link
               href="/data-bundles/orders"
-              className="font-semibold text-niki-orange hover:underline"
+              className="font-semibold text-niki-orange-text hover:underline"
             >
               order tracker
             </Link>

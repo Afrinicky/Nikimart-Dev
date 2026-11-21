@@ -33,7 +33,7 @@ import { getDataStoreConfig } from "@/lib/data-bundles/settings";
 export const metadata: Metadata = { title: "Orders — Agent — Nickimart" };
 export const dynamic = "force-dynamic";
 
-const th = "px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-niki-ink/45";
+const th = "px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wide text-niki-muted";
 const td = "px-4 py-3.5 align-middle";
 
 export default async function AgentOrdersPage({
@@ -131,7 +131,7 @@ export default async function AgentOrdersPage({
         ) : (
           <div className="p-5">
             <TableScroll>
-              <table className="w-full min-w-[920px] border-separate border-spacing-0 text-sm">
+              <table className="niki-table-stack w-full sm:min-w-[920px] border-separate border-spacing-0 text-sm">
                 <thead>
                   <tr className="bg-niki-surface/70">
                     <th className={`${th} rounded-l-xl`}>Order ID</th>
@@ -151,31 +151,31 @@ export default async function AgentOrdersPage({
                       key={o.id}
                       className="border-b border-niki-edge transition-colors last:border-0 hover:bg-niki-surface/50"
                     >
-                      <td className={`${td} font-mono text-xs font-semibold text-niki-ink`}>
+                      <td data-label="" className={`${td} font-mono text-xs font-semibold text-niki-ink`}>
                         {o.reference}
                       </td>
-                      <td className={td}>
+                      <td data-label="Network" className={td}>
                         <NetworkCell network={o.network} />
                       </td>
-                      <td className={`${td} font-semibold text-niki-ink`}>
+                      <td data-label="Size" className={`${td} font-semibold text-niki-ink`}>
                         {bundleLabel(o.sizeGb)}
                       </td>
-                      <td className={`${td} font-mono text-xs text-niki-ink/70`}>
+                      <td data-label="Phone Number" className={`${td} font-mono text-xs text-niki-ink/70`}>
                         {o.recipientPhone}
                       </td>
-                      <td className={`${td} font-semibold text-niki-ink`}>
+                      <td data-label="Price" className={`${td} font-semibold text-niki-ink`}>
                         {formatMoney(o.price)}
                       </td>
-                      <td className={td}>
+                      <td data-label="Status" className={td}>
                         <StatusPill status={o.status} />
                       </td>
-                      <td className={td}>
+                      <td data-label="Source" className={td}>
                         <SourcePill source={o.source} />
                       </td>
-                      <td className={`${td} whitespace-nowrap text-xs text-niki-ink/55`}>
+                      <td data-label="Date" className={`${td} whitespace-nowrap text-xs text-niki-muted`}>
                         {formatWhen(o.createdAt)}
                       </td>
-                      <td className={td}>
+                      <td data-label="Actions" className={td}>
                         <OrderActions
                           order={
                             {

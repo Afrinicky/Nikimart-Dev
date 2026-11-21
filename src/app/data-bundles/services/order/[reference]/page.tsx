@@ -74,6 +74,7 @@ export default async function ServiceOrderPage({
   return (
     <>
       <PageHeader
+        homeHref="/data-bundles"
         title={order.serviceName}
         subtitle={`${order.variantName}${order.speedLabel ? ` · ${order.speedLabel}` : ""}`}
         crumbs={[
@@ -94,7 +95,7 @@ export default async function ServiceOrderPage({
       <Container className="py-8">
         <div className="mx-auto max-w-2xl space-y-5">
           {query.paid ? (
-            <p className="animate-fade-up rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success ring-1 ring-niki-success/30">
+            <p className="animate-fade-up rounded-xl bg-niki-success/10 px-4 py-3 text-sm font-medium text-niki-success-text ring-1 ring-niki-success/30">
               Payment received. Attach your documents below and we&apos;ll get started.
             </p>
           ) : null}
@@ -127,20 +128,20 @@ export default async function ServiceOrderPage({
 
             <dl className="grid grid-cols-2 gap-4 border-t border-niki-edge bg-niki-surface/60 p-5 sm:grid-cols-3">
               <div>
-                <dt className="text-xs font-medium text-niki-ink/45">Amount</dt>
+                <dt className="text-xs font-medium text-niki-muted">Amount</dt>
                 <dd className="mt-0.5 font-figures font-bold text-niki-ink">
                   {formatPrice(order.price)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-niki-ink/45">Turnaround</dt>
+                <dt className="text-xs font-medium text-niki-muted">Turnaround</dt>
                 <dd className="mt-0.5 flex items-center gap-1 text-sm font-semibold text-niki-ink">
-                  <Clock3 className="h-3.5 w-3.5 text-niki-ink/35" />
+                  <Clock3 className="h-3.5 w-3.5 text-niki-muted" />
                   {order.turnaround || "On request"}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-niki-ink/45">Reference</dt>
+                <dt className="text-xs font-medium text-niki-muted">Reference</dt>
                 <dd className="mt-0.5 font-mono text-xs font-semibold text-niki-ink">
                   {order.reference}
                 </dd>
@@ -171,7 +172,7 @@ export default async function ServiceOrderPage({
                   </ul>
                   <Link
                     href={`/data-bundles/services/pay/${encodeURIComponent(order.reference)}`}
-                    className="niki-press mt-4 inline-flex rounded-full bg-niki-orange px-5 py-2.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+                    className="niki-press mt-4 inline-flex rounded-full bg-niki-orange px-5 py-2.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
                   >
                     Pay {formatPrice(order.price)}
                   </Link>
@@ -186,7 +187,7 @@ export default async function ServiceOrderPage({
               </p>
               <Link
                 href={`/data-bundles/services/pay/${encodeURIComponent(order.reference)}`}
-                className="niki-press mt-4 inline-flex rounded-full bg-niki-orange px-5 py-2.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+                className="niki-press mt-4 inline-flex rounded-full bg-niki-orange px-5 py-2.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
               >
                 Pay {formatPrice(order.price)}
               </Link>
@@ -201,7 +202,7 @@ export default async function ServiceOrderPage({
           {paid ? (
             <div className="rounded-2xl bg-niki-trust/[0.06] p-5 ring-1 ring-niki-trust/25">
               <p className="flex items-center gap-1.5 font-display font-bold text-niki-ink">
-                <Bookmark className="h-4 w-4 text-niki-trust" />
+                <Bookmark className="h-4 w-4 text-niki-trust-text" />
                 Come back any time
               </p>
               <p className="mt-1 text-sm text-niki-ink/70">
@@ -209,7 +210,7 @@ export default async function ServiceOrderPage({
                 open{" "}
                 <Link
                   href="/data-bundles/services/resume"
-                  className="font-semibold text-niki-orange hover:underline"
+                  className="font-semibold text-niki-orange-text hover:underline"
                 >
                   Continue your application
                 </Link>{" "}
@@ -228,14 +229,14 @@ export default async function ServiceOrderPage({
               <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
                 {order.answers.map((a) => (
                   <div key={a.key}>
-                    <dt className="text-xs font-medium text-niki-ink/45">{a.label}</dt>
+                    <dt className="text-xs font-medium text-niki-muted">{a.label}</dt>
                     <dd className="mt-0.5 break-words text-sm font-medium text-niki-ink">
                       {a.value}
                     </dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-xs text-niki-ink/45">
+              <p className="mt-3 text-xs text-niki-muted">
                 Something wrong? Message us with your reference and we&apos;ll correct it.
               </p>
             </div>
@@ -250,7 +251,7 @@ export default async function ServiceOrderPage({
                 href={store.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex shrink-0 items-center gap-1.5 rounded-full bg-niki-ghana px-5 py-2.5 text-sm font-semibold text-white"
+                className="flex shrink-0 items-center gap-1.5 rounded-full bg-niki-ghana-text px-5 py-2.5 text-sm font-semibold text-white"
               >
                 <MessageCircle className="h-4 w-4" />
                 WhatsApp Nickimart

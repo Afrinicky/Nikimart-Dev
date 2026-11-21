@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { Field, inputClass } from "@/components/ui/Field";
+import { Toggle } from "@/components/ui/Toggle";
 import { SubmitButton } from "@/components/auth/SubmitButton";
 import { SingleImageField } from "@/components/admin/SingleImageField";
 import { HowItWorksField } from "@/components/admin/HowItWorksField";
@@ -138,6 +139,29 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           >
             <input id="dataBundlesUrl" name="dataBundlesUrl" defaultValue={settings.dataBundlesUrl} className={inputClass} placeholder="/data-bundles" />
           </Field>
+        </div>
+      </section>
+
+      <section className="rounded-2xl bg-white p-6 ring-1 ring-niki-edge">
+        <h2 className="font-display text-lg font-bold text-niki-ink">Front door</h2>
+        <p className="mt-1 text-sm text-niki-ink/60">
+          What nickimart.com itself opens on. Everything else stays where it is — this moves the
+          one URL on the flyers and in people’s bookmarks, so it is worth being sure.
+        </p>
+        <div className="mt-4">
+          <Toggle
+            name="homepageTarget"
+            value={settings.homepageTarget === "data-bundles" ? "1" : "0"}
+            defaultOn={false}
+            label="Open on the data bundle storefront"
+            hint={
+              <>
+                On, nickimart.com sends visitors straight to{" "}
+                <span className="font-mono">/data-bundles</span>. Off, it opens the retail homepage
+                as it does today. The retail homepage stays reachable either way.
+              </>
+            }
+          />
         </div>
       </section>
 

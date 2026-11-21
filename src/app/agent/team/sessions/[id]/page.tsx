@@ -55,7 +55,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
     <div className="space-y-5">
       <ActionLink
         href="/agent/team/sessions"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-niki-ink/60 hover:text-niki-orange"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-niki-ink/60 hover:text-niki-orange-text"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to sessions
@@ -76,11 +76,11 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
         <div>
           {s.status === "scheduled" ? (
             <div className="rounded-2xl bg-white px-5 py-10 text-center ring-1 ring-niki-edge">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-surface text-niki-ink/35">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-niki-surface text-niki-muted">
                 <CalendarClock className="h-5 w-5" />
               </span>
               <p className="mt-3 font-display font-bold text-niki-ink">Not open yet</p>
-              <p className="mx-auto mt-1 max-w-sm text-sm text-niki-ink/55">
+              <p className="mx-auto mt-1 max-w-sm text-sm text-niki-muted">
                 {access.isHost
                   ? "Open the room when you are ready and your team can join."
                   : "Your leader hasn't opened the room yet."}
@@ -90,7 +90,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
                   <input type="hidden" name="id" value={s.id} />
                   <button
                     type="submit"
-                    className="niki-press niki-focus rounded-xl bg-niki-orange px-5 py-2.5 text-sm font-bold text-white"
+                    className="niki-press niki-focus rounded-xl bg-niki-orange px-5 py-2.5 text-sm font-bold text-niki-ink"
                   >
                     Open the room
                   </button>
@@ -106,7 +106,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
 
         <Card title="Who came" icon={Users}>
           {attendees.length === 0 ? (
-            <p className="rounded-xl bg-niki-surface px-4 py-6 text-center text-sm text-niki-ink/55">
+            <p className="rounded-xl bg-niki-surface px-4 py-6 text-center text-sm text-niki-muted">
               Nobody yet.
             </p>
           ) : (
@@ -114,7 +114,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
               {attendees.map((a) => (
                 <li key={a.agentId} className="py-2.5">
                   <p className="truncate text-sm font-medium text-niki-ink">{a.storeName}</p>
-                  <p className="truncate text-[11px] text-niki-ink/45">
+                  <p className="truncate text-[11px] text-niki-muted">
                     {a.ownerName ? `${a.ownerName} · ` : ""}
                     {formatWhen(a.joinedAt)}
                   </p>

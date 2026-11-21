@@ -50,22 +50,22 @@ export default async function AgentAfaPage() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
-          <p className="text-xs font-semibold uppercase tracking-wide text-niki-ink/45">
+          <p className="text-xs font-semibold uppercase tracking-wide text-niki-muted">
             Your AFA price
           </p>
           <p className="mt-1 font-figures text-2xl font-bold text-niki-ink">{formatMoney(price)}</p>
-          <p className="mt-0.5 text-xs text-niki-ink/50">
+          <p className="mt-0.5 text-xs text-niki-muted">
             Nickimart charges {formatMoney(store.afaPrice)}
           </p>
         </div>
         <div className="rounded-2xl bg-white p-5 ring-1 ring-niki-edge">
-          <p className="text-xs font-semibold uppercase tracking-wide text-niki-ink/45">
+          <p className="text-xs font-semibold uppercase tracking-wide text-niki-muted">
             You earn per registration
           </p>
-          <p className="mt-1 font-figures text-2xl font-bold text-niki-success">
+          <p className="mt-1 font-figures text-2xl font-bold text-niki-success-text">
             {formatMoney(commission)}
           </p>
-          <p className="mt-0.5 text-xs text-niki-ink/50">Credited once the registration is approved</p>
+          <p className="mt-0.5 text-xs text-niki-muted">Credited once the registration is approved</p>
         </div>
       </div>
 
@@ -82,9 +82,9 @@ export default async function AgentAfaPage() {
           <EmptyRow>No registrations yet.</EmptyRow>
         ) : (
           <TableScroll>
-            <table className="w-full min-w-[720px] text-left text-sm">
+            <table className="niki-table-stack w-full sm:min-w-[720px] text-left text-sm">
               <thead>
-                <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-ink/45">
+                <tr className="border-b border-niki-edge text-[11px] uppercase tracking-wide text-niki-muted">
                   <th className="py-2.5 pr-4 font-semibold">Customer</th>
                   <th className="py-2.5 pr-4 font-semibold">Phone</th>
                   <th className="py-2.5 pr-4 font-semibold">Town</th>
@@ -96,14 +96,14 @@ export default async function AgentAfaPage() {
               <tbody className="divide-y divide-niki-edge">
                 {rows.map((r) => (
                   <tr key={r.id} className="transition-colors hover:bg-niki-surface/70">
-                    <td className="py-3 pr-4 font-semibold text-niki-ink">{r.fullName}</td>
-                    <td className="py-3 pr-4 font-mono text-xs text-niki-ink/70">{r.phoneNumber}</td>
-                    <td className="py-3 pr-4 text-niki-ink/70">{r.town}</td>
-                    <td className="py-3 pr-4 font-semibold text-niki-ink">{formatMoney(r.price)}</td>
-                    <td className="py-3 pr-4">
+                    <td data-label="" className="py-3 pr-4 font-semibold text-niki-ink">{r.fullName}</td>
+                    <td data-label="Phone" className="py-3 pr-4 font-mono text-xs text-niki-ink/70">{r.phoneNumber}</td>
+                    <td data-label="Town" className="py-3 pr-4 text-niki-ink/70">{r.town}</td>
+                    <td data-label="Amount" className="py-3 pr-4 font-semibold text-niki-ink">{formatMoney(r.price)}</td>
+                    <td data-label="Status" className="py-3 pr-4">
                       <StatusPill status={r.status} />
                     </td>
-                    <td className="py-3 whitespace-nowrap text-xs text-niki-ink/55">
+                    <td data-label="Created" className="py-3 whitespace-nowrap text-xs text-niki-muted">
                       {formatWhen(r.createdAt)}
                     </td>
                   </tr>

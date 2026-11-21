@@ -27,9 +27,9 @@ export function StatTile({
 }) {
   const tones = {
     ink: { text: "text-niki-ink", bar: "bg-niki-ink/35" },
-    success: { text: "text-niki-success", bar: "bg-niki-success" },
-    orange: { text: "text-niki-orange", bar: "bg-niki-orange" },
-    trust: { text: "text-niki-trust", bar: "bg-niki-trust" },
+    success: { text: "text-niki-success-text", bar: "bg-niki-success" },
+    orange: { text: "text-niki-orange-text", bar: "bg-niki-orange" },
+    trust: { text: "text-niki-trust-text", bar: "bg-niki-trust" },
   } as const;
 
   const share =
@@ -37,7 +37,7 @@ export function StatTile({
 
   return (
     <div className="rounded-2xl bg-white p-4 ring-1 ring-niki-edge sm:p-5">
-      <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-niki-ink/45">
+      <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-niki-muted">
         {label}
       </p>
       <div className="mt-2 flex flex-wrap items-baseline gap-2">
@@ -49,7 +49,7 @@ export function StatTile({
             className={cn(
               "flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-bold",
               delta >= 0
-                ? "bg-niki-success/10 text-niki-success"
+                ? "bg-niki-success/10 text-niki-success-text"
                 : "bg-niki-danger/10 text-niki-danger",
             )}
           >
@@ -70,7 +70,7 @@ export function StatTile({
           />
         </div>
       )}
-      {hint ? <p className="mt-1.5 text-xs text-niki-ink/50">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-xs text-niki-muted">{hint}</p> : null}
     </div>
   );
 }
@@ -96,7 +96,7 @@ export function ActivityBar({
   const total = slices.reduce((sum, s) => sum + s.value, 0);
   if (total === 0) {
     return (
-      <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-ink/55">
+      <p className="rounded-xl bg-niki-surface px-4 py-8 text-center text-sm text-niki-muted">
         Nobody in your team yet.
       </p>
     );
@@ -120,7 +120,7 @@ export function ActivityBar({
             <span className={cn("h-2 w-2 shrink-0 rounded-full", s.fill)} />
             <span className="flex-1 text-niki-ink/65">{s.label}</span>
             <span className="font-figures font-bold text-niki-ink">{s.value}</span>
-            <span className="w-10 text-right text-xs text-niki-ink/40">
+            <span className="w-10 text-right text-xs text-niki-muted">
               {Math.round((s.value / total) * 100)}%
             </span>
           </li>

@@ -54,14 +54,14 @@ function Tile({
 }) {
   const tones = {
     ink: "text-niki-ink",
-    success: "text-niki-success",
+    success: "text-niki-success-text",
     danger: "text-niki-danger",
-    orange: "text-niki-orange",
+    orange: "text-niki-orange-text",
   } as const;
 
   const body = (
     <>
-      <div className="flex items-start gap-2 text-niki-ink/50">
+      <div className="flex items-start gap-2 text-niki-muted">
         <Icon className="h-4 w-4" />
         <span className="text-[11px] font-semibold uppercase leading-tight tracking-wide sm:text-xs">{label}</span>
         {href ? (
@@ -69,7 +69,7 @@ function Tile({
         ) : null}
       </div>
       <p className={`mt-2 font-figures text-xl font-bold sm:text-2xl ${tones[tone]}`}>{value}</p>
-      {hint ? <p className="mt-0.5 text-[11px] leading-snug text-niki-ink/50 sm:text-xs">{hint}</p> : null}
+      {hint ? <p className="mt-0.5 text-[11px] leading-snug text-niki-muted sm:text-xs">{hint}</p> : null}
     </>
   );
 
@@ -258,7 +258,7 @@ export default async function AgentDashboardPage({
           a negative balance with no explanation reads as a bug. */}
       {wallet.outstandingSetup > 0 ? (
         <div className="animate-fade-up flex flex-col gap-3 rounded-2xl bg-niki-gold/10 p-5 ring-1 ring-niki-gold/40 sm:flex-row sm:items-center">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-niki-gold/20 text-niki-gold">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-niki-gold/20 text-niki-gold-text">
             <AlertTriangle className="h-5 w-5" />
           </span>
           <div>
@@ -304,7 +304,7 @@ export default async function AgentDashboardPage({
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="flex items-center gap-2 font-display text-xl font-bold text-niki-ink">
-                <Trophy className="h-5 w-5 text-niki-orange" />
+                <Trophy className="h-5 w-5 text-niki-orange-text" />
                 Leaderboard
               </h2>
               <p className="mt-1 text-sm text-niki-ink/60">{leaderboard.config.pitch}</p>

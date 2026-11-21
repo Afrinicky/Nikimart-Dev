@@ -266,15 +266,15 @@ export function ServiceApplyForm({
                 className={cn(
                   "flex h-6 w-6 items-center justify-center rounded-full text-[11px]",
                   now
-                    ? "bg-niki-orange text-white"
+                    ? "bg-niki-orange text-niki-ink"
                     : done
-                      ? "bg-niki-success/15 text-niki-success"
-                      : "bg-niki-surface text-niki-ink/40",
+                      ? "bg-niki-success/15 text-niki-success-text"
+                      : "bg-niki-surface text-niki-muted",
                 )}
               >
                 {done ? <Check className="h-3 w-3" /> : i + 1}
               </span>
-              <span className={cn(now ? "text-niki-ink" : "text-niki-ink/45")}>
+              <span className={cn(now ? "text-niki-ink" : "text-niki-muted")}>
                 {s === "choose" ? "Choose" : s === "form" ? "Your details" : "Terms & payment"}
               </span>
               {i < 2 ? <span className="text-niki-ink/20">›</span> : null}
@@ -322,10 +322,10 @@ export function ServiceApplyForm({
                   <span className="min-w-0 flex-1">
                     <span className="block font-display font-bold text-niki-ink">{v.name}</span>
                     {v.description ? (
-                      <span className="mt-0.5 block text-xs text-niki-ink/55">{v.description}</span>
+                      <span className="mt-0.5 block text-xs text-niki-muted">{v.description}</span>
                     ) : null}
                     {v.standardEnabled ? v.turnaround : openSpeeds(v.speeds)[0]?.turnaround ? (
-                      <span className="mt-1 flex items-center gap-1 text-[11px] font-medium text-niki-ink/45">
+                      <span className="mt-1 flex items-center gap-1 text-[11px] font-medium text-niki-muted">
                         <Clock3 className="h-3 w-3" />
                         {v.standardEnabled ? v.turnaround : openSpeeds(v.speeds)[0]?.turnaround}
                         {!v.standardEnabled ? " · fast track only" : ""}
@@ -360,7 +360,7 @@ export function ServiceApplyForm({
                     )}
                   >
                     <span className="block text-sm font-bold text-niki-ink">Standard</span>
-                    <span className="mt-0.5 block text-xs text-niki-ink/55">
+                    <span className="mt-0.5 block text-xs text-niki-muted">
                       {variant.turnaround || "Usual turnaround"} · no extra charge
                     </span>
                   </button>
@@ -379,7 +379,7 @@ export function ServiceApplyForm({
                     )}
                   >
                     <span className="block text-sm font-bold text-niki-ink">{s.label}</span>
-                    <span className="mt-0.5 block text-xs text-niki-ink/55">
+                    <span className="mt-0.5 block text-xs text-niki-muted">
                       {s.turnaround || "Faster"} · +{formatMoney(s.extraFee)}
                     </span>
                   </button>
@@ -393,7 +393,7 @@ export function ServiceApplyForm({
           <button
             type="button"
             onClick={goToForm}
-            className="niki-press flex w-full items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-white hover:bg-niki-orange-light"
+            className="niki-press flex w-full items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3.5 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
           >
             Continue
             <ArrowRight className="h-4 w-4" />
@@ -454,7 +454,7 @@ export function ServiceApplyForm({
           {documents.length > 0 ? (
             <div className="rounded-2xl bg-niki-surface px-4 py-3.5">
               <p className="flex items-center gap-1.5 text-sm font-semibold text-niki-ink">
-                <Paperclip className="h-4 w-4 text-niki-ink/45" />
+                <Paperclip className="h-4 w-4 text-niki-muted" />
                 Documents needed
               </p>
               <ul className="mt-1.5 list-inside list-disc text-xs text-niki-ink/60">
@@ -462,7 +462,7 @@ export function ServiceApplyForm({
                   <li key={d.key}>{d.label}</li>
                 ))}
               </ul>
-              <p className="mt-2 text-xs text-niki-ink/50">
+              <p className="mt-2 text-xs text-niki-muted">
                 You attach these after payment — nothing is stored before then.
               </p>
             </div>
@@ -494,7 +494,7 @@ export function ServiceApplyForm({
             </button>
             <button
               type="submit"
-              className="niki-press flex flex-1 items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
+              className="niki-press flex flex-1 items-center justify-center gap-2 rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
             >
               Continue
               <ArrowRight className="h-4 w-4" />
@@ -508,7 +508,7 @@ export function ServiceApplyForm({
           {savedCode ? (
             <div className="animate-scale-in rounded-2xl bg-niki-trust/[0.07] p-4 ring-1 ring-niki-trust/30">
               <p className="flex items-center gap-1.5 text-sm font-bold text-niki-ink">
-                <Check className="h-4 w-4 text-niki-success" />
+                <Check className="h-4 w-4 text-niki-success-text" />
                 Saved. Write this code down.
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -540,28 +540,28 @@ export function ServiceApplyForm({
         <div className="space-y-4">
           <dl className="rounded-2xl bg-niki-surface p-4 text-sm">
             <div className="flex items-center justify-between py-1">
-              <dt className="text-niki-ink/55">Service</dt>
+              <dt className="text-niki-muted">Service</dt>
               <dd className="font-semibold text-niki-ink">{service.name}</dd>
             </div>
             <div className="flex items-center justify-between py-1">
-              <dt className="text-niki-ink/55">Option</dt>
+              <dt className="text-niki-muted">Option</dt>
               <dd className="font-semibold text-niki-ink">{variant?.name}</dd>
             </div>
             {speed ? (
               <div className="flex items-center justify-between py-1">
-                <dt className="text-niki-ink/55">Speed</dt>
+                <dt className="text-niki-muted">Speed</dt>
                 <dd className="font-semibold text-niki-ink">{speed.label}</dd>
               </div>
             ) : null}
             {turnaround ? (
               <div className="flex items-center justify-between py-1">
-                <dt className="text-niki-ink/55">Turnaround</dt>
+                <dt className="text-niki-muted">Turnaround</dt>
                 <dd className="font-semibold text-niki-ink">{turnaround}</dd>
               </div>
             ) : null}
             <div className="flex items-center justify-between border-t border-niki-edge pt-2">
-              <dt className="text-niki-ink/55">Amount to pay</dt>
-              <dd className="font-figures text-lg font-bold text-niki-orange">
+              <dt className="text-niki-muted">Amount to pay</dt>
+              <dd className="font-figures text-lg font-bold text-niki-orange-text">
                 {formatPrice(total)}
               </dd>
             </div>
@@ -610,13 +610,13 @@ export function ServiceApplyForm({
               onClick={submit}
               pendingLabel="Opening Paystack…"
               icon={<CreditCard className="h-4 w-4" />}
-              className="flex-1 whitespace-nowrap rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
+              className="flex-1 whitespace-nowrap rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
             >
               {`Pay ${formatPrice(total)}`}
             </BusyButton>
           </div>
 
-          <p className="text-center text-[11px] text-niki-ink/40">
+          <p className="text-center text-[11px] text-niki-muted">
             Secured by Paystack · MTN MoMo, Telecel Cash, AT Money &amp; cards
           </p>
         </div>
@@ -632,7 +632,7 @@ function Total({ total, turnaround }: { total: number; turnaround: string }) {
       <span className="text-sm text-niki-ink/60">
         Total
         {turnaround ? (
-          <span className="ml-2 inline-flex items-center gap-1 text-xs text-niki-ink/45">
+          <span className="ml-2 inline-flex items-center gap-1 text-xs text-niki-muted">
             <Clock3 className="h-3 w-3" />
             {turnaround}
           </span>

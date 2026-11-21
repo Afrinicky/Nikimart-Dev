@@ -45,7 +45,7 @@ export default async function StoreOrdersPage({
           Need another bundle?{" "}
           <ActionLink
             href={`/store/${agent.slug}`}
-            className="font-semibold text-niki-orange hover:underline"
+            className="font-semibold text-niki-orange-text hover:underline"
           >
             Back to {agent.storeName}
           </ActionLink>

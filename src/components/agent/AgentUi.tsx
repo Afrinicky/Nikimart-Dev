@@ -57,13 +57,13 @@ export function Card({
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
             {Icon ? (
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-niki-orange/10 text-niki-orange-text">
                 <Icon className="h-4.5 w-4.5" />
               </span>
             ) : null}
             <div>
               <h2 className="font-display font-bold text-niki-ink">{title}</h2>
-              {description ? <p className="text-xs text-niki-ink/55">{description}</p> : null}
+              {description ? <p className="text-xs text-niki-muted">{description}</p> : null}
             </div>
           </div>
           {action ? <div className="shrink-0">{action}</div> : null}
@@ -89,7 +89,7 @@ export function StatusPill({ status }: { status: string }) {
 }
 
 const PAYMENT_TONES: Record<string, string> = {
-  paid: "bg-niki-success/10 text-niki-success ring-1 ring-niki-success/30",
+  paid: "bg-niki-success/10 text-niki-success-text ring-1 ring-niki-success/30",
   unpaid: "bg-niki-danger/10 text-niki-danger ring-1 ring-niki-danger/30",
 };
 
@@ -151,7 +151,7 @@ export function TableScroll({ children }: { children: ReactNode }) {
 
 export function EmptyRow({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-2xl bg-niki-surface px-4 py-10 text-center text-sm text-niki-ink/55">
+    <div className="rounded-2xl bg-niki-surface px-4 py-10 text-center text-sm text-niki-muted">
       {children}
     </div>
   );
@@ -177,7 +177,7 @@ export function Pager({
 }) {
   if (pageCount <= 1) {
     return (
-      <p className="mt-4 text-xs text-niki-ink/45">
+      <p className="mt-4 text-xs text-niki-muted">
         {total} {noun}
       </p>
     );
@@ -189,7 +189,7 @@ export function Pager({
 
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs text-niki-ink/45">
+      <p className="text-xs text-niki-muted">
         Page {page} of {pageCount} · {total} {noun}
       </p>
       <div className="flex gap-2">
