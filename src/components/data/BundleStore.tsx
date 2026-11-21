@@ -250,9 +250,9 @@ export function PaystackDialog({
           aria-live="polite"
           className="animate-scale-in rounded-2xl bg-niki-success/10 p-5 text-center ring-1 ring-niki-success/30"
         >
-          <Check className="mx-auto h-8 w-8 text-niki-success-text" aria-hidden />
+          <Check className="mx-auto h-8 w-8 text-niki-success" aria-hidden />
           <p className="mt-2 font-display font-bold text-niki-ink">Order placed</p>
-          <p className="mt-1 text-sm text-niki-subtle">
+          <p className="mt-1 text-sm text-niki-ink/70">
             Reference <span className="font-mono font-semibold">{done}</span>. We&apos;ll text{" "}
             {check.ok ? check.local : phone} once the data lands.
           </p>
@@ -265,19 +265,34 @@ export function PaystackDialog({
         </div>
       ) : (
         <form onSubmit={submit} className="space-y-4" noValidate>
+          {/*
+            This dialog keeps the colours it had before the contrast pass, by
+            decision: it is the checkout, it is the screen everyone recognises,
+            and it was signed off as it stands.
+
+            So the muted greys here are opacities of the ink rather than the
+            `niki-muted` token the rest of the shop moved to, and they do not
+            reach 4.5:1 — ink/55 is 4.12:1, ink/50 is 3.50:1 and the Paystack
+            footnote at ink/40 is 2.61:1. Full-strength orange on the amount is
+            2.87:1, as is white on the orange button.
+
+            Nothing here is an oversight to tidy up later. If the decision is
+            revisited, the replacements are niki-muted for the labels and
+            hints, niki-orange-text for the amount, and ink on the button.
+          */}
           {/* What you're buying, and what it costs. */}
           <dl className="rounded-2xl bg-niki-surface p-4 text-sm">
             <div className="flex items-center justify-between py-1">
-              <dt className="text-niki-muted">Network</dt>
+              <dt className="text-niki-ink/55">Network</dt>
               <dd className="font-semibold text-niki-ink">{info.label}</dd>
             </div>
             <div className="flex items-center justify-between py-1">
-              <dt className="text-niki-muted">Data Size</dt>
+              <dt className="text-niki-ink/55">Data Size</dt>
               <dd className="font-semibold text-niki-ink">{bundleLabel(bundle.sizeGb)}</dd>
             </div>
             <div className="flex items-center justify-between py-1">
-              <dt className="text-niki-muted">Amount to pay</dt>
-              <dd className="font-figures text-lg font-bold text-niki-orange-text">
+              <dt className="text-niki-ink/55">Amount to pay</dt>
+              <dd className="font-figures text-lg font-bold text-niki-orange">
                 {formatMoney(bundle.price)}
               </dd>
             </div>
@@ -320,7 +335,7 @@ export function PaystackDialog({
                 {phoneProblem}
               </span>
             ) : (
-              <span className="mt-1 block text-xs text-niki-muted">
+              <span className="mt-1 block text-xs text-niki-ink/50">
                 10 digits starting with 0. The data is credited to this number.
               </span>
             )}
@@ -328,7 +343,7 @@ export function PaystackDialog({
 
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-niki-ink">
-              Email <span className="font-normal text-niki-muted">(optional)</span>
+              Email <span className="font-normal text-niki-ink/50">(optional)</span>
             </span>
             <input
               type="email"
@@ -348,27 +363,23 @@ export function PaystackDialog({
               type="button"
               onClick={onClose}
               disabled={pending}
-              className="niki-press niki-focus flex-1 rounded-xl bg-niki-surface px-4 py-3 text-sm font-bold text-niki-subtle hover:bg-niki-black/5 disabled:opacity-60"
+              className="niki-press niki-focus flex-1 rounded-xl bg-niki-surface px-4 py-3 text-sm font-bold text-niki-ink/70 hover:bg-niki-black/5 disabled:opacity-60"
             >
               Cancel
             </button>
-            {/* The orange stays; the label is ink rather than white. White on
-                #ff6a00 is 2.87:1 — it missed even the 3:1 floor large text
-                gets, on the one control the whole page exists to have
-                pressed. Ink on the same orange is 6.52:1. */}
             <BusyButton
               type="submit"
               busy={pending}
               disabled={!check.ok}
               pendingLabel="Opening Paystack…"
               icon={<CreditCard className="h-4 w-4" />}
-              className="flex-[1.6] whitespace-nowrap rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-niki-ink hover:bg-niki-orange-light"
+              className="flex-[1.6] whitespace-nowrap rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
             >
               Continue to Paystack
             </BusyButton>
           </div>
 
-          <p className="text-center text-xs text-niki-muted">
+          <p className="text-center text-[11px] text-niki-ink/40">
             Secured by Paystack · MTN MoMo, Telecel Cash, AT Money &amp; cards
           </p>
         </form>
