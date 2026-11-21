@@ -4,7 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { Check, Eye, EyeOff, Loader2, X } from "lucide-react";
 import { Field, inputClass } from "@/components/ui/Field";
 import { SubmitButton } from "@/components/ui/motion";
-import { AcceptTerms } from "@/components/ui/AcceptTerms";
+import { AcceptTerms, useTermsGate } from "@/components/ui/AcceptTerms";
 import { normaliseSlugClient } from "@/lib/data-bundles/slug";
 import {
   applyToBeAgent,
@@ -72,6 +72,9 @@ export function ApplyAgentForm({
   via?: string;
 }) {
   const [state, formAction] = useActionState<ApplyState, FormData>(applyToBeAgent, {});
+  // Stops the submit before the network when the box is unticked, and brings
+  // the applicant back to it. The server still checks.
+  const terms = useTermsGate(state.termsError);
   const [storeName, setStoreName] = useState("");
   const [code, setCode] = useState(referralCode);
   const [quote, setQuote] = useState<FeeQuote | null>(null);
@@ -152,7 +155,7 @@ export function ApplyAgentForm({
   }
 
   return (
-    <form action={formAction} className="space-y-4" noValidate>
+    <form action={formAction} onSubmit={terms.guardSubmit} className="space-y-4" noValidate>
       {/* The door they came through. The server re-reads it and re-prices
           from it, so this says which door, not what it costs. */}
       <input type="hidden" name="via" value={via} />
@@ -396,7 +399,7 @@ export function ApplyAgentForm({
         </div>
       ) : null}
 
-      <AcceptTerms audience="agent" error={state.termsError} />
+      <AcceptTerms audience="agent" {...terms.termsProps} />
 
       <FormFeedback error={state.error} />
       <SubmitButton

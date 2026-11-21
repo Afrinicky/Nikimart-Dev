@@ -9,8 +9,11 @@ import "server-only";
  * it was — "they agreed" is only useful with a date attached to it.
  */
 
+// Worded the same as the client-side nudge in components/ui/AcceptTerms, so
+// somebody who reaches this one — JavaScript off, or a form posted directly —
+// is not told off in a different voice than everybody else.
 export const TERMS_REQUIRED_MESSAGE =
-  "Please read and accept the terms before continuing.";
+  "Almost there — just tick the box to confirm you've read the terms, and we'll create your account.";
 
 /** True when the acceptance checkbox came back ticked. */
 export function termsAccepted(fd: FormData): boolean {
