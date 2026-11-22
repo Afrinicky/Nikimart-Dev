@@ -213,7 +213,7 @@ export function AcceptTerms({
             href={`/legal/${p.slug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-niki-orange-text underline underline-offset-2 hover:text-niki-orange"
+            className="-my-1 inline-flex min-h-6 items-center py-1 font-medium text-niki-orange-text underline underline-offset-2 hover:text-niki-orange"
           >
             {p.label}
           </a>

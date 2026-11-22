@@ -69,7 +69,7 @@ export default async function AgentStorefrontPage({
               href={`https://wa.me/${agent.supportWhatsapp.replace(/\D/g, "").replace(/^0/, "233")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="niki-press mt-5 inline-flex items-center gap-2 rounded-full bg-niki-ghana-text px-5 py-2.5 text-sm font-semibold text-white"
+              className="niki-press mt-5 inline-flex items-center gap-2 rounded-full bg-niki-ghana-text px-5 py-3 text-sm font-semibold text-white"
             >
               <MessageCircle className="h-4 w-4" />
               Message the store
@@ -160,7 +160,7 @@ export default async function AgentStorefrontPage({
             </div>
             <ActionLink
               href={`/store/${agent.slug}/afa`}
-              className="niki-press flex shrink-0 items-center justify-center gap-2 rounded-full bg-niki-orange px-5 py-2.5 text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
+              className="niki-press flex shrink-0 items-center justify-center gap-2 rounded-full bg-niki-orange px-5 py-3 text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
             >
               <BadgeCheck className="h-4 w-4" />
               Register now
@@ -188,7 +188,7 @@ export default async function AgentStorefrontPage({
             </div>
             <ActionLink
               href={`/become-an-agent?store=${agent.slug}`}
-              className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-2.5 text-center text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
+              className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-3 text-center text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
             >
               Start Selling Data Bundles
             </ActionLink>

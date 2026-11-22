@@ -47,7 +47,7 @@ export async function TopBar() {
           {settings.supportPhone ? (
             <a
               href={`tel:${settings.supportPhone.replace(/\s+/g, "")}`}
-              className="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-white"
+              className="flex items-center gap-1.5 whitespace-nowrap py-1 transition-colors hover:text-white"
             >
               <Phone className="h-3.5 w-3.5 text-niki-orange" />
               {settings.supportPhone}

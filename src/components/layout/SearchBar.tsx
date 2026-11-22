@@ -16,11 +16,14 @@ export function SearchBar({ className }: { className?: string }) {
         type="text"
         name="q"
         placeholder="Search products, shops, services..."
-        className="w-full bg-transparent text-sm text-niki-ink outline-none placeholder:text-niki-ink/40"
+        // The input fills the bar's height rather than sitting in a 20px band
+        // through the middle of it, so a tap anywhere on the pill lands on the
+        // field. `-my-2.5` cancels the padding it borrows back.
+        className="-my-2.5 w-full self-stretch bg-transparent py-2.5 text-sm text-niki-ink outline-none placeholder:text-niki-ink/40"
       />
       <button
         type="submit"
-        className="shrink-0 rounded-full bg-niki-orange px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-niki-orange-light"
+        className="niki-press shrink-0 rounded-full bg-niki-orange px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-niki-orange-light"
       >
         Search
       </button>

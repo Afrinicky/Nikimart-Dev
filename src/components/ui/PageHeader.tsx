@@ -46,14 +46,17 @@ export function PageHeader({
             dark ? "text-white/70" : "text-niki-muted",
           )}
         >
-          <Link href={homeHref} className="hover:text-niki-orange">
+          <Link href={homeHref} className="-my-1 inline-flex min-h-6 items-center py-1 hover:text-niki-orange">
             Home
           </Link>
           {crumbs.map((c) => (
             <span key={c.label} className="flex items-center gap-1">
               <ChevronRight className="h-3 w-3" />
               {c.href ? (
-                <Link href={c.href} className="hover:text-niki-orange">
+                <Link
+                  href={c.href}
+                  className="-my-1 inline-flex min-h-6 items-center py-1 hover:text-niki-orange"
+                >
                   {c.label}
                 </Link>
               ) : (
@@ -64,10 +67,14 @@ export function PageHeader({
         </nav>
 
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <div>
+          {/* `min-w-0` on both halves. A flex item defaults to `min-width:
+              auto`, which means it refuses to be narrower than its content —
+              so a long title or a wide row of buttons widens the page instead
+              of wrapping inside it. */}
+          <div className="min-w-0">
             <h1
               className={cn(
-                "font-display text-2xl font-extrabold tracking-tight sm:text-3xl",
+                "font-display text-2xl font-extrabold tracking-tight text-balance sm:text-3xl",
                 dark ? "text-white" : "text-niki-ink",
               )}
             >
@@ -79,7 +86,21 @@ export function PageHeader({
               </p>
             ) : null}
           </div>
-          {children ? <div className="shrink-0">{children}</div> : null}
+          {/*
+            This was `shrink-0`, which is what put the storefront 241px wider
+            than a 320px phone.
+
+            The actions are a `flex-wrap` row, so they can fold onto two lines
+            perfectly well — but `shrink-0` pinned the wrapper to the row's
+            max-content width (545px with three buttons in it), and a row that
+            is never squeezed never wraps. The page grew sideways instead, and
+            on a phone the header, the shop and the footer all scrolled away
+            to the left.
+
+            Letting it shrink is the whole fix: the buttons wrap, and on a wide
+            screen there is room for one line anyway, so nothing changes there.
+          */}
+          {children ? <div className="min-w-0 max-w-full">{children}</div> : null}
         </div>
       </Container>
     </div>
