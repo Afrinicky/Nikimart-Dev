@@ -137,17 +137,30 @@ export function PromoCarousel({ slides }: { slides: BannerSlide[] }) {
       {count > 1 ? (
         <>
           {/* Dots */}
-          <div className="mt-2.5 flex justify-center gap-1.5">
+          {/* The dot is 1.5 high because that is what reads well under a
+              hero. The *button* cannot be: a 6x6 target is a quarter of the
+              24x24 WCAG 2.2 asks for, on the control that moves the carousel.
+              So the button is 24px tall and the dot is drawn inside it, which
+              costs nothing visually — the extra height is transparent. */}
+          <div className="-mt-1.5 flex justify-center">
             {slides.map((s, i) => (
               <button
                 key={s.id}
                 type="button"
                 aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === active ? "true" : undefined}
                 onClick={() => goTo(i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === active ? "w-5 bg-niki-orange" : "w-1.5 bg-niki-ink/20 hover:bg-niki-ink/40"
-                }`}
-              />
+                className="group flex h-6 w-6 items-center justify-center"
+              >
+                <span
+                  aria-hidden
+                  className={`block h-1.5 rounded-full transition-all ${
+                    i === active
+                      ? "w-5 bg-niki-orange"
+                      : "w-1.5 bg-niki-ink/20 group-hover:bg-niki-ink/40"
+                  }`}
+                />
+              </button>
             ))}
           </div>
 

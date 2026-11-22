@@ -83,7 +83,7 @@ export default async function DataBundlesPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             href="/data-bundles/orders"
-            className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
+            className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-3 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
           >
             <Search className="h-4 w-4" />
             Track order
@@ -91,7 +91,7 @@ export default async function DataBundlesPage() {
           {config.afaEnabled ? (
             <Link
               href="/data-bundles/afa"
-              className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
+              className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-3 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/20"
             >
               <BadgeCheck className="h-4 w-4" />
               AFA registration
@@ -106,7 +106,7 @@ export default async function DataBundlesPage() {
           {program.enabled ? (
             <Link
               href="/become-an-agent"
-              className="niki-press flex items-center gap-2 rounded-full bg-niki-orange px-4 py-2.5 text-sm font-semibold text-niki-ink transition-colors hover:bg-niki-orange-light"
+              className="niki-press flex items-center gap-2 rounded-full bg-niki-orange px-4 py-3 text-sm font-semibold text-niki-ink transition-colors hover:bg-niki-orange-light"
             >
               <Store className="h-4 w-4" />
               Start Selling Data Bundles
@@ -167,7 +167,7 @@ export default async function DataBundlesPage() {
               </div>
               <Link
                 href="/data-bundles/afa"
-                className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-2.5 text-center text-sm font-semibold text-niki-ink transition-colors hover:bg-niki-orange-light"
+                className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-3 text-center text-sm font-semibold text-niki-ink transition-colors hover:bg-niki-orange-light"
               >
                 Register now
               </Link>
@@ -184,7 +184,7 @@ export default async function DataBundlesPage() {
             <div className="flex shrink-0 gap-2">
               <Link
                 href="/data-bundles/orders"
-                className="rounded-full bg-niki-black px-5 py-2.5 text-sm font-semibold text-white"
+                className="rounded-full bg-niki-black px-5 py-3 text-sm font-semibold text-white"
               >
                 Track order
               </Link>
@@ -193,7 +193,7 @@ export default async function DataBundlesPage() {
                   href={config.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="niki-press flex items-center gap-1.5 rounded-full bg-niki-ghana-text px-5 py-2.5 text-sm font-semibold text-white"
+                  className="niki-press flex items-center gap-1.5 rounded-full bg-niki-ghana-text px-5 py-3 text-sm font-semibold text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp
@@ -221,7 +221,7 @@ export default async function DataBundlesPage() {
             </div>
             <Link
               href="/become-an-agent"
-              className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-2.5 text-center text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
+              className="niki-press shrink-0 rounded-full bg-niki-orange px-5 py-3 text-center text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
             >
               Start Selling Data Bundles
             </Link>

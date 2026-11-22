@@ -98,7 +98,7 @@ export function SidebarNav({
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open categories menu"
-        className="flex items-center justify-center gap-1.5 rounded-xl p-2 text-niki-ink transition-colors hover:bg-niki-ink/5"
+        className="flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl px-2 text-niki-ink transition-colors hover:bg-niki-ink/5"
       >
         <Menu className="h-6 w-6" />
         <span className="hidden text-sm font-semibold lg:inline">Categories</span>
@@ -131,7 +131,7 @@ export function SidebarNav({
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Close menu"
-            className="rounded-lg p-1.5 text-white/80 transition-colors hover:bg-white/10"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10"
           >
             <X className="h-5 w-5" />
           </button>
@@ -149,10 +149,10 @@ export function SidebarNav({
           </Link>
 
           <div className="mb-3 grid grid-cols-2 gap-2">
-            <Link href="/orders" className="flex items-center gap-2 rounded-xl bg-niki-surface px-3 py-2.5 text-sm font-medium text-niki-ink/80">
+            <Link href="/orders" className="flex items-center gap-2 rounded-xl bg-niki-surface px-3 py-3 text-sm font-medium text-niki-ink/80">
               <ClipboardList className="h-4 w-4 text-niki-orange" /> Orders
             </Link>
-            <Link href="/cart" className="flex items-center gap-2 rounded-xl bg-niki-surface px-3 py-2.5 text-sm font-medium text-niki-ink/80">
+            <Link href="/cart" className="flex items-center gap-2 rounded-xl bg-niki-surface px-3 py-3 text-sm font-medium text-niki-ink/80">
               <ShoppingCart className="h-4 w-4 text-niki-orange" /> Cart
             </Link>
           </div>
@@ -201,7 +201,7 @@ export function SidebarNav({
                     <li key={c.slug}>
                       <Link
                         href={`/categories/${c.slug}`}
-                        className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-niki-ink/80 transition-colors hover:bg-niki-black/5"
+                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-niki-ink/80 transition-colors hover:bg-niki-black/5"
                       >
                         <Icon className="h-5 w-5 text-niki-ink/40" />
                         {c.name}
@@ -223,7 +223,7 @@ export function SidebarNav({
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-niki-ink/80 transition-colors hover:bg-niki-black/5"
+                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-niki-ink/80 transition-colors hover:bg-niki-black/5"
                     >
                       <item.icon className="h-5 w-5 text-niki-ink/40" />
                       {item.label}

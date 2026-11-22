@@ -56,7 +56,7 @@ export default async function StoreLayout({
             <div className="flex flex-wrap gap-2">
               <ActionLink
                 href={`/store/${agent.slug}/orders`}
-                className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
+                className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-3 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
               >
                 <Search className="h-4 w-4" />
                 Track order
@@ -66,7 +66,7 @@ export default async function StoreLayout({
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="niki-press flex items-center gap-2 rounded-full bg-niki-ghana-text px-4 py-2.5 text-sm font-semibold text-white"
+                  className="niki-press flex items-center gap-2 rounded-full bg-niki-ghana-text px-4 py-3 text-sm font-semibold text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp
@@ -75,7 +75,7 @@ export default async function StoreLayout({
               {agent.supportPhone ? (
                 <a
                   href={`tel:${agent.supportPhone}`}
-                  className="niki-press flex items-center gap-2 rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
+                  className="niki-press flex items-center gap-2 rounded-full bg-white/10 px-4 py-3 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
                 >
                   <Phone className="h-4 w-4" />
                   Call
@@ -88,7 +88,7 @@ export default async function StoreLayout({
               {canRecruit ? (
                 <ActionLink
                   href={`/become-an-agent?store=${agent.slug}`}
-                  className="niki-press flex items-center gap-2 rounded-full bg-niki-orange px-4 py-2.5 text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
+                  className="niki-press flex items-center gap-2 rounded-full bg-niki-orange px-4 py-3 text-sm font-semibold text-niki-ink hover:bg-niki-orange-light"
                 >
                   <Store className="h-4 w-4" />
                   Start Selling Data Bundles
