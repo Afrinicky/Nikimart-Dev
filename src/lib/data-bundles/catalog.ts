@@ -109,13 +109,23 @@ const readActiveBundles = unstable_cache(
  */
 export const getActiveBundles = cache(async (): Promise<Bundle[]> => {
   try {
-    const rows = await readActiveBundles();
-    if (rows.length) return rows.map(toBundle);
+    return (await readActiveBundles()).map(toBundle);
   } catch {
-    // DataBundle table not migrated yet — show the starter ladder instead of
-    // an empty store.
+    // Only a *failed* read falls back. The DataBundle table not being
+    // migrated is the one case the starter ladder is for.
+    //
+    // This used to fall back on an empty result too — `if (rows.length)` —
+    // which made "an admin has taken every bundle off sale" indistinguishable
+    // from "the table does not exist". Turn everything off in the price
+    // manager and the storefront quietly refilled itself with the seed ladder:
+    // forty-three bundles nobody had priced, at placeholder prices, looking to
+    // a customer exactly like a shop that was open. The agent storefronts were
+    // right only by accident — they drop anything with no agent price, and
+    // every seed row has `agentPrice: 0`.
+    //
+    // An empty ladder is now an empty ladder, and the storefront says so.
+    return fallbackBundles();
   }
-  return fallbackBundles();
 });
 
 /** Every bundle, active or not, for the admin price manager. */
@@ -146,11 +156,15 @@ export async function findSellableBundle(network: Network, sizeGb: number): Prom
     const row = await dataDb.dataBundle.findUnique({
       where: { network_sizeGb: { network, sizeGb } },
     });
-    if (row && row.isActive && row.price > 0) return toBundle(row);
-    if (row) return null; // exists but withdrawn from sale
+    if (row) return row.isActive && row.price > 0 ? toBundle(row) : null;
+    // No such bundle. Not a sale — a bundle that was deleted, or never
+    // existed, must not be purchasable at a placeholder price because a
+    // stale page or a hand-made request asked for it by network and size.
+    // Only a failed read reaches the seed ladder, for the same reason as
+    // getActiveBundles above.
+    return null;
   } catch {
-    // fall through to the seed ladder below
+    const seed = fallbackBundles().find((b) => b.network === network && b.sizeGb === sizeGb);
+    return seed ?? null;
   }
-  const seed = fallbackBundles().find((b) => b.network === network && b.sizeGb === sizeGb);
-  return seed ?? null;
 }
