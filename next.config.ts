@@ -38,6 +38,16 @@ const nextConfig: NextConfig = {
    */
   experimental: {
     serverActions: { bodySizeLimit: "6mb" },
+
+    /**
+     * Keep this app on the security line.
+     *
+     * With it set, Next checks the installed version against the published
+     * advisories and says so when one lands, instead of leaving it to whoever
+     * happens to read the start-up output. "security" is the narrowest of the
+     * settings: patch releases that close an advisory, not feature upgrades.
+     */
+    agentUpgrade: "security",
   },
 
   async headers() {
