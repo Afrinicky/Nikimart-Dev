@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useRef, useState } from "react";
-import { ChevronDown, GripVertical, Image as ImageIcon, Loader2, Plus, Save, Trash2, Upload, X } from "lucide-react";
+import { ChevronDown, Clock3, GripVertical, Image as ImageIcon, Loader2, Plus, Save, Trash2, Upload, X, Zap } from "lucide-react";
 import { Field, inputBase, inputClass } from "@/components/ui/Field";
 import {
   MAX_SERVICE_FIELDS,
@@ -350,7 +350,8 @@ function VariantCard({
   const [open, setOpen] = useState(variant.name === "");
   const margin = Math.round((variant.price - variant.agentPrice) * 100) / 100;
   // Something has to be choosable, or the option is unsellable.
-  const orderable = variant.standardEnabled || variant.speeds.some((s) => s.enabled);
+  const enabledSpeeds = variant.speeds.filter((s) => s.enabled);
+  const orderable = variant.standardEnabled || enabledSpeeds.length > 0;
 
   function patchSpeed(i: number, next: Partial<ServiceSpeed>) {
     onChange({ speeds: variant.speeds.map((s, j) => (j === i ? { ...s, ...next } : s)) });
@@ -387,13 +388,25 @@ function VariantCard({
             className={cn(inputBase, "w-28 py-2")}
           />
         </label>
+        {/*
+          This was a bare chevron labelled "More options" to a screen reader
+          and nothing at all to anybody looking at it. Everything that decides
+          what the customer is offered — the turnaround, whether a standard
+          lane exists, the fast-track lanes and their fees, the option's own
+          questions — lives behind it, while the three things on the row are
+          the three an admin could already find. The reasonable conclusion was
+          that turnaround and fast track could not be configured here, because
+          nothing said they could.
+
+          So the control says what it opens.
+        */}
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          aria-label="More options"
-          className="niki-press rounded-lg p-2 text-niki-ink/45 hover:bg-niki-surface hover:text-niki-ink"
+          className="niki-press flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-niki-orange-text hover:bg-niki-orange-soft"
         >
+          {open ? "Hide" : "Turnaround, speed & questions"}
           <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
         </button>
         <button
@@ -404,6 +417,38 @@ function VariantCard({
         >
           <Trash2 className="h-4 w-4" />
         </button>
+      </div>
+
+      {/*
+        What the customer will actually be offered, on the row rather than
+        behind the disclosure. "Where did 7 working days come from?" is a fair
+        question to have had about a screen that showed a name and two prices
+        and nothing else, and it is answered here without opening anything.
+      */}
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-niki-edge px-3 py-2 text-[11px] text-niki-muted">
+        {variant.standardEnabled ? (
+          <span className="inline-flex items-center gap-1 rounded-md bg-niki-surface px-1.5 py-0.5 font-medium">
+            <Clock3 className="h-3 w-3" aria-hidden />
+            Standard · {variant.turnaround || "no turnaround set"}
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 rounded-md bg-niki-surface px-1.5 py-0.5 font-medium">
+            No standard lane
+          </span>
+        )}
+        {enabledSpeeds.map((s, i) => (
+          <span
+            key={s.key || i}
+            className="inline-flex items-center gap-1 rounded-md bg-niki-orange-soft px-1.5 py-0.5 font-medium text-niki-orange-text"
+          >
+            <Zap className="h-3 w-3" aria-hidden />
+            {s.label || "Faster"} · {s.turnaround || "no turnaround set"} · +GH₵
+            {s.extraFee.toFixed(2)}
+          </span>
+        ))}
+        {enabledSpeeds.length === 0 && variant.standardEnabled ? (
+          <span className="text-niki-ink/45">No fast track</span>
+        ) : null}
       </div>
 
       <p className="border-t border-niki-edge px-3 py-2 text-[11px] text-niki-ink/50">
