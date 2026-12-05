@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Check, CreditCard } from "lucide-react";
 import { inputClass } from "@/components/ui/Field";
 import { Dialog } from "@/components/ui/Dialog";
@@ -176,6 +176,21 @@ export function BundleStore({
 }
 
 /**
+ * The two fields in this dialog, at 16px on a phone.
+ *
+ * iOS Safari zooms the whole page in whenever a focused input is under 16px,
+ * and the shop's `inputClass` is 14px — so tapping "Phone Number" on an iPhone
+ * magnifies the sheet and pushes the pay button off the right-hand edge, which
+ * is what a buyer reads as the button having stopped working. Back to the
+ * shop's 14px from `sm`, where no browser does this.
+ *
+ * The size is swapped into the string rather than appended, because `cn` is
+ * plain clsx: writing `text-sm text-base` would leave which one wins to the
+ * order Tailwind happens to emit them in.
+ */
+const payInputClass = `${inputClass.replace(" text-sm ", " text-base ")} sm:text-sm`;
+
+/**
  * "Pay with Paystack" — the whole checkout.
  *
  * It asks for the number to top up and, optionally, an email for the receipt.
@@ -199,22 +214,59 @@ export function PaystackDialog({
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState<string | null>(null);
+  // Set the first time Continue is pressed, so that from then on the field
+  // says what is wrong at any length instead of waiting for ten digits.
+  const [attempted, setAttempted] = useState(false);
+  const phoneRef = useRef<HTMLInputElement>(null);
 
-  // The same check the server runs, so the button can be blocked before a
-  // payment is ever started. Only complain once there's enough typed to judge —
-  // flagging "too short" on the first keystroke is just nagging.
+  /**
+   * Take whatever is really in the number box.
+   *
+   * Safari's AutoFill can fill a field without React hearing a change, and a
+   * controlled input is then written back to its old value on the next render.
+   * An iPhone buyer autofills their details, types in the email box, and the
+   * number they just filled silently empties itself — leaving a blank field
+   * and a pay button that will not light up. So the DOM is the authority here:
+   * pull the real value whenever anything else in the form moves, and again
+   * before the payment is started.
+   */
+  function syncPhone() {
+    const typed = phoneRef.current?.value;
+    if (typed != null && typed !== phone) setPhone(typed);
+    return typed ?? phone;
+  }
+
+  // The same check the server runs. Before the first attempt, only complain
+  // once there's enough typed to judge — flagging "too short" on the first
+  // keystroke is just nagging.
   const check = checkRecipient(phone, bundle.network, info.label);
-  const worthJudging = phone.replace(/\D/g, "").length >= 10;
+  const worthJudging = attempted || phone.replace(/\D/g, "").length >= 10;
   const phoneProblem = !check.ok && worthJudging ? check.message : null;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (pending) return;
+
+    // The button is never disabled, so this is the gate. A buyer who presses
+    // Continue with nothing — or with nine digits, or a +233 number — gets the
+    // reason under the field and the cursor put back in it. The button going
+    // quietly grey with no message was the whole of the old bug: nothing on
+    // screen said what it was waiting for.
+    const typed = syncPhone();
+    const recipient = checkRecipient(typed, bundle.network, info.label);
+    if (!recipient.ok) {
+      setAttempted(true);
+      setError(null);
+      phoneRef.current?.focus();
+      return;
+    }
+
     setError(null);
     setPending(true);
     const result = await buyBundle({
       network: bundle.network,
       sizeGb: bundle.sizeGb,
-      recipientPhone: phone,
+      recipientPhone: typed,
       buyerEmail: email,
       storeSlug,
     });
@@ -312,17 +364,19 @@ export function PaystackDialog({
               Phone Number <span className="text-niki-danger">*</span>
             </span>
             <input
+              ref={phoneRef}
               inputMode="tel"
               autoComplete="tel"
               autoFocus
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
+              onBlur={syncPhone}
               placeholder="0241234567"
               maxLength={15}
               aria-invalid={phoneProblem ? true : undefined}
               className={cn(
-                inputClass,
+                payInputClass,
                 phoneProblem &&
                   "border-niki-danger focus:border-niki-danger focus:ring-niki-danger/20",
               )}
@@ -352,9 +406,15 @@ export function PaystackDialog({
               // underlining it looks like a validation error.
               spellCheck={false}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                // AutoFill fills the number and the address together; this is
+                // the moment the number would otherwise be wiped.
+                syncPhone();
+              }}
+              onBlur={syncPhone}
               placeholder="customer@example.com"
-              className={inputClass}
+              className={payInputClass}
             />
           </label>
 
@@ -367,10 +427,14 @@ export function PaystackDialog({
             >
               Cancel
             </button>
+            {/* Deliberately never disabled. A greyed-out pay button that gives
+                no reason is indistinguishable from a broken one, and on a
+                phone — where AutoFill can empty the number box behind the
+                buyer's back — that is exactly how it was read. It always
+                presses; `submit` says what is missing. */}
             <BusyButton
               type="submit"
               busy={pending}
-              disabled={!check.ok}
               pendingLabel="Opening Paystack…"
               icon={<CreditCard className="h-4 w-4" />}
               className="flex-[1.6] whitespace-nowrap rounded-xl bg-niki-orange px-4 py-3 text-sm font-bold text-white hover:bg-niki-orange-light"
