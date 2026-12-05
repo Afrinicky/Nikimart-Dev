@@ -8,30 +8,39 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Commit authorship
+## Deploying: Vercel blocks commits it cannot attribute
 
-Vercel hosts this project on the Hobby plan, which allows no collaborators,
-and it checks the author of every commit before it will build it. A commit
-authored by anyone other than the project owner is refused —
+Vercel hosts this project on a Hobby team. Hobby will not build a commit from
+a **private** repository unless the commit's author resolves to the GitHub
+login connected to the Vercel account that owns the project. A commit it
+cannot attribute is refused:
 
-> The deployment was blocked because the commit author doesn't have
-> permission to create deployments for this project.
+> The deployment was blocked because the commit author did not have
+> contributing access to the project on Vercel.
 
-— and the failure is quiet in the worst way: GitHub shows the pull request
-merged, `main` holds the change, and production carries on serving the
-previous build. Nothing on GitHub says the site did not move.
+The failure is quiet in the worst way: GitHub shows the pull request merged,
+`main` holds the change, and production carries on serving the previous
+build. Nothing on GitHub says the site did not move. Check the site, not the
+merge.
 
-So set the author before the first commit of a session. A fresh container
-defaults to `noreply@anthropic.com`, which is what blocked PR #156 and left
-an iPhone checkout bug unshipped for a day:
+So author commits as the account owner, never as the container's default
+`noreply@anthropic.com`:
 
     git config user.name  "Claude"
-    git config user.email "afrinic99@gmail.com"
+    git config user.email "$(git log -1 --format=%ae origin/main)"
 
-The address is the one that authors the existing history — check it with
-`git log -1 --format=%ae origin/main` rather than trusting this line, which
-is only as current as the day it was written.
+That is necessary but is not on its own sufficient. In December 2026 a
+correctly authored commit was still refused, with "Git author Afrinicky must
+have access to the project on Vercel to create deployments" — which points at
+the Vercel account's GitHub login connection, not at the commit. So if a
+deployment is blocked despite correct authorship, it is a dashboard problem
+and no further commit will clear it.
+
+Worth knowing while reading that error: this repository belongs to a personal
+GitHub account, not an organization, and Vercel's own documentation scopes
+both restrictions to organizations — "You cannot deploy to a Hobby team from a
+private repository in a GitHub organization" and "It does not apply to
+collaborators on personal Git accounts".
 
 Leave the `Co-Authored-By: Claude …` trailer alone. Vercel reads the author
-field, not the trailers, and the commit it refused carried the same trailer
-as the one before it that built fine.
+field, not the trailers.
