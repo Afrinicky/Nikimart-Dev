@@ -32,8 +32,9 @@ export function SignInModeTabs({
   /** Where "create an account" goes for the mall, callback already attached. */
   registerHref: string;
 }) {
-  // The mall first: it is the common case, and an agent switching once is a
-  // smaller cost than a shopper landing on a form that is not for them.
+  // The agent door is first in the row, but the mall is still what loads: it
+  // is the common case, and an agent switching once is a smaller cost than a
+  // shopper landing on a form that is not for them.
   const [mode, setMode] = useState<"shop" | "agent">("shop");
   // Set when somebody has just been moved here from the shop tab, so the
   // reason is on screen rather than them wondering why the form changed.
@@ -63,8 +64,8 @@ export function SignInModeTabs({
   return (
     <div>
       <div role="tablist" aria-label="What are you signing in to?" className="flex gap-1 rounded-2xl bg-niki-surface p-1">
-        {tab("shop", "Shop", Store)}
         {tab("agent", "Data agent", Signal)}
+        {tab("shop", "Shop", Store)}
       </div>
 
       {mode === "shop" ? (
