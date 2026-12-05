@@ -32,10 +32,11 @@ export function SignInModeTabs({
   /** Where "create an account" goes for the mall, callback already attached. */
   registerHref: string;
 }) {
-  // The agent door is first in the row, but the mall is still what loads: it
-  // is the common case, and an agent switching once is a smaller cost than a
-  // shopper landing on a form that is not for them.
-  const [mode, setMode] = useState<"shop" | "agent">("shop");
+  // The agent console is what loads. Agents sign in to it to work, most days;
+  // a shopper is usually signed in already, and the ones who are not mostly
+  // arrive from a page that sent them here. That second group pays a tap on
+  // "Shop" — deliberate, and the smaller of the two costs by volume.
+  const [mode, setMode] = useState<"shop" | "agent">("agent");
   // Set when somebody has just been moved here from the shop tab, so the
   // reason is on screen rather than them wondering why the form changed.
   const [sentOver, setSentOver] = useState(false);
